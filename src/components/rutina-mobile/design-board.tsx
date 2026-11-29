@@ -13,6 +13,21 @@ import { motionTokens } from '@/lib/motion/tokens'
 import { editorialFont } from './serif'
 import { CssLab } from './css-lab'
 import { RutinaCard } from './rutina-card'
+import {
+  ActivityRings,
+  DeltaBadge,
+  Donut,
+  HBarList,
+  HeatGrid,
+  MetricBar,
+  MiniBars,
+  ProgressRing,
+  RadarChart,
+  Sparkline,
+  StackBar,
+  StatTile,
+  TrendLine,
+} from './chart-kit'
 import { HABIT_CATS, HABIT_CAT_COLORS } from './store'
 import { CONTENT_W } from './layout-widths'
 import { useFocusTrap } from './use-focus-trap'
@@ -680,9 +695,191 @@ export function DesignBoard({
               </div>
             </BoardSection>
 
-            {/* 12 · Governance */}
+            {/* 12 · Chart Kit — kosakata grafik v5 (adaptasi rutina-3.0) */}
             <BoardSection
               index="12"
+              title="Grafik — Chart Kit v5"
+              desc="Visualisasi pure-SVG/CSS tanpa dependensi: token chart semantik (seri · keluar · netral), ARIA merangkum data, animasi rAF-flip transform-only."
+            >
+              <div className="grid grid-cols-2 gap-3 @[42rem]:grid-cols-3">
+                <RutinaCard radius="lg" className="col-span-2 @[42rem]:col-span-2">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
+                    Sparkline · MiniBars · DeltaBadge
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    <StatTile
+                      label="Runtun"
+                      value="12 hari"
+                      chart={
+                        <Sparkline
+                          data={[3, 4, 4, 5, 3, 4, 5, 5, 6, 5, 6, 6]}
+                          height={26}
+                          label="Runtun 12 hari"
+                        />
+                      }
+                    />
+                    <StatTile
+                      label="Misi pekan"
+                      value="18/21"
+                      chart={
+                        <MiniBars
+                          data={[
+                            { value: 3, label: 'S' },
+                            { value: 4, label: 'S' },
+                            { value: 2, label: 'R' },
+                            { value: 5, label: 'K' },
+                            { value: 4, label: 'J' },
+                            { value: 3, label: 'S' },
+                            { value: 5, label: 'M' },
+                          ]}
+                          highlightIndex={6}
+                          height={44}
+                          labelEvery={1}
+                          label="Misi per hari"
+                        />
+                      }
+                    />
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <DeltaBadge delta={12.5} />
+                    <DeltaBadge delta={-800} format={(n) => `Rp${n}`} />
+                    <DeltaBadge delta={-1.2} invert format={(n) => `${n} kg`} />
+                    <DeltaBadge delta={0} />
+                  </div>
+                </RutinaCard>
+
+                <RutinaCard radius="lg">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
+                    ProgressRing · MetricBar
+                  </p>
+                  <div className="mt-3 flex items-center gap-4">
+                    <ProgressRing
+                      progress={0.72}
+                      size={84}
+                      thickness={9}
+                      label="Progres misi 72%"
+                      center={
+                        <span className="text-kpi-sm font-bold tabular-nums text-content-primary">
+                          72%
+                        </span>
+                      }
+                    />
+                    <div className="min-w-0 flex-1 space-y-2.5">
+                      <MetricBar progress={0.72} label="Misi 72%" />
+                      <MetricBar progress={1.15} label="Anggaran 115% — lewat batas" />
+                      <MetricBar
+                        progress={0.45}
+                        color="var(--chart-stroke-3)"
+                        label="Hidrasi 45%"
+                      />
+                    </div>
+                  </div>
+                </RutinaCard>
+
+                <RutinaCard radius="lg">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
+                    Donut · StackBar
+                  </p>
+                  <div className="mt-3">
+                    <Donut
+                      size={92}
+                      thickness={12}
+                      slices={[
+                        { value: 12, label: 'Kebiasaan' },
+                        { value: 6, label: 'Kerja' },
+                        { value: 4, label: 'Kesehatan' },
+                      ]}
+                      center={
+                        <span className="text-note font-bold tabular-nums text-content-primary">
+                          22
+                        </span>
+                      }
+                      legend={false}
+                      label="Komposisi kebiasaan"
+                    />
+                  </div>
+                  <StackBar
+                    className="mt-3"
+                    segments={[
+                      { value: 55, color: 'var(--chart-1)', label: 'Dominan' },
+                      { value: 30, color: 'var(--chart-2)', label: 'Kedua' },
+                      { value: 15, color: 'var(--chart-out)', label: 'Keluar' },
+                    ]}
+                    label="Komposisi dompet"
+                  />
+                </RutinaCard>
+
+                <RutinaCard radius="lg" className="col-span-2 @[42rem]:col-span-1">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
+                    TrendLine · Target
+                  </p>
+                  <TrendLine
+                    className="mt-3"
+                    data={[72.4, 72.1, 71.8, 72.0, 71.5, 71.2, 70.9]}
+                    target={70}
+                    height={72}
+                    format={(n) => `${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(n)} kg`}
+                    label="Tren berat badan"
+                  />
+                </RutinaCard>
+
+                <RutinaCard radius="lg">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
+                    ActivityRings · Radar
+                  </p>
+                  <div className="mt-3 flex items-center justify-around gap-2">
+                    <ActivityRings
+                      size={88}
+                      rings={[
+                        { progress: 0.9, color: 'var(--chart-stroke-1)' },
+                        { progress: 0.6, color: 'var(--chart-stroke-2)' },
+                        { progress: 0.4, color: 'var(--chart-stroke-3)' },
+                      ]}
+                      label="Cincin aktivitas"
+                    />
+                    <RadarChart
+                      size={118}
+                      axes={[
+                        { label: 'Kebiasaan', value: 0.8 },
+                        { label: 'Bugar', value: 0.55 },
+                        { label: 'Kas', value: 0.7 },
+                        { label: 'Jurnal', value: 0.4 },
+                        { label: 'Mood', value: 0.6 },
+                      ]}
+                      label="Radar keseimbangan"
+                    />
+                  </div>
+                </RutinaCard>
+
+                <RutinaCard radius="lg">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
+                    HeatGrid · HBarList
+                  </p>
+                  <HeatGrid
+                    className="mt-3"
+                    columns={7}
+                    cells={Array.from({ length: 28 }, (_, i) => ({
+                      value: [0, 0.3, 0.7, 1, 0.5, 0, 0.85][i % 7]!,
+                      title: `Hari ${i + 1}`,
+                    }))}
+                    label="Peta intensitas 28 hari"
+                  />
+                  <HBarList
+                    className="mt-3"
+                    items={[
+                      { label: 'Makan', value: 1200000, display: 'Rp1,2jt' },
+                      { label: 'Transport', value: 600000, display: 'Rp600rb' },
+                      { label: 'Langganan', value: 300000, display: 'Rp300rb' },
+                    ]}
+                    label="Top pengeluaran"
+                  />
+                </RutinaCard>
+              </div>
+            </BoardSection>
+
+            {/* 13 · Governance */}
+            <BoardSection
+              index="13"
               title="Aturan Governance"
               desc="Ringkasan kontrak yang menjaga konsistensi saat produk membesar."
             >
@@ -706,7 +903,7 @@ export function DesignBoard({
                 ))}
               </RutinaCard>
               <p className="mt-4 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-content-muted">
-                Rutina 2.0 · Earth Tone Edition
+                Rutina 2.0 · Bento Sunrise Edition
               </p>
             </BoardSection>
           </div>

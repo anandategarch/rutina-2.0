@@ -13,8 +13,6 @@ import {
   Dumbbell,
   Flame,
   Sprout,
-  TrendingDown,
-  TrendingUp,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -25,6 +23,7 @@ import { useFirstVisit } from '@/lib/motion/first-visit'
 import { DayDetailSheet } from './day-detail-sheet'
 import { editorialFont } from './serif'
 import { Counter } from './counter'
+import { DeltaBadge } from './chart-kit'
 import { formatIDRShort } from './finance/utils'
 import { longDateLabel, todayISO, useRutina } from './store'
 import { weeklyRecapOf, type RecapDayInfo } from './weekly-recap'
@@ -263,20 +262,6 @@ export function WeeklyRecapCard({
         }`,
     )
     .join(', ')
-
-  const DeltaIcon = recap.delta > 0 ? TrendingUp : TrendingDown
-  const deltaClass =
-    recap.delta > 0
-      ? 'bg-secondary text-success'
-      : recap.delta < 0
-        ? 'bg-clay/20 text-content-danger'
-        : 'bg-surface-sunken text-content-secondary'
-  const deltaText =
-    recap.delta > 0
-      ? `+${recap.delta} vs pekan lalu`
-      : recap.delta < 0
-        ? `−${Math.abs(recap.delta)} vs pekan lalu`
-        : 'setara pekan lalu'
 
   return (
     <section
@@ -579,16 +564,11 @@ export function WeeklyRecapCard({
             misi selesai
           </span>
         </p>
-        <span
-          className={
-            'flex items-center gap-1 rounded-full px-2.5 py-1 text-eyebrow font-bold tabular-nums ' +
-            deltaClass
-          }
-        >
-          {recap.delta !== 0 && (
-            <DeltaIcon className="h-3 w-3" strokeWidth={2.4} aria-hidden="true" />
-          )}
-          {deltaText}
+        {/* v5.0: pil delta dari chart-kit — semantik warna & ikon seragam
+            seluruh aplikasi (▲/▼/• + angka tabular). */}
+        <DeltaBadge delta={recap.delta} />
+        <span className="text-eyebrow font-semibold text-content-muted">
+          vs pekan lalu
         </span>
       </div>
 

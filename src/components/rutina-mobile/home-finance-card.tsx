@@ -25,6 +25,7 @@ import {
 } from './finance/utils'
 import { BUDGET_WARN_PCT } from './daily-highlight'
 import { budgetableCatIds } from './finance/cats'
+import { DeltaBadge } from './chart-kit'
 import { RutinaCard } from './rutina-card'
 import { RutinaSectionHeader } from './rutina-section-header'
 import { addDaysISO, fromISO, todayISO, useRutina, WEEKDAY_MIN } from './store'
@@ -279,8 +280,16 @@ export function HomeFinanceCard() {
               <div className="mt-4">
                 <div className="flex items-baseline justify-between gap-2 text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
                   <span>Pengeluaran 7 hari</span>
-                  <span className="normal-case tracking-normal tabular-nums">
-                    Rata² {formatIDRShort(weekAvg)}/hari
+                  {/* v5.0 chart-kit: hari ini dibanding rata-rata mingguan —
+                      semantik ▲/▼/• seragam dengan Rekap Pekan. */}
+                  <span className="flex items-center gap-2 normal-case tracking-normal">
+                    <DeltaBadge
+                      delta={todaySpend - weekAvg}
+                      format={(n) => formatIDRShort(n)}
+                    />
+                    <span className="tabular-nums">
+                      Rata² {formatIDRShort(weekAvg)}/hari
+                    </span>
                   </span>
                 </div>
                 <div className="mt-2 flex h-12 gap-1" aria-hidden="true">
