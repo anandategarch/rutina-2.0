@@ -1266,7 +1266,7 @@ function NoteList({
  * (kategori, draf, suasana hati, tanggal) di kaki kartu. Kartu dibuka ke
  * mode baca; sematan & sunting tetap satu ketukan. Draf (tanpa judul)
  * memakai baris pertama isi sebagai judul efektif — pola aplikasi
- * catatan premium — plus chip "Draft" Dusty Mauve yang jelas.
+ * catatan premium — plus chip "Draft" plum yang jelas.
  */
 function NoteCard({
   note,

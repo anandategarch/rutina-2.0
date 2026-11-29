@@ -156,7 +156,7 @@ function categoryData(habits: Habit[]) {
 }
 
 /** Judul seksi lokal — titik & hint memakai aksen domain Statistik
-    (Mineral Slate) lewat utilitas module-accent kontekstual. */
+    (slate mineral muted) lewat utilitas module-accent kontekstual. */
 function SectionTitle({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
@@ -307,7 +307,7 @@ export default function StatsScreen() {
 
   /* Peta data per tanggal untuk titik kalender — sekali hitung untuk
      seluruh histori; jumlah terjadwal hanya dihitung untuk bulan tampilan
-     (kebutuhan intensitas titik matcha). */
+     (kebutuhan intensitas titik sage). */
   const dayInfo = useMemo<Record<string, MonthDayInfo>>(() => {
     const map: Record<string, MonthDayInfo> = {}
     for (const [iso, rec] of Object.entries(completions)) {
@@ -1613,7 +1613,7 @@ export default function StatsScreen() {
                   <div className="rounded-xl bg-surface-sunken/40 px-4 py-4 sm:px-5">
                     {monthReport.hasActivity ? (
                       <div className="space-y-5">
-                        {/* Konsistensi kebiasaan — angka besar matcha + batang tipis. */}
+                        {/* Konsistensi kebiasaan — angka besar sage + batang tipis. */}
                         <div>
                           <p className="text-body font-semibold tracking-tight text-content-secondary">
                             Konsistensi kebiasaan
@@ -2183,7 +2183,7 @@ export default function StatsScreen() {
                         >
                           {/* v2.47 Mission Harvest — batang = tangkai panen:
                               kolom rounded-t-full gradasi aksen modul dengan
-                              tudung di puncak: daun kecil matcha (biasa) /
+                              tudung di puncak: daun kecil sage (biasa) /
                               buah emas + tangkai (puncak). Tudung DI DALAM
                               data-bar (absolut di puncak) sehingga ikut
                               tumbuh bersama stagger scaleY & ikut naik saat
@@ -2252,7 +2252,7 @@ export default function StatsScreen() {
                                     />
                                   </svg>
                                 ) : (
-                                  /* Daun kecil matcha — hari biasa. */
+                                  /* Daun kecil sage — hari biasa. */
                                   <svg
                                     viewBox="0 0 14 14"
                                     className="block h-[13px] w-[13px]"

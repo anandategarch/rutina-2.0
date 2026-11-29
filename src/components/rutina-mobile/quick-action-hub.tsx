@@ -237,7 +237,7 @@ function txVisual(type: string): {
   if (type === 'keluar')
     return {
       icon: ArrowDownRight,
-      iconClass: 'text-clay',
+      iconClass: 'text-content-danger',
       amountClass: 'text-content-danger',
     }
   return {

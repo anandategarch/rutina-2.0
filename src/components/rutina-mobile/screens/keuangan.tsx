@@ -2280,13 +2280,16 @@ function WalletCard({
    '__rest__') TIDAK berubah dari era donut. */
 
 const DONUT_COLORS = [
-  'var(--palette-gold)',
-  'var(--palette-pistachio)',
-  'var(--palette-clay)',
-  'var(--palette-eucalyptus)',
-  'var(--palette-bronze)',
-  'var(--palette-mauve)',
-  'var(--palette-slate)',
+  /* v7.1: seri terkoordinasi dari chart palette muted — warna sama untuk
+     variabel sama; "Lainnya" memakai netral paling terang (bukan warna
+     domain/status). */
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
+  'var(--chart-neutral-strong)',
+  'var(--chart-neutral)',
 ]
 
 function CompositionReceipt() {

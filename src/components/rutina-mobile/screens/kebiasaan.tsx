@@ -100,8 +100,8 @@ import {
  * (TaskRow di mana-mana) kini dipisah dengan IDENTITAS KOMPOSISI berbeda:
  *
  *   1. AGENDA HARI INI  — paling operasional. Halaman planner kertas
- *      (paper-surface): sapuan tint rose clay + hairline penuh (v6.3,
- *      tanpa garis margin — ban side-stripe impeccable); baris menunggu
+ *      (paper-surface): sapuan tint sage + hairline penuh (tanpa garis
+ *      margin — ban side-stripe impeccable); baris menunggu
  *      dikelompokkan ke rel timeline Pagi/Siang/Malam (agenda-rail),
  *      baris padat mudah dipindai (nama + jam · kategori + mini-history
  *      7 hari), selesai diredupkan di ekor "Selesai", plus stepper
@@ -266,7 +266,7 @@ function WeekDots({
             (d.status === 'done'
               ? 'bg-module-accent'
               : d.status === 'missed'
-                ? 'bg-clay'
+                ? 'bg-content-danger'
                 : d.status === 'pending'
                   ? 'bg-module-accent/50'
                   : d.status === 'rest'
@@ -284,7 +284,7 @@ function WeekDots({
 /* ===== Tombol centang kebiasaan — satu-satunya jalur check-in baris ===== */
 
 /**
- * Lingkaran centang ala planner: terisi Rose Clay (module accent) saat
+ * Lingkaran centang ala planner: terisi sage (module accent) saat
  * selesai, garis tepi halus saat menunggu. Pop ikon memakai spring
  * snappy (pola TaskRow) — umpan balik yang sama di seluruh produk.
  */
@@ -625,7 +625,7 @@ function LibraryRow({
  * Panel detail kebiasaan terpilih: identitas kategori, deskripsi, metrik
  * cerdas (runtun, capaian pekan, tahap tanaman, versi 2 menit, susun
  * kebiasaan, hari jeda), riwayat 30 hari, aksi "cukup versi 2 menit",
- * dan sunting. Semua ikon/tint memakai aksen domain (Rose Clay).
+ * dan sunting. Semua ikon/tint memakai aksen domain (sage).
  *
  * Kebiasaan diterima sebagai PROP — semua penutupan di dalamnya hanya
  * menangkap prop, bukan nilai turunan state induk, sehingga aman bagi
@@ -870,7 +870,7 @@ function HabitDetailPanel({
                   (h.status === 'done'
                     ? 'bg-module-accent'
                     : h.status === 'missed'
-                      ? 'bg-clay'
+                      ? 'bg-content-danger'
                       : h.status === 'pending'
                         ? 'bg-module-accent/50'
                         : h.status === 'rest'
@@ -887,7 +887,7 @@ function HabitDetailPanel({
             {(
               [
                 ['done', 'bg-module-accent', 'selesai'],
-                ['missed', 'bg-clay', 'terlewat'],
+                ['missed', 'bg-content-danger', 'terlewat'],
                 ['pending', 'bg-module-accent/50', 'hari ini'],
                 ['rest', 'bg-module-accent/35', 'jeda'],
                 ['unscheduled', 'bg-surface-sunken', 'tanpa jadwal'],
@@ -1319,7 +1319,7 @@ export default function KebiasaanScreen() {
       sections.push({
         key: 'tanpa-kelompok',
         label: 'Tanpa kelompok',
-        color: 'var(--content-muted, #8a8577)',
+        color: 'var(--content-muted)',
         items: ungrouped,
       })
     }
@@ -1492,7 +1492,7 @@ export default function KebiasaanScreen() {
           taman: eyebrow "Tamanmu · Pekan N", headline editorial kontekstual,
           ringkasan jumlah, dan angka besar "M/N dirawat" di sisi kanan
           pada kontainer lega; ponsel menumpuk dengan narasi di atas.
-          Titik & eyebrow tetap aksen Rose Clay (identitas kebun). */}
+          Titik & eyebrow tetap aksen sage (identitas kebun). */}
       <m.header
         initial={playEntrance ? { opacity: 0, y: 12 } : false}
         animate={{ opacity: 1, y: 0 }}

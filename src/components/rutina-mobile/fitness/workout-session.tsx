@@ -329,7 +329,7 @@ function RestCard({
           )}
         </button>
       </div>
-      {/* Ring progres melingkar + angka detik besar (eucalyptus modul
+      {/* Ring progres melingkar + angka detik besar (terracotta modul
           di atas espresso — AA untuk grafik/teks besar). Denyut tak
           berujung dihapus; urgensi 3-2-1 cukup lewat warna. */}
       <div className="mt-3 flex items-center gap-4">

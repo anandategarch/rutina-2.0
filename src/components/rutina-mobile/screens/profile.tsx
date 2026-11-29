@@ -817,7 +817,7 @@ export default function ProfileScreen() {
           className="mt-3 flex flex-col items-center rounded-2xl border border-border bg-hero-surface p-5 text-center text-hero-content shadow-soft"
         >
           {/* HoverCard avatar — alami desktop-only (butuh kursor); kartu
-              kecil identitas pengguna dengan aksen matcha. */}
+              kecil identitas pengguna dengan aksen amber hero. */}
           <HoverCard>
             <HoverCardTrigger asChild>
               <Avatar className="h-16 w-16 border-4 border-hero-surface shadow-card ring-2 ring-hero-accent/40">

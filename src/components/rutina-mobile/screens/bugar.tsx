@@ -2240,7 +2240,7 @@ export default function BugarScreen() {
         </div>
       </MotionCard>
 
-      {/* Tombol utama dominan — SATU CTA terbesar di layar (matcha
+      {/* Tombol utama dominan — SATU CTA terbesar di layar (amber
           aksi, audit Tahap 2); pintasan mode di bawahnya jadi chip
           ringkas sekunder yang tidak bersaing ukuran. */}
       <m.button
