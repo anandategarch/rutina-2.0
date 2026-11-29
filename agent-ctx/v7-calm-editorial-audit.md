@@ -132,3 +132,27 @@ error console; interaksi nav/hub/sheet-transaksi/kembali terverifikasi.
 Sisa opsional (tidak menghalangi rilis v7): normalisasi tombol pil
 minor di empty-state inline per layar; penerapan briefing grammar pada
 desktop ContextRail; audit lanjutan copy Inggris di teks sekunder.
+
+## 6. Gelombang v7.1 — "Muted Earth-Tone" (penyempurnaan palet, bukan redesign)
+
+Empat commit atas fondasi v7.0 — struktur, fitur, dan alur TIDAK berubah:
+
+| Commit | Isi |
+|---|---|
+| `a246955` | Fondasi token: enam domain muted earth-tone (sage/terracotta/teal/plum/slate/cocoa) light+dark, status semantic lengkap (+`--info`), chart palette muted, habit-cat earth-tone, primitive harmoni; komentar lama v4–v6 dibersihkan |
+| `c099db7` | Layar: titik "terlewat" → danger semantic, DONUT_COLORS keuangan → chart palette, ikon keluar hub → danger; komentar per layar |
+| `0b9e4dd` | MASTER.md v7.1 + tokens.css sinkron runtime + CHANGELOG + versi 7.1.0 + SW `rutina-2.0-v7.1` |
+| `ef7efb7` | Koreksi rasio kontras terukur (ink di amber = 5.1:1, bukan 6.2:1 klama lama) |
+
+Gerbang QA v7.1: `tsc` 0 · `eslint` 0 · 156 test pass · build produksi hijau ·
+browser 7 tab terang+gelap (390×844), 360px, desktop 1440 terang+gelap —
+tanpa error console & tanpa overflow horizontal; interaksi terverifikasi:
+Quick Action Hub, sheet transaksi (simpan Rp → ledger danger), tab Mutasi,
+sheet latihan, kanvas tulis, navigasi kembali, toggle dark mode via UI.
+
+Kontras terukur (skrip luminansi WCAG, /tmp/contrast.mjs saat QA): fg putih
+di base modul 5.27–6.46:1 · teks status terang 5.00–5.25:1 · strong di soft
+6.37–7.75:1 · chart terang ≥ 3.04:1 · fg ink dark di base modul 7.22–7.52:1 ·
+status dark 8.09–12.01:1 · chart dark ≥ 7.72:1. Perbaikan khusus v7.1:
+rust di peach 3.09 → 4.77:1 · tan-deep di tan-soft 4.34 → 4.86:1 ·
+mood "Baik" pistachio (~1.5:1) → success.
