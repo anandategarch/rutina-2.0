@@ -150,8 +150,9 @@ export function Splash({ onDone }: { onDone: () => void }) {
         </g>
       </svg>
 
-      {/* Wordmark — momen editorial display (Nunito Black) pada ukuran KPI
-          terbesar aplikasi: marka “rutina.” adalah momen brand terbesar. */}
+      {/* Wordmark — momen editorial display (Plus Jakarta Sans ExtraBold)
+          pada ukuran KPI terbesar aplikasi: marka “rutina.” adalah momen
+          brand terbesar. */}
       <h1
         ref={titleRef}
         className={`${editorialFont.className} mt-7 text-kpi-hero font-black tracking-tight`}
@@ -180,7 +181,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
       {/* v2.49 (audit): hormati safe-area — tanpa ini teks duduk di zona
           home-indicator perangkat berponi selama 2,6 dtk splash. */}
       <p className="absolute bottom-[calc(2rem+env(safe-area-inset-bottom))] text-chart-label font-bold uppercase tracking-[0.28em] text-primary-foreground/50">
-        Warm Clay Edition
+        Bento Sunrise Edition
       </p>
     </m.div>
   )

@@ -7,10 +7,18 @@ import { cn } from '@/lib/utils'
 /**
  * RutinaBentoGrid — kisi bento yang sadar-kontainer (container-aware).
  *
- * Earth-Tone Editorial Bento: hierarki dibangun lewat PERBEDAAN UKURAN tile
- * (hero/feature/wide/medium/stat/compact/full), bukan lewat warna — kartu
- * biasa tetap parchment dengan hairline. Proporsi komposisi (bukan standar
- * teknis mutlak): ~70% permukaan netral, 20% matcha, 10% aksen modul/status.
+ * Bento Sunrise v5.0 (styles.csv #39 "Bento Box Grid"): hierarki dibangun
+ * lewat PERBEDAAN UKURAN tile (hero/feature/wide/medium/stat/compact/full),
+ * bukan lewat warna — kartu biasa tetap putih melayang dengan hairline
+ * ink + bayangan lembut. Proporsi komposisi (bukan standar teknis mutlak):
+ * ~70% permukaan netral, 20% tint modul, 10% aksen status/brand.
+ *
+ * Spesifikasi bento yang diikuti:
+ *   - gap inti 16px (--layout-grid-gap, token per ruang kerja)
+ *   - radius kartu 24px (RutinaCard rounded-2xl)
+ *   - span 1×1 / 2×1 / 2×2 — kolom responsif 2 → 6 → 12 (4→2→1 skill,
+ *     dibalik karena kolom kerja Rutina lebih sempit dari viewport)
+ *   - hover-lift HANYA pada tile interaktif (kelas `bento-tile` opt-in)
  *
  * Mengapa container query, bukan breakpoint viewport? Desktop Rutina
  * menyandingkan sidebar 240px dan ContextRail 288px dengan kolom kerja —
@@ -25,8 +33,8 @@ import { cn } from '@/lib/utils'
  * - ≥ 52rem  : kisi 12 kolom — komposisi editorial penuh.
  *
  * Jarak antar-tile memakai token --layout-grid-gap (data-layout):
- * padat-nyaman di ponsel (16px — v2.64, dulu 12px terasa dempet),
- * lega mengikuti karakter tiap ruang kerja di kontainer lebar.
+ * 16px di ponsel (spec Bento Box Grid), lega mengikuti karakter tiap
+ * ruang kerja di kontainer lebar.
  */
 export function RutinaBentoGrid({
   className,

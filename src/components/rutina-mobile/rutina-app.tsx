@@ -382,10 +382,12 @@ export function RutinaApp() {
                 v3.2 (audit paritas mobile/desktop): cahaya ambien tiga blob
                 DIHAPUS — di ponsel blob hijau pucat terlihat mencolok di
                 separuh bawah layar sementara desktop tampak cream polos;
-                mock Make memang bidang flat tanpa gradasi. */}
+                mock Make memang bidang flat tanpa gradasi.
+                v5.0: tekstur paper-grid (dot 22px, 6% ink) — kanvas studio
+                bento yang tenang di ATAS warna kertas (bukan pengganti). */}
             <m.div
               aria-hidden="true"
-              className="absolute inset-0"
+              className="paper-grid absolute inset-0"
               initial={false}
               animate={{ backgroundColor: canvas }}
               transition={canvasFade}

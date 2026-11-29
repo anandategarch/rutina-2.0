@@ -17,20 +17,21 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
  * Varian & densitas dipilih lewat prop, semuanya mengacu token
  * semantic (bg-surface-primary, border-border-default, dst.).
  *
- * Aturan Bento: kartu biasa = parchment + hairline; variasi hierarki
- * lewat UKURAN tile (RutinaBentoItem), bukan warna. Varian `module`
- * memakai latar bertint domain (token module-*-soft) — maksimal satu
- * dua tile per layar agar tidak ramai.
+ * Aturan Bento (v5.0 "Bento Sunrise" — styles.csv #39): kartu biasa =
+ * putih melayang + hairline ink + bayangan lembut berlapis TANPA inset
+ * clay; variasi hierarki lewat UKURAN tile (RutinaBentoItem), bukan
+ * warna. Varian `module` memakai latar bertint domain (token
+ * module-*-soft) — maksimal satu dua tile per layar agar tidak ramai.
+ * Hover-lift HANYA lewat kelas opt-in `bento-tile` pada tile interaktif —
+ * kartu statis tidak boleh bergerak (disiplin rutina-3.0).
  *
- * v2.46 (Warm Editorial Productivity 2.0 — Tahap 1): varian surface
- * ekspresif berdasarkan FUNGSI, bukan sekadar border + radius + latar
- * yang sama untuk semua kartu —
+ * Varian surface ekspresif berdasarkan FUNGSI:
  *   - editorial : permukaan planner kertas (paper-surface) — garis
  *                 margin kiri + sapuan aksen; untuk agenda & daftar
  *                 linimasa (Beranda, Kebiasaan).
  *   - botanical : permukaan kebun (garden-surface) — kabut aksen lembut;
  *                 untuk area pertumbuhan (hero progres, streak).
- *   - ledger    : buku kas — parchment dengan garis tebal atas aksen
+ *   - ledger    : buku kas — putih dengan garis tebal atas aksen
  *                 domain; untuk panel keuangan (mutasi, ringkasan).
  *   - data      : panel analitik sunken — bingkai hairline tipis dan
  *                 latar tenggelam; untuk grafik & observatorium.
@@ -39,15 +40,15 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
 export const cardVariants = cva('relative overflow-hidden', {
   variants: {
     variant: {
-      /** Kartu kertas di atas kanvas sand. */
-      default: 'border border-border-default bg-surface-primary',
-      /** Kartu terangkat — bayangan card di atas permukaan utama. */
+      /** Kartu bento — putih melayang dengan bayangan lembut. */
+      default: 'border border-border-default bg-surface-primary shadow-soft',
+      /** Kartu terangkat — bayangan card lebih dalam di atas kanvas. */
       elevated: 'border border-border-default bg-surface-primary shadow-card',
       /** Kartu tinta — kanvas gelap espresso. */
       dark: 'bg-surface-inverse text-content-inverse',
-      /** Kartu brand — matcha penuh, teks putih. */
+      /** Kartu brand — amber fajar penuh, tint ink (AA 6.2:1). */
       brand: 'bg-action-primary text-action-primary-fg',
-      /** Hero espresso + emas (identitas global, tak terbalik dark). */
+      /** Hero sunrise amber (identitas global, tak terbalik dark). */
       hero: 'bg-[linear-gradient(135deg,var(--hero-surface)_0%,var(--hero-surface-raised)_46%,var(--hero-surface)_100%)] text-hero-content shadow-ink-deep',
       /** Tile bertint domain modul — pasangkan prop `module`. */
       module: '',
@@ -60,7 +61,7 @@ export const cardVariants = cva('relative overflow-hidden', {
        * (garden-surface); untuk hero progres & area pertumbuhan. */
       botanical: 'garden-surface',
       /** Kartu ledger — buku kas: garis tebal atas aksen domain di atas
-       * parchment (hairline di sisi lain). */
+       * putih (hairline di sisi lain). */
       ledger: 'border border-border-default border-t-2 border-t-module-accent bg-surface-primary',
       /** Kartu data — panel analitik: latar sunken + hairline tipis. */
       data: 'border border-border-default/60 bg-surface-sunken',
@@ -83,7 +84,8 @@ export const cardVariants = cva('relative overflow-hidden', {
     /* v2.37: default lg → 2xl — audit menemukan SEMUA kartu seksi layar
        (home/kebiasaan/stats/day-detail) menulis radius="2xl" eksplisit;
        default kini mencerminkan realitas. Context-rail (kartu inspektur
-       padat) tetap lg secara eksplisit. */
+       padat) tetap lg secara eksplisit. v5.0: rounded-2xl = 24px —
+       radius inti Bento Box Grid. */
     radius: '2xl',
   },
 })

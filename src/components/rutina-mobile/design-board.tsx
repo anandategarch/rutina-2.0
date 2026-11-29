@@ -373,12 +373,12 @@ export function DesignBoard({
             <BoardSection
               index="03"
               title="Tipografi"
-              desc="Nunito untuk display & suara editorial; DM Sans untuk teks operasional. Skala fluid berbasis container (cqi)."
+              desc="Plus Jakarta Sans SEKELUARGA untuk display & teks operasional (v5). Skala fluid berbasis container (cqi)."
             >
               <div className="space-y-3">
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Display · Nunito · text-fluid-hero
+                    Display · Plus Jakarta Sans · text-fluid-hero
                   </p>
                   <p
                     className={`${editorialFont.className} text-fluid-hero mt-1 font-semibold text-content-primary`}
@@ -388,7 +388,7 @@ export function DesignBoard({
                 </RutinaCard>
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Judul · Nunito · text-fluid-title
+                    Judul · Plus Jakarta Sans · text-fluid-title
                   </p>
                   <p
                     className={`${editorialFont.className} text-fluid-title mt-1 font-semibold text-content-primary`}
@@ -398,7 +398,7 @@ export function DesignBoard({
                 </RutinaCard>
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Body · Geist · text-fluid-body
+                    Body · Plus Jakarta Sans · text-fluid-body
                   </p>
                   <p className="text-fluid-body mt-1 font-normal text-content-secondary">
                     Kebiasaan kecil yang konsisten mengalahkan motivasi besar

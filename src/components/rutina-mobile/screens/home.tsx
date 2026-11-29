@@ -1614,7 +1614,7 @@ export default function HomeScreen() {
       >
         <MotionCard
           visitKey="home-mood"
-          className="rounded-2xl bg-editorial-surface p-5 shadow-soft"
+          className="bento-tile rounded-2xl bg-editorial-surface p-5 shadow-soft"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
@@ -1692,8 +1692,9 @@ export default function HomeScreen() {
         as="section"
         visitKey="home-jurnal-door"
         aria-label="Jurnal dan catatan"
-        /* v3.1 mock Make "Dear me," — kartu jurnal lavender. */
-        className="relative overflow-hidden rounded-2xl bg-module-journal-soft p-5 shadow-soft"
+        /* v3.1 mock Make "Dear me," — kartu jurnal lavender.
+           v5.0: bento-tile — pintu interaktif mendapat hover-lift bento. */
+        className="bento-tile relative overflow-hidden rounded-2xl bg-module-journal-soft p-5 shadow-soft"
       >
         <div className="flex flex-wrap items-center gap-3.5">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-primary/90 text-module-journal-strong">
