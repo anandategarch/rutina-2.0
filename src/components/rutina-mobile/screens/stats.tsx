@@ -94,6 +94,8 @@ import {
 import { RutinaBentoGrid, RutinaBentoItem } from '../rutina-bento'
 import { RutinaEmptyState } from '../rutina-empty-state'
 import { RutinaMetric } from '../rutina-metric'
+import { Sparkline } from '../chart-kit'
+import { isCardioKind } from '../fitness/fit-utils'
 import { RutinaSectionHeader } from '../rutina-section-header'
 import { SmoothScrollArea } from '../smooth-scroll-area'
 import { WordReveal } from '../word-reveal'
@@ -593,6 +595,11 @@ export default function StatsScreen() {
       sched,
       done,
       missions,
+      /* v6.2 (angka jadi grafik): deret kepatuhan harian 30 hari —
+         bahan sparkline tren di bawah KPI konsistensi hero. */
+      pct30: sched30.map((sd) =>
+        sd.scheduled > 0 ? sd.done / sd.scheduled : 0,
+      ),
     }
   }, [habits, completions, today, trendAvgRaw])
 
@@ -666,11 +673,26 @@ export default function StatsScreen() {
      Bugar; grafik lengkap (tonase, PR, asupan, tidur/energi/hidrasi)
      tidak diduplikasi dari modul Bugar. Semua angka dari data nyata,
      dibungkus useMemo (pola perf yang sama dengan derivasi sebelumnya). ===== */
-  const { fitSessions, fitMinutes, cardio30, lastWeight, weightDelta, weightSpark } =
+  const { fitSessions, fitMinutes, cardio30, lastWeight, weightDelta, weightSpark, fitDaily } =
     useMemo(() => {
       const since30 = addDaysISO(today, -30)
       const recent = workouts.filter((w) => w.date >= since30)
       const wSeries = weightSeries(bodyLogs)
+      /* v6.2 (angka jadi grafik): deret harian 30 hari — sesi, menit,
+         dan km kardio per hari; bahan sparkline mini trio metrik
+         “Bugar & Tubuh” (pola weightSpark yang sudah ada). */
+      const dayIdx = new Map<string, number>()
+      for (let i = 0; i < 30; i++) dayIdx.set(addDaysISO(today, -i), 29 - i)
+      const sesi = new Array(30).fill(0)
+      const menit = new Array(30).fill(0)
+      const km = new Array(30).fill(0)
+      for (const w of recent) {
+        const i = dayIdx.get(w.date)
+        if (i == null) continue
+        sesi[i] += 1
+        menit[i] += w.duration || 0
+        if (isCardioKind(w.kind)) km[i] += w.distance ?? 0
+      }
       return {
         fitSessions: recent.length,
         fitMinutes: recent.reduce((a, w) => a + w.duration, 0),
@@ -683,6 +705,7 @@ export default function StatsScreen() {
         /* v2.39 (audit visual data): deret berat 14 catatan terakhir —
            bahan sparkline mini di bawah metrik “Berat terakhir”. */
         weightSpark: wSeries.slice(-14).map((s) => s.kg),
+        fitDaily: { sesi, menit, km },
       }
     }, [workouts, bodyLogs, today])
 
@@ -1166,6 +1189,19 @@ export default function StatsScreen() {
                     ? `${kpi.done} dari ${kpi.sched} terjadwal selesai`
                     : 'Belum ada jadwal kebiasaan'}
                 </p>
+                {/* v6.2 (angka jadi grafik): tren kepatuhan harian 30 hari
+                    — sparkline mengikuti permukaan hero (stroke terang di
+                    atas kanvas gelap); hanya saat ada jadwal. */}
+                {kpi.sched > 0 && (
+                  <Sparkline
+                    data={kpi.pct30}
+                    height={26}
+                    strokeWidth={2}
+                    color="var(--hero-accent, var(--module-accent-strong))"
+                    label="Persentase kepatuhan harian, 30 hari terakhir"
+                    className="mt-2"
+                  />
+                )}
                 {/* Baris sekunder — misi, streak berjalan, rekor; hairline
                     atas, dibaca sekali sapuan, tanpa kotak. */}
                 <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1.5 border-t border-hero-content-muted/20 pt-3 text-meta text-hero-content-muted">
@@ -1221,12 +1257,28 @@ export default function StatsScreen() {
                 value={fitSessions}
                 unit="sesi"
                 size="sm"
+                spark={
+                  fitDaily.sesi.some((v) => v > 0)
+                    ? {
+                        data: fitDaily.sesi,
+                        label: 'Sesi latihan per hari, 30 hari terakhir',
+                      }
+                    : undefined
+                }
               />
               <RutinaMetric
                 label="Total durasi"
                 value={fitMinutes}
                 unit="menit"
                 size="sm"
+                spark={
+                  fitDaily.menit.some((v) => v > 0)
+                    ? {
+                        data: fitDaily.menit,
+                        label: 'Menit latihan per hari, 30 hari terakhir',
+                      }
+                    : undefined
+                }
               />
               <RutinaMetric
                 label="Kardio"
@@ -1234,6 +1286,14 @@ export default function StatsScreen() {
                 unit="km"
                 size="sm"
                 caption={`${cardio30.sessions} sesi jalan/lari`}
+                spark={
+                  fitDaily.km.some((v) => v > 0)
+                    ? {
+                        data: fitDaily.km,
+                        label: 'Kilometer kardio per hari, 30 hari terakhir',
+                      }
+                    : undefined
+                }
               />
               <div>
                 <RutinaMetric

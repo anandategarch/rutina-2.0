@@ -51,6 +51,7 @@ import {
   type WoRange,
 } from '../store'
 import { Counter } from '../counter'
+import { MiniBars, ProgressRing, Sparkline } from '../chart-kit'
 import { RutinaTabs, RutinaTabsList, RutinaTabsTrigger } from '../rutina-tabs'
 import {
   activitySummary,
@@ -1722,6 +1723,38 @@ export default function BugarScreen() {
         .reduce((a, w) => a + kcalOf(w, weight), 0),
     [workouts, weight],
   )
+  /* v6.2 (angka jadi grafik): deret harian pekan berjalan Senin–Minggu
+     untuk sparkline rel hero (sesi/tonase/hari aktif), MiniBars kkal,
+     dan mode lari/badminton/barbel — dari `workouts` yang sama dengan
+     agregat `week` (satu sumber kebenaran); kcal memakai berat tercatat
+     seperti weekKcal. */
+  const weekDaily = useMemo(() => {
+    const { start, end } = weekRange()
+    const days = Array.from({ length: 7 }, (_, i) => addDaysISO(start, i))
+    const idx = new Map(days.map((iso, i) => [iso, i]))
+    const sesi = new Array(7).fill(0)
+    const tonase = new Array(7).fill(0)
+    const kcal = new Array(7).fill(0)
+    const km = new Array(7).fill(0)
+    const jam = new Array(7).fill(0)
+    const beban = new Array(7).fill(0)
+    for (const w of workouts) {
+      const i = idx.get(w.date)
+      if (i == null || w.date > end) continue
+      sesi[i] += 1
+      tonase[i] += tonaseOf(w)
+      kcal[i] += kcalOf(w, weight)
+      if (isCardioKind(w.kind)) {
+        km[i] += w.distance ?? 0
+      } else if (w.kind === 'badminton') {
+        jam[i] += (w.duration || 0) / 60
+      } else if (w.kind === 'beban') {
+        beban[i] += 1
+      }
+    }
+    const todayIdx = days.indexOf(todayISO())
+    return { sesi, tonase, kcal, km, jam, beban, todayIdx }
+  }, [workouts, weight])
 
   /* ===== Coach Bugar — derivasi dari data pengguna ===== */
   const readiness = useMemo(() => readinessOf(bodyLogs), [bodyLogs])
@@ -1999,6 +2032,17 @@ export default function BugarScreen() {
                 <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
                   total sesi
                 </p>
+                {weekDaily.sesi.some((v) => v > 0) && (
+                  <Sparkline
+                    data={weekDaily.sesi}
+                    height={16}
+                    strokeWidth={1.75}
+                    area={false}
+                    showDot={false}
+                    label="Sesi latihan per hari pekan ini"
+                    className="mt-1.5"
+                  />
+                )}
               </div>
               <div className="min-w-0">
                 <p className="flex items-baseline">
@@ -2014,6 +2058,17 @@ export default function BugarScreen() {
                 <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
                   tonase barbel
                 </p>
+                {weekDaily.tonase.some((v) => v > 0) && (
+                  <Sparkline
+                    data={weekDaily.tonase}
+                    height={16}
+                    strokeWidth={1.75}
+                    area={false}
+                    showDot={false}
+                    label="Tonase barbel per hari pekan ini"
+                    className="mt-1.5"
+                  />
+                )}
               </div>
               <div className="min-w-0">
                 <p className="flex items-baseline">
@@ -2025,6 +2080,29 @@ export default function BugarScreen() {
                 <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
                   hari aktif
                 </p>
+                {/* Petak 7 hari — satu petak per hari pekan ini; terisi
+                    penuh hari yang punya sesi (komparasi biner antar-
+                    hari, bukan tren — sesuai karakter data). */}
+                {weekDaily.sesi.some((v) => v > 0) && (
+                  <span
+                    className="mt-1.5 flex gap-1"
+                    role="img"
+                    aria-label="Hari aktif pekan ini: Senin sampai Minggu, terisi pada hari yang ada sesi latihan"
+                  >
+                    {weekDaily.sesi.map((v, i) => (
+                      <span
+                        key={i}
+                        aria-hidden="true"
+                        className={
+                          'h-1.5 flex-1 rounded-full ' +
+                          (v > 0
+                            ? 'bg-module-accent-fg'
+                            : 'bg-module-accent-fg/20')
+                        }
+                      />
+                    ))}
+                  </span>
+                )}
               </div>
             </m.div>
           </div>
@@ -2052,6 +2130,17 @@ export default function BugarScreen() {
               <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
                 lari &amp; jalan{week.runSessions > 0 ? ` · ${week.runSessions}×` : ''}
               </p>
+              {weekDaily.km.some((v) => v > 0) && (
+                <Sparkline
+                  data={weekDaily.km}
+                  height={16}
+                  strokeWidth={1.75}
+                  area={false}
+                  showDot={false}
+                  label="Jarak lari dan jalan per hari pekan ini"
+                  className="mt-1.5"
+                />
+              )}
             </div>
             <div className="min-w-0">
               <p className="flex items-baseline">
@@ -2065,6 +2154,17 @@ export default function BugarScreen() {
               <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
                 badminton{week.badmintonSessions > 0 ? ` · ${week.badmintonSessions}×` : ''}
               </p>
+              {weekDaily.jam.some((v) => v > 0) && (
+                <Sparkline
+                  data={weekDaily.jam}
+                  height={16}
+                  strokeWidth={1.75}
+                  area={false}
+                  showDot={false}
+                  label="Jam badminton per hari pekan ini"
+                  className="mt-1.5"
+                />
+              )}
             </div>
             <div className="min-w-0">
               <p className="flex items-baseline">
@@ -2076,6 +2176,17 @@ export default function BugarScreen() {
               <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
                 latihan barbel
               </p>
+              {weekDaily.beban.some((v) => v > 0) && (
+                <Sparkline
+                  data={weekDaily.beban}
+                  height={16}
+                  strokeWidth={1.75}
+                  area={false}
+                  showDot={false}
+                  label="Sesi barbel per hari pekan ini"
+                  className="mt-1.5"
+                />
+              )}
             </div>
           </m.div>
 
@@ -2105,15 +2216,27 @@ export default function BugarScreen() {
             </div>
           )}
 
-          {/* Footer angka pekan — estimasi kkal terbakar dalam satu baris
-              eyebrow ringkas; tonase barbel telah naik ke rel metrik hero
-              (v2.46) agar tidak tumpang-tindih dengan metrik utama. */}
+          {/* Footer angka pekan — estimasi kkal terbakar kini ditemani
+              MiniBars kkal/hari (v6.2 angka jadi grafik); tonase barbel
+              telah naik ke rel metrik hero (v2.46). */}
           {weekKcal > 0 && (
-            <p className="mt-2.5 text-eyebrow font-medium leading-relaxed text-module-accent-fg/80">
-              {`≈ ${weekKcal.toLocaleString('id-ID')} kkal terbakar pekan ini${
-                weight == null ? ' (asumsi 60 kg — timbang dirimu di tab Tubuh)' : ''
-              }`}
-            </p>
+            <div className="mt-2.5">
+              <p className="text-eyebrow font-medium leading-relaxed text-module-accent-fg/80">
+                {`≈ ${weekKcal.toLocaleString('id-ID')} kkal terbakar pekan ini${
+                  weight == null ? ' (asumsi 60 kg — timbang dirimu di tab Tubuh)' : ''
+                }`}
+              </p>
+              {weekDaily.kcal.some((v) => v > 0) && (
+                <MiniBars
+                  data={weekDaily.kcal.map((v) => ({ value: Math.round(v) }))}
+                  highlightIndex={weekDaily.todayIdx >= 0 ? weekDaily.todayIdx : undefined}
+                  height={32}
+                  labelEvery={7}
+                  label="Kalori terbakar per hari pekan ini"
+                  className="mt-1.5"
+                />
+              )}
+            </div>
           )}
         </div>
       </MotionCard>
@@ -2230,14 +2353,33 @@ export default function BugarScreen() {
                 </p>
               </div>
               {readiness && (
-                <p className="shrink-0 text-right">
-                  <span className="block text-kpi font-bold leading-none tabular-nums text-content-primary">
-                    {readiness.score}
-                  </span>
-                  <span className="block text-chart-label font-semibold uppercase tracking-wide text-content-muted">
-                    / 100
-                  </span>
-                </p>
+                /* v6.2 (angka jadi grafik, skill charts.csv L9: "Single
+                   KPI per gauge" — ring progres menggantikan angka polos;
+                   skor & label tetap terbaca di tengah + teks kiri. Warna
+                   semantik: siap ≥70 hijau, cukup ≥45 amber, rendah merah. */
+                <ProgressRing
+                  progress={readiness.score / 100}
+                  size={56}
+                  thickness={6}
+                  color={
+                    readiness.score >= 70
+                      ? 'var(--chart-stroke-1)'
+                      : readiness.score >= 45
+                        ? 'var(--warning)'
+                        : 'var(--chart-out-strong)'
+                  }
+                  label={`Skor kesiapan latihan ${Math.round(readiness.score)} dari 100 — ${readiness.label}`}
+                  center={
+                    <span className="flex flex-col items-center leading-none">
+                      <span className="text-kpi-sm font-bold tabular-nums text-content-primary">
+                        {Math.round(readiness.score)}
+                      </span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-content-muted">
+                        /100
+                      </span>
+                    </span>
+                  }
+                />
               )}
             </div>
             {readiness ? (
