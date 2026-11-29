@@ -1,21 +1,21 @@
-import { Nunito } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 
 /**
- * Font aksen editorial Rutina v4 — Nunito.
+ * Font identitas Rutina v5 — Plus Jakarta Sans.
  *
- * Redesain v4.0 "Warm Clay Play": suara editorial aplikasi (wordmark
- * splash, sapaan Beranda, judul kartu jurnal, kutipan) kini memakai
- * Nunito — terminal bulat wajib gaya claymorphism (pedoman typography.csv
- * #71 "Claymorphism Mobile" dari skill UI UX Pro Max). Nunito Black 900
- * untuk momen brand terbesar, italic untuk kutipan yang hangat.
+ * Redesain v5.0 "Bento Sunrise": tipografi SEKELUARGA mengikuti pairing
+ * "Friendly SaaS" (typography.csv #13 dari skill UI UX Pro Max) — satu
+ * keluarga geometris-humanis modern untuk display DAN body, menggantikan
+ * pasangan Nunito (display) + DM Sans (body) v4.
  *
- * Instance yang sama juga dipakai RootLayout sebagai --font-nunito
- * (dipetakan ke --font-display di globals.css) — satu unduhan font,
- * dua peran: display operasional & aksen editorial.
+ * Instance bersama yang sama dipakai RootLayout sebagai --font-jakarta
+ * (dipetakan ke --font-display DAN --font-sans di globals.css) — satu
+ * unduhan font, dua peran: display operasional & aksen editorial
+ * (sapaan Beranda, wordmark splash, kutipan — italic untuk hangat).
  */
-export const editorialFont = Nunito({
+export const editorialFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['700', '800', '900'],
+  weight: ['400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
-  variable: '--font-nunito',
+  variable: '--font-jakarta',
 })

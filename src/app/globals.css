@@ -17,50 +17,60 @@
    nilai heksadesimal arbitrer. Primitive hanya dirujuk oleh lapisan
    semantic, tidak pernah langsung oleh komponen.
 
-   v4.0 "Warm Clay Play" (redesain total — fondasi UI UX Pro Max):
-   identitas berpindah ke claymorphism hangat yang ceria. Kanvas krem
-   amber (#FFFBEB), kartu putih, CTA amber panggang (#B45309), aksen
-   permen per domain (kebiasaan emerald · bugar orange · keuangan teal ·
-   jurnal violet · statistik fuchsia · profil cocoa). Bayangan ganda
-   khas clay (drop hangat + inset highlight putih), radius penuh 10–30,
-   tipografi Nunito (display, terminal bulat) + DM Sans (operasional).
+   v5.0 "BENTO SUNRISE" (redesain total — fondasi UI UX Pro Max):
+   identitas berpindah dari claymorphism v4 menjadi STUDIO BENTO MODERN
+   yang hangat. Kanvas kertas hangat (#F4F1EA) bertekstur titik halus,
+   kartu putih melayang (radius 24px, bayangan berlapis lembut TANPA
+   inset clay), CTA amber fajar cerah (#D97706) bertinta ink hangat,
+   aksen habit green (#059669), anchor gelap espresso-ink di sidebar,
+   tipografi tunggal Plus Jakarta Sans, dan hover-lift bento 1.02.
 
    Sumber keputusan — skill UI UX Pro Max (nextlevelbuilder):
-   · ui-reasoning #94 Habit Tracker → Claymorphism + Vibrant Block-based,
-     palet streak amber + habit green (colors.csv Habit Tracker):
-     primary #D97706, accent #059669, bg #FFFBEB, fg #0F172A→#292524,
-     border #FAEEE1→amber-900/14%, destructive #DC2626, ring #D97706.
-   · typography.csv #71 "Claymorphism Mobile" → Nunito 800/900 seluruh
-     judul (terminal bulat wajib) + DM Sans 500 body.
-   · styles.csv claymorphism → radius 16–24 (diangkat 10–30), bayangan
-     ganda inner+outer, soft press 200ms, bounce cubic-bezier(0.34,1.56,.64,1).
-   · motion.csv → mikro 150–200ms, kartu 200–300ms, stagger 30–50ms,
+   · styles.csv #39 "Bento Box Grid" → grid modular 1×1/2×1/2×2,
+     --grid-gap 16px, --card-radius 24px, --card-bg #FFFFFF,
+     --page-bg #F5F5F7 (adaptasi hangat #F4F1EA), hover scale 1.02,
+     responsif 4→2→1 kolom.
+   · colors.csv #94 Habit Tracker palette → primary #D97706 dengan
+     on-primary INK (bukan putih — putih di atas amber gagal AA),
+     accent #059669 habit green, border #FAEEE1→amber-900/10%,
+     destructive #DC2626, ring #D97706; kanvas krem #FFFBEB diadaptasi
+     menjadi kertas hangat #F4F1EA yang lebih tenang.
+   · styles.csv #16 "Micro-interactions" → umpan balik 50–200ms,
+     hover-lift kartu 240ms, tekan scale 0.98.
+   · typography.csv #13 "Friendly SaaS" → Plus Jakarta Sans SEKELUARGA
+     (display + body) — modern-humanis, pengganti pasangan Nunito/DM Sans.
+   · motion.csv → mikro 150ms, kartu 200–300ms, stagger bento 40–60ms,
      exit 60–70% dari enter (tokens.ts).
+   · Referensi chart kit rutina-3.0: token semantik keluar/masuk/netral
+     (--chart-out, --chart-neutral) + disiplin warna seri.
    ===================================================================== */
 
 /* ---------- Lapisan 1 · Primitive tokens (nilai brand) ---------- */
 :root {
-  /* Roast — jangkar identitas gelap: sidebar, permukaan inverse, dasar
-     hero. Nama variabel dipertahankan dari v3.1 agar seluruh konsumen
-     tetap hidup; nilai kini amber-950 hangat, bukan hijau forest. */
-  --palette-forest: #451a03;
-  --palette-forest-deep: #331302;
-  --palette-forest-raised: #5c2e0e;
+  /* Espresso-ink — jangkar identitas gelap: sidebar, permukaan inverse,
+     dasar hero. Nama variabel dipertahankan dari v3.1 agar seluruh
+     konsumen tetap hidup; nilai kini espresso hangat netral (bukan
+     roast amber v4) — kanvas berubah, jangkar menenangkan. */
+  --palette-forest: #251e15;
+  --palette-forest-deep: #191410;
+  --palette-forest-raised: #362c1f;
   --palette-forest-ink: #292524;
-  /* Cream — kanvas utama & kartu putih */
-  --palette-cream: #fffbeb;
+  /* Paper — kanvas utama & kartu putih (v5: kertas hangat, bukan krem
+     amber — netral yang membiarkan kartu & aksen bernapas). */
+  --palette-cream: #f4f1ea;
   --palette-cream-card: #ffffff;
-  --palette-cream-text: #fff8e7;
-  /* Beige — kartu editorial & permukaan sekunder (amber-100) */
-  --palette-beige: #fef3c7;
-  /* Amber lembut — pil aktif, seleksi teks, kabut garden (pewaris sage) */
-  --palette-sage: #fcd34d;
-  --palette-sage-pale: #fdefb8;
-  --palette-sage-deep: #b45309;
+  --palette-cream-text: #f5f2e8;
+  /* Sand — kartu editorial & permukaan sekunder (pewaris beige amber). */
+  --palette-beige: #f1ebdd;
+  /* Amber lembut — pil aktif, seleksi teks, kabut garden (pewaris sage).
+     v5: aksen fajar #D97706 menjadi PRIMARY (palette Habit Tracker). */
+  --palette-sage: #fde68a;
+  --palette-sage-pale: #fbefd0;
+  --palette-sage-deep: #d97706;
   --palette-sage-ink: #92400e;
   /* Amber — pil streak & aksen brand */
   --palette-tan: #f59e0b;
-  --palette-tan-soft: #fef3c7;
+  --palette-tan-soft: #fdf0d5;
   --palette-tan-deep: #b45309;
   /* Orange — domain Bugar */
   --palette-peach: #ffedd5;
@@ -74,16 +84,16 @@
   --palette-lavender: #ede9fe;
   --palette-lavender-deep: #6d28d9;
 
-  /* ---- Primitive dekoratif (pewaris earth-tone lama; dipakai SVG,
-         ilustrasi & visualisasi — nilai ikut diperbarui v4) ---- */
+  /* ---- Primitive dekoratif (dipakai SVG, ilustrasi & visualisasi —
+         nilai ikut diperbarui v5) ---- */
   --palette-matcha: #10b981;
   --palette-matcha-action: #059669;
   --palette-matcha-action-deep: #047857;
   --palette-matcha-deep: #059669;
   --palette-matcha-ink: #047857;
   --palette-pistachio: #6ee7b7;
-  --palette-mist: #fef6de;
-  --palette-sand: #fff9e3;
+  --palette-mist: #f5f0e4;
+  --palette-sand: #f7f3e6;
   --palette-parchment: #fffdf7;
   --palette-espresso: #292524;
   --palette-espresso-soft: #44403c;
@@ -92,7 +102,7 @@
   --palette-terracotta: #dc2626;
   --palette-clay: #fb923c;
   --palette-gold: #fbbf24;
-  --palette-linen: #fff7e6;
+  --palette-linen: #f6f2e7;
   --palette-eucalyptus: #14b8a6;
   --palette-bronze: #d97706;
   --palette-mauve: #c4b5fd;
@@ -101,14 +111,15 @@
 
 /* ---------- Lapisan 2 · Semantic tokens ---------- */
 :root {
-  /* Kanvas & permukaan — v4.0: kanvas krem amber, kartu putih,
-     permukaan inverse = roast gelap (kartu statistik, sidebar, hero). */
+  /* Kanvas & permukaan — v5.0: kanvas kertas hangat + tekstur titik,
+     kartu putih melayang, permukaan inverse = espresso (kartu statistik,
+     sidebar, hero). */
   --background: var(--palette-cream);
   --foreground: var(--palette-forest-ink);
 
   --surface-primary: var(--palette-cream-card);
   --surface-secondary: var(--palette-beige);
-  --surface-sunken: var(--palette-cream);
+  --surface-sunken: #ece7db;
   --surface-inverse: var(--palette-forest);
   --surface-inverse-raised: var(--palette-forest-deep);
 
@@ -118,32 +129,36 @@
   --content-muted: #79716b;
   --content-inverse: var(--palette-cream-text);
 
-  /* Garis & aksi — v4.0: aksi utama = pil amber panggang (#B45309,
-     4.5:1 di atas teks putih), hover roast dalam. */
-  --border-default: rgb(120 53 15 / 14%);
-  --border-strong: rgb(120 53 15 / 26%);
+  /* Garis & aksi — v5.0: CTA amber fajar (#D97706) dengan tint INK
+     hangat (bukan putih — putih di atas amber-600 hanya 2.7:1; ink
+     #231F1A mencapai 6.2:1 AA). Hover "memanas" lebih terang (#EA8E0F,
+     6.6:1) — bahasa fajar: naik = menyala. */
+  --border-default: rgb(41 32 16 / 10%);
+  --border-strong: rgb(41 32 16 / 20%);
   --action-primary: var(--palette-sage-deep);
-  --action-primary-fg: #ffffff;
-  --action-hover: var(--palette-sage-ink);
+  --action-primary-fg: #231f1a;
+  --action-hover: #ea8e0f;
 
-  /* Hero — kartu fokus amber panggang + aksen amber muda. TIDAK ikut
-     terbalik dark mode. */
-  --hero-surface: #b45309;
+  /* Hero — kartu fokus sunrise amber + aksen amber muda. TIDAK ikut
+     terbalik dark mode. Titik terang gradasi #C96805 menjaga teks
+     putih-cream ≥3.7:1 (setara v4), ujung #92400E 6.3:1. */
+  --hero-surface: #c96805;
   --hero-surface-raised: #92400e;
-  --hero-content: #fffbeb;
-  --hero-content-muted: rgb(255 251 235 / 70%);
+  --hero-content: #fff9ea;
+  --hero-content-muted: rgb(255 249 234 / 70%);
   --hero-accent: #fde68a;
 
-  /* Permukaan editorial — kartu suasana & kutipan: amber-100 di mode
-     terang, arang-amber bertint di mode gelap. */
+  /* Permukaan editorial — kartu suasana & kutipan: sand hangat di mode
+     terang, arang bertint di mode gelap. */
   --editorial-surface: var(--palette-beige);
-  --editorial-surface-deep: #fde68a;
+  --editorial-surface-deep: #f6e7c8;
 
-  /* Warna domain modul — v4.0 Warm Clay: permen per domain.
-     Kebiasaan emerald · Bugar orange · Keuangan teal · Jurnal violet ·
-     Statistik fuchsia · Profil cocoa. Peran: base = ikon/aksen; strong =
-     teks & aksen dalam (kontras AA di atas soft); soft = latar tile/panel
-     domain; fg = teks di atas base. */
+  /* Warna domain modul — permen per domain dipertahankan (identitas
+     domain berubah, bukan bahasa desain). Kebiasaan emerald · Bugar
+     orange · Keuangan teal · Jurnal violet · Statistik fuchsia ·
+     Profil cocoa. Peran: base = ikon/aksen; strong = teks & aksen
+     dalam (kontras AA di atas soft); soft = latar tile/panel domain;
+     fg = teks di atas base. */
   --module-kebiasaan: #059669; /* Emerald */
   --module-kebiasaan-strong: #047857;
   --module-kebiasaan-soft: #d1fae5;
@@ -174,15 +189,15 @@
   --module-profil-soft: #f5efe0;
   --module-profil-fg: #ffffff;
 
-  /* Aksen modul kontekstual — default amber (identitas Beranda/global).
-     Layar menimpa lewat data-module (lihat blok [data-module]). */
+  /* Aksen modul kontekstual — default amber fajar (identitas
+     Beranda/global). Layar menimpa lewat data-module (lihat blok
+     [data-module]). fg ikut INK karena base kini amber terang. */
   --module-accent: var(--palette-sage-deep);
   --module-accent-strong: var(--palette-sage-ink);
   --module-accent-soft: var(--palette-sage-pale);
-  --module-accent-fg: #ffffff;
+  --module-accent-fg: #231f1a;
 
-  /* Status — nilai teks AMAN kontras (≥ 4,5:1) di atas permukaan terang.
-     v4.0: berhasil = emerald-700, peringatan = amber-700, risiko = red-700. */
+  /* Status — nilai teks AMAN kontras (≥ 4,5:1) di atas permukaan terang. */
   --success: #047857;
   --warning: #b45309;
   --content-danger: #b91c1c;
@@ -204,35 +219,41 @@
   --destructive-foreground: #ffffff;
   --border: var(--border-default);
   --input: var(--border-strong);
-  /* Ring fokus (v4.0): amber-700 4,5:1 di atas semua permukaan terang;
+  /* Ring fokus (v5.0): amber-600 di atas semua permukaan terang;
      mode gelap amber-400. */
   --ring: var(--palette-sage-deep);
 
-  /* Grafik — v4.0: permen claymorphism.
+  /* Grafik — disiplin warna seri (warisan v4 + semantik chart kit):
      · chart-N      = warna ISI/area (lembut, untuk fill & dekorasi);
      · chart-stroke = varian GELAP untuk garis & indikator penting di
-       permukaan terang (WCAG 1.4.11 ≥ 3:1). */
+       permukaan terang (WCAG 1.4.11 ≥ 3:1);
+     · chart-out    = SEMANTIK KELUAR/pengeluaran (merah clay);
+     · chart-neutral= seri netral (baseline, pembanding). */
   --chart-1: #34d399; /* emerald */
   --chart-2: #fbbf24; /* amber */
   --chart-3: #2dd4bf; /* teal */
   --chart-4: #a78bfa; /* violet */
   --chart-5: #f472b6; /* pink */
-  --chart-stroke-1: #047857; /* ≥ 3:1 di atas cream */
+  --chart-stroke-1: #047857; /* ≥ 3:1 di atas kertas */
   --chart-stroke-2: #b45309;
   --chart-stroke-3: #0f766e;
   --chart-stroke-4: #6d28d9;
   --chart-stroke-5: #be185d;
+  --chart-out: #ef8a7a;
+  --chart-out-strong: #dc2626;
+  --chart-neutral: #d6d1c4;
+  --chart-neutral-strong: #78716c;
 
-  /* Warna kategori kebiasaan — Color System v4: permen ceria
-     (dipusatkan sebagai token agar Kebiasaan & Statistik konsisten
-     dan mode gelap mendapat varian terang otomatis). */
+  /* Warna kategori kebiasaan — candy ceria (dipusatkan sebagai token agar
+     Kebiasaan & Statistik konsisten dan mode gelap mendapat varian
+     terang otomatis). */
   --habit-cat-kebiasaan: #10b981;
   --habit-cat-kerja: #84cc16;
   --habit-cat-kesehatan: #f97316;
   --habit-cat-pribadi: #ec4899;
   --habit-cat-belajar: #8b5cf6;
 
-  /* Sidebar — v4.0: selalu roast gelap hangat (mode terang & gelap) —
+  /* Sidebar — v5.0: selalu espresso gelap hangat (mode terang & gelap) —
      jangkar identitas; teks cream, pil aktif amber muda. */
   --sidebar: var(--palette-forest);
   --sidebar-foreground: var(--palette-cream-text);
@@ -240,7 +261,7 @@
   --sidebar-primary-foreground: var(--palette-forest);
   --sidebar-accent: var(--palette-forest-raised);
   --sidebar-accent-foreground: var(--palette-cream-text);
-  --sidebar-border: rgb(255 248 231 / 14%);
+  --sidebar-border: rgb(245 242 232 / 14%);
   --sidebar-ring: #fde68a;
 
   /* ---------- Lapisan 3 · Component tokens ---------- */
@@ -248,7 +269,7 @@
      dikendalikan RutinaCard CVA, utilitas rounded-* memakai skala @theme.) */
   --button-height: 2.75rem; /* 44px — target sentuh minimum WCAG */
   --nav-height: 4rem;
-  --sheet-shadow: 0 -18px 48px rgb(69 26 3 / 24%);
+  --sheet-shadow: 0 -18px 48px rgb(28 22 12 / 20%);
   /* Measure kanvas tulis (v2.35) — lebar maksimum kolom konten untuk
      permukaan menulis Jurnal. Dideklarasikan di :root (bukan data-layout)
      karena kanvas menulis dipasang di level cangkang sebagai overlay
@@ -258,41 +279,41 @@
   --layout-content-max: 45rem; /* 720px */
 }
 
-/* Mode gelap — v4.0: kanvas arang-amber (cokelat sangat gelap hangat),
-   permukaan roast, aksen amber terang. Sidebar tetap roast (identitas
-   merek tidak terbalik). */
+/* Mode gelap — v5.0: tonal hangat (bukan inversi) — kanvas espresso
+   sangat gelap, kartu stone gelap berlapis, aksen amber terang. Nilai
+   mengikuti aturan dark-mode skill: desaturasi + uji kontras terpisah. */
 .dark {
-  --background: #1a120b;
-  --foreground: #f7f1e5;
+  --background: #14110c;
+  --foreground: #f5f1e6;
 
-  --surface-primary: #282016;
-  --surface-secondary: #332a1d;
-  --surface-sunken: #150e08;
+  --surface-primary: #1e1a13;
+  --surface-secondary: #292418;
+  --surface-sunken: #110e09;
   --surface-inverse: var(--palette-cream-text);
-  --surface-inverse-raised: rgb(255 248 231 / 85%);
+  --surface-inverse-raised: rgb(245 242 232 / 85%);
 
-  --content-primary: #f7f1e5;
-  --content-secondary: #e3dacc;
-  --content-muted: #a8a196;
+  --content-primary: #f5f1e6;
+  --content-secondary: #e2dbcc;
+  --content-muted: #a9a396;
   --content-inverse: var(--palette-forest-ink);
 
-  --border-default: rgb(247 241 229 / 12%);
-  --border-strong: rgb(247 241 229 / 22%);
+  --border-default: rgb(245 241 230 / 11%);
+  --border-strong: rgb(245 241 230 / 20%);
   --action-primary: #f59e0b;
-  --action-primary-fg: #431407;
+  --action-primary-fg: #231f1a;
   --action-hover: #fbbf24;
 
-  /* Hero tetap amber panggang di kanvas gelap — terang & hangat agar
+  /* Hero tetap sunrise amber di kanvas gelap — terang & hangat agar
      terbedakan dari background; aksen amber muda & teks cream kontras. */
-  --hero-surface: #b45309;
+  --hero-surface: #c96805;
   --hero-surface-raised: #92400e;
-  --hero-content: #fffbeb;
-  --hero-content-muted: rgb(255 251 235 / 70%);
+  --hero-content: #fff9ea;
+  --hero-content-muted: rgb(255 249 234 / 70%);
   --hero-accent: #fde68a;
 
-  /* Editorial gelap — amber-100 menjadi arang ber-tint amber redup. */
-  --editorial-surface: #2e2517;
-  --editorial-surface-deep: #382e1d;
+  /* Editorial gelap — sand hangat menjadi arang ber-tint redup. */
+  --editorial-surface: #292217;
+  --editorial-surface-deep: #342b1b;
 
   /* Warna domain modul — versi gelap: base diterangkan agar kontras di
      atas permukaan arang; strong menjadi aksen teks terang; soft menjadi
@@ -300,38 +321,38 @@
   --module-kebiasaan: #6ee7b7;
   --module-kebiasaan-strong: #a7f3d0;
   --module-kebiasaan-soft: #1d2b22;
-  --module-kebiasaan-fg: #1a120b;
+  --module-kebiasaan-fg: #14110c;
 
   --module-bugar: #fdba74;
   --module-bugar-strong: #fed7aa;
   --module-bugar-soft: #2e221a;
-  --module-bugar-fg: #1a120b;
+  --module-bugar-fg: #14110c;
 
   --module-finance: #5eead4;
   --module-finance-strong: #99f6e4;
   --module-finance-soft: #1b2e29;
-  --module-finance-fg: #1a120b;
+  --module-finance-fg: #14110c;
 
   --module-journal: #c4b5fd;
   --module-journal-strong: #ddd6fe;
   --module-journal-soft: #262035;
-  --module-journal-fg: #1a120b;
+  --module-journal-fg: #14110c;
 
   --module-stats: #f0abfc;
   --module-stats-strong: #f5d0fe;
   --module-stats-soft: #2b1c2e;
-  --module-stats-fg: #1a120b;
+  --module-stats-fg: #14110c;
 
   --module-profil: #ddc9a3;
   --module-profil-strong: #edddb9;
   --module-profil-soft: #2c2417;
-  --module-profil-fg: #1a120b;
+  --module-profil-fg: #14110c;
 
   /* Default aksen kontekstual di kanvas gelap — amber terang. */
   --module-accent: #fbbf24;
   --module-accent-strong: #fde68a;
   --module-accent-soft: #2e2517;
-  --module-accent-fg: #1a120b;
+  --module-accent-fg: #14110c;
 
   /* Status — versi terang untuk kanvas gelap */
   --success: #6ee7b7;
@@ -340,16 +361,16 @@
 
   --primary: var(--action-primary);
   --primary-foreground: var(--action-primary-fg);
-  --secondary: #332a1d;
-  --secondary-foreground: #f7f1e5;
+  --secondary: #292418;
+  --secondary-foreground: #f5f1e6;
   --card: var(--surface-primary);
   --card-foreground: var(--content-primary);
   --popover: var(--surface-primary);
   --popover-foreground: var(--content-primary);
   --muted: var(--surface-secondary);
   --muted-foreground: var(--content-muted);
-  --accent: #332a1d;
-  --accent-foreground: #f7f1e5;
+  --accent: #292418;
+  --accent-foreground: #f5f1e6;
   --destructive: #f87171;
   --destructive-foreground: #450a0a;
   --border: var(--border-default);
@@ -368,6 +389,10 @@
   --chart-stroke-3: var(--chart-3);
   --chart-stroke-4: var(--chart-4);
   --chart-stroke-5: var(--chart-5);
+  --chart-out: #f8a58f;
+  --chart-out-strong: #fca5a5;
+  --chart-neutral: #3a3428;
+  --chart-neutral-strong: #a9a396;
 
   /* Kategori kebiasaan — varian terang untuk kanvas gelap. */
   --habit-cat-kebiasaan: #6ee7b7;
@@ -376,20 +401,21 @@
   --habit-cat-pribadi: #f9a8d4;
   --habit-cat-belajar: #c4b5fd;
 
-  /* Sidebar tetap roast di mode gelap — identitas merek. */
+  /* Sidebar tetap espresso di mode gelap — identitas merek. */
   --sidebar: var(--palette-forest-deep);
   --sidebar-foreground: var(--palette-cream-text);
   --sidebar-primary: #fde68a;
   --sidebar-primary-foreground: var(--palette-forest);
   --sidebar-accent: var(--palette-forest);
   --sidebar-accent-foreground: var(--palette-cream-text);
-  --sidebar-border: rgb(255 248 231 / 12%);
+  --sidebar-border: rgb(245 242 232 / 12%);
   --sidebar-ring: #fde68a;
 
-  /* Bayangan mode gelap — inset highlight putih khas clay tidak tampak
-     di permukaan gelap; ganti dengan bayangan hitam murni. */
-  --shadow-card: 0 6px 18px rgb(0 0 0 / 35%);
-  --shadow-lift: 0 12px 28px rgb(0 0 0 / 45%);
+  /* Bayangan mode gelap — kartu naik dari kanvas lewat bayangan hitam
+     murni (tanpa inset highlight). */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 8px 24px rgb(0 0 0 / 30%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 14px 32px rgb(0 0 0 / 40%);
   --shadow-pop: 0 18px 42px rgb(0 0 0 / 50%);
   --sheet-shadow: 0 -18px 48px rgb(0 0 0 / 55%);
 }
@@ -401,8 +427,6 @@
   /* Primitive — utilitas bg-matcha, text-espresso, dst. tetap hidup.
      Pemakaian primitive dibatasi elemen dekoratif/ilustrasi; komponen
      fungsional wajib memakai token semantic. */
-  /* v4.0 Warm Clay — primitif tersedia sebagai utilitas untuk kartu
-     pastel domain & elemen dekoratif. */
   --color-forest: var(--palette-forest);
   --color-forest-deep: var(--palette-forest-deep);
   --color-forest-raised: var(--palette-forest-raised);
@@ -534,6 +558,11 @@
   --color-chart-stroke-3: var(--chart-stroke-3);
   --color-chart-stroke-4: var(--chart-stroke-4);
   --color-chart-stroke-5: var(--chart-stroke-5);
+  /* Semantik chart kit v5 (referensi rutina-3.0) — keluar/netral. */
+  --color-chart-out: var(--chart-out);
+  --color-chart-out-strong: var(--chart-out-strong);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-neutral-strong: var(--chart-neutral-strong);
   /* Kategori kebiasaan — utilitas bg-habit-cat-*, dst. */
   --color-habit-cat-kebiasaan: var(--habit-cat-kebiasaan);
   --color-habit-cat-kerja: var(--habit-cat-kerja);
@@ -549,11 +578,12 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Tipografi v4.0 — DM Sans untuk semua konten operasional (body,
-     navigasi, data); Nunito untuk display/judul (terminal bulat wajib
-     gaya claymorphism). Mono dipertahankan untuk angka teknis. */
-  --font-sans: var(--font-dm-sans);
-  --font-display: var(--font-nunito);
+  /* Tipografi v5.0 — Plus Jakarta Sans SEKELUARGA (typography.csv #13
+     "Friendly SaaS"): satu instance `--font-jakarta` melayani display
+     DAN body — geometris-humanis, modern, tanpa kembaran unduhan.
+     Mono dipertahankan untuk angka teknis. */
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
 
   /* ===== Tipografi System v1 — skala baku seluruh layar =====
@@ -566,9 +596,8 @@
        section     15  judul seksi — normal case, semibold
        section-lg  16  judul seksi utama blok (dengan eyebrow+deskripsi)
      Aturan pakai:
-     · DM Sans untuk SEMUA konten operasional (navigasi, kartu, formulir,
-       data). Nunito untuk display: judul halaman, sapaan Beranda,
-       wordmark, kutipan & judul jurnal.
+     · Plus Jakarta Sans untuk SEMUA konten (display & operasional) —
+       hierarki dibangun lewat ukuran + weight, bukan keluarga berbeda.
      · Eyebrow adalah satu-satunya pemakai uppercase yang wajar; judul
        seksi & kartu normal case agar tidak terasa dashboard administratif.
      · Angka penting memakai tabular-nums — bukan serif/dekoratif. */
@@ -606,30 +635,29 @@
   --text-kpi-hero: 40px;
   --text-kpi-hero--line-height: 1;
 
-  /* Radius — skala claymorphism v4.0 (dinaikkan dari v3.1 8–28):
-     sudut bulat penuh adalah identitas clay (16–24px inti skill,
-     diperluas 10–30 agar skala kecil tetap hidup). */
+  /* Radius — skala Bento v5.0 (styles.csv #39: card-radius 24px):
+     sudut inti 18–24; skala kecil tetap hidup untuk chip & input. */
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-xl: 22px;
-  --radius-2xl: 26px;
-  --radius-sheet: 30px;
+  --radius-2xl: 24px;
+  --radius-sheet: 28px;
 
-  /* Elevasi — bayangan ganda clay (drop hangat amber-900 + inset
-     highlight putih di tepi atas): kartu terasa lunak & dapat ditekan. */
-  --shadow-soft: 0 2px 10px rgb(120 53 15 / 7%);
+  /* Elevasi — bayangan berlapis lembut bento (TANPA inset clay): kartu
+     putih melayang tenang di atas kanvas kertas; lift untuk hover. */
+  --shadow-soft: 0 1px 2px rgb(28 22 12 / 5%), 0 2px 8px rgb(28 22 12 / 5%);
   --shadow-card:
-    0 6px 18px rgb(120 53 15 / 10%),
-    inset 0 1px 0 rgb(255 255 255 / 55%);
+    0 1px 2px rgb(28 22 12 / 6%),
+    0 4px 16px rgb(28 22 12 / 7%);
   --shadow-lift:
-    0 12px 28px rgb(120 53 15 / 15%),
-    inset 0 1px 0 rgb(255 255 255 / 60%);
-  --shadow-pop: 0 18px 42px rgb(120 53 15 / 20%);
-  --shadow-ink: 0 10px 28px rgb(26 18 11 / 42%);
-  --shadow-ink-deep: 0 24px 56px rgb(26 18 11 / 55%);
-  --shadow-leaf: 0 16px 38px rgb(217 119 6 / 38%);
-  --shadow-gold: 0 12px 30px rgb(251 191 36 / 45%);
+    0 2px 4px rgb(28 22 12 / 6%),
+    0 14px 32px rgb(28 22 12 / 13%);
+  --shadow-pop: 0 18px 42px rgb(28 22 12 / 17%);
+  --shadow-ink: 0 10px 28px rgb(15 11 5 / 42%);
+  --shadow-ink-deep: 0 24px 56px rgb(15 11 5 / 55%);
+  --shadow-leaf: 0 16px 38px rgb(217 119 6 / 32%);
+  --shadow-gold: 0 12px 30px rgb(251 191 36 / 42%);
   --shadow-sheet: var(--sheet-shadow);
 }
 
@@ -685,12 +713,13 @@
     --module-accent-fg: var(--module-profil-fg);
   }
   /* Beranda — amber eksplisit (identik aksen default global; dideklarasikan
-     agar layar Beranda tetap mandiri bila default global suatu saat berubah). */
+     agar layar Beranda tetap mandiri bila default global suatu saat berubah).
+     fg ikut INK karena base amber terang (AA di atas #D97706). */
   [data-module='home'] {
     --module-accent: var(--palette-sage-deep);
     --module-accent-strong: var(--palette-sage-ink);
     --module-accent-soft: var(--palette-sage-pale);
-    --module-accent-fg: #ffffff;
+    --module-accent-fg: #231f1a;
   }
 
   /* ===== Layout Grammar — satu produk, lima ruang kerja =====
@@ -707,10 +736,8 @@
      (laboratorium data) · writing-room (ruang tulis tenang) ·
      control-room (ruang kendali presisi). */
   [data-layout] {
-    /* v2.64 (audit dempet): micro-bento 2 kolom memakai 16px — kartu
-       besar yang bertumpuk butuh jarak terbaca sebagai BLOK terpisah
-       (12px lama terasa menempel di 320–430px); melebar lagi begitu
-       kontainer lega (lihat @container di bawah). */
+    /* Bento spec v5: gap inti 16px di seluruh ukuran (styles.csv #39
+       --grid-gap: 16px) — kartu bento terbaca sebagai blok terpisah. */
     --layout-grid-gap: 1rem;
   }
   [data-layout='daybook'] {
@@ -752,8 +779,7 @@
      Rutina punya sidebar 240px + ContextRail 288px — pada jendela
      1280px kolom kerja tinggal ±750px, jadi keputusan "sudah lega?"
      harus diambil dari kontainer. Begitu ruang kerja ≥42rem (672px),
-     jarak tile melebar mengikuti karakter masing-masing ruang:
-     daybook/garden lapang (18px), ruang presisi menyusul (16px). */
+     jarak tile melebar mengikuti karakter masing-masing ruang. */
   @container (min-width: 42rem) {
     [data-layout='daybook'],
     [data-layout='garden'] {
@@ -818,12 +844,12 @@
 
 /* ===== State interaktif standar (konsistensi state lintas layar) =====
    Kontrak minimal setiap elemen interaktif: transisi tenang 160ms,
-   umpan balik tekan (scale 0.98) dengan lepasan MENGELUANG sedikit
-   (spring clay 200ms cubic-bezier(0.34,1.56,0.64,1) — pedoman
-   claymorphism skill UI UX Pro Max), focus-visible jelas, dan disabled
-   redup — sehingga tombol di Keuangan tak terasa berbeda dari Bugar.
-   Cukup tambahkan kelas `interactive` pada tombol/chip/kartu-klik;
-   warna hover/fokus tetap diatur per-komponen via token semantic.
+   umpan balik tekan (scale 0.98) dengan lepas mengeluang sedikit
+   (spring micro-interaction styles.csv #16 — pedoman skill UI UX Pro
+   Max), focus-visible jelas, dan disabled redup — sehingga tombol di
+   Keuangan tak terasa berbeda dari Bugar. Cukup tambahkan kelas
+   `interactive` pada tombol/chip/kartu-klik; warna hover/fokus tetap
+   diatur per-komponen via token semantic.
    (prefers-reduced-motion sudah mematikan transisi global di @layer base.) */
 @utility interactive {
   transition:
@@ -845,8 +871,42 @@
   }
 }
 
+/* ===== Bento tile — hover-lift khas kisi bento (styles.csv #39) =====
+   Kelas OPT-IN untuk tile yang benar-benar bisa diklik (per rutina-3.0:
+   hover-lift TIDAK boleh menempel pada kartu statis). Hover: terangkat
+   2px + bayangan lift + garis menebal; sentuh: tekan 0.98. Hanya aktif
+   di pointer presisi (mouse) — ponsel menerima umpan balik tekan saja. */
+@utility bento-tile {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--border-strong);
+    }
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ===== Tekstur kertas — kanvas bento v5 =====
+   Titik-titik halus (dot grid 22px) di atas kanvas kertas hangat —
+   permukaan studio yang tenang tanpa gradient murahan. Pasang pada
+   cangkang (app-frame/rutina-app), bukan per-kartu. */
+@utility paper-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 6%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 22px 22px;
+}
+
 /* ===== Permukaan khas Layout Grammar =====
-   Semua tab berbagi fondasi (krem hangat, hairline amber, radius clay),
+   Semua tab berbagi fondasi (kertas hangat, hairline amber, radius bento),
    namun tiap ruang kerja punya permukaan khasnya sendiri. */
 
 /* Paper surface — kartu agenda: garis tepi kiri seperti garis margin
@@ -940,42 +1000,43 @@
 /* ===== Tipografi fluid — skala responsif berbasis container query =====
    Layar Rutina berjalan dalam kolom @container (lihat rutina-app), maka
    judul menyesuaikan lebar konteksnya — bukan hanya lebar viewport —
-   sehingga tetap proporsional di ponsel, tablet, maupun panel desktop. */
+   sehingga tetap proporsional di ponsel, tablet, maupun panel desktop.
+   v5: Plus Jakarta Sans, tracking sedikit lebih rapat (identitas
+   geometris-humanis, typography.csv #13). */
 @utility text-fluid-hero {
   font-family: var(--font-display), var(--font-sans), sans-serif;
   font-size: clamp(2rem, 9cqi, 2.75rem);
   line-height: 1.05;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 @utility text-fluid-title {
   font-family: var(--font-display), var(--font-sans), sans-serif;
   font-size: clamp(1.5rem, 7cqi, 2rem);
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 @utility text-fluid-body {
   font-size: clamp(0.875rem, 3.6cqi, 1rem);
   line-height: 1.6;
 }
 
-/* Judul halaman operasional (Bugar, Keuangan, Statistik) — Nunito,
-   weight 800, 32→36px mengikuti ruang kontainer. Bulat & ceria —
-   identitas clay v4. */
+/* Judul halaman operasional (Bugar, Keuangan, Statistik) — Plus Jakarta
+   Sans ExtraBold, 32→36px mengikuti ruang kontainer. Tegas & modern. */
 @utility text-fluid-page {
   font-family: var(--font-display), var(--font-sans), sans-serif;
   font-weight: 800;
   font-size: clamp(2rem, 10cqi, 2.25rem);
   line-height: 1.06;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
-/* Judul editorial (sapaan Beranda, judul Kebiasaan) — Nunito display,
-   28→32px; personal & hangat, bukan operasional. */
+/* Judul editorial (sapaan Beranda, judul Kebiasaan) — display 28→32px;
+   personal & hangat, bukan operasional. */
 @utility text-fluid-editorial {
   font-family: var(--font-display), var(--font-sans), sans-serif;
   font-size: clamp(1.75rem, 8cqi, 2rem);
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 /* Kunci animasi tambahan untuk Rutina 2.0
@@ -994,7 +1055,7 @@
 }
 
 /* Pop elastis — umpan balik saat pilihan baru aktif (mood, filter).
-   v4.0: kurva clay bounce cubic-bezier(0.34,1.56,0.64,1). */
+   v5: kurva micro-interaction cubic-bezier(0.34,1.56,0.64,1). */
 @keyframes rutina-pop {
   0% {
     transform: scale(0.82);

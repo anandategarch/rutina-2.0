@@ -1,5 +1,5 @@
 /* =========================================================
-   Rutina v4.0 "Warm Clay Play" — CSS Design Tokens
+   Rutina v5.0 "Bento Sunrise" — CSS Design Tokens
    Sumber kebenaran: design-system/rutina/MASTER.md
    Implementasi runtime: src/app/globals.css (tiga lapis)
    Catatan: file ini adalah ekspor referensi dari workflow
@@ -9,29 +9,29 @@
 
 /* === SEMANTIC — LIGHT === */
 :root {
-  --color-primary: #b45309;
-  --color-on-primary: #ffffff;
-  --color-secondary: #fef6de;
+  --color-primary: #d97706;
+  --color-on-primary: #231f1a; /* ink — putih di atas amber-600 TERLARANG (2.7:1) */
+  --color-secondary: #f5f0e4;
   --color-on-secondary: #292524;
   --color-accent: #059669;
   --color-on-accent: #ffffff;
-  --color-background: #fffbeb;
+  --color-background: #f4f1ea;
   --color-foreground: #292524;
   --color-card: #ffffff;
   --color-card-foreground: #292524;
-  --color-muted: #fff7e6;
+  --color-muted: #f6f2e7;
   --color-muted-foreground: #79716b;
   --color-destructive: #dc2626;
   --color-on-destructive: #ffffff;
   --color-ring: #d97706;
   --color-success: #047857;
   --color-warning: #b45309;
-  --color-border: rgb(120 53 15 / 14%);
-  --color-hero: #b45309;
+  --color-border: rgb(41 32 16 / 10%);
+  --color-hero: #c96805;
   --color-hero-raised: #92400e;
-  --color-hero-content: #fffbeb;
-  --color-sidebar: #451a03;
-  --color-sidebar-content: #fff8e7;
+  --color-hero-content: #fff9ea;
+  --color-sidebar: #251e15;
+  --color-sidebar-content: #f5f2e8;
   --color-sidebar-active: #fde68a;
 
   /* Modul */
@@ -48,42 +48,56 @@
   --module-profil: #a16207;
   --module-profil-soft: #f5efe0;
 
-  /* Bentuk clay */
+  /* Grafik (chart kit v5) */
+  --chart-1: #34d399;
+  --chart-2: #fbbf24;
+  --chart-3: #2dd4bf;
+  --chart-4: #a78bfa;
+  --chart-5: #f472b6;
+  --chart-out: #ef8a7a;
+  --chart-out-strong: #dc2626;
+  --chart-neutral: #d6d1c4;
+  --chart-neutral-strong: #78716c;
+
+  /* Bentuk bento */
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-xl: 22px;
-  --radius-2xl: 26px;
-  --radius-sheet: 30px;
-  --shadow-clay: 0 6px 18px rgb(120 53 15 / 10%), inset 0 1px 0 rgb(255 255 255 / 55%);
+  --radius-2xl: 24px;
+  --radius-sheet: 28px;
+  --shadow-card: 0 1px 2px rgb(28 22 12 / 6%), 0 4px 16px rgb(28 22 12 / 7%);
+  --shadow-lift: 0 2px 4px rgb(28 22 12 / 6%), 0 14px 32px rgb(28 22 12 / 13%);
+  --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* === SEMANTIC — DARK === */
 .dark {
   --color-primary: #f59e0b;
-  --color-on-primary: #431407;
-  --color-secondary: #332a1d;
-  --color-on-secondary: #f7f1e5;
+  --color-on-primary: #231f1a;
+  --color-secondary: #292418;
+  --color-on-secondary: #f5f1e6;
   --color-accent: #6ee7b7;
-  --color-background: #1a120b;
-  --color-foreground: #f7f1e5;
-  --color-card: #282016;
-  --color-card-foreground: #f7f1e5;
-  --color-muted: #332a1d;
-  --color-muted-foreground: #a8a196;
+  --color-background: #14110c;
+  --color-foreground: #f5f1e6;
+  --color-card: #1e1a13;
+  --color-card-foreground: #f5f1e6;
+  --color-muted: #292418;
+  --color-muted-foreground: #a9a396;
   --color-destructive: #f87171;
   --color-on-destructive: #450a0a;
   --color-ring: #fbbf24;
-  --color-border: rgb(247 241 229 / 12%);
-  --color-sidebar: #331302;
-  --shadow-clay: 0 6px 18px rgb(0 0 0 / 35%);
+  --color-border: rgb(245 241 230 / 11%);
+  --color-sidebar: #191410;
+  --shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 8px 24px rgb(0 0 0 / 30%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 14px 32px rgb(0 0 0 / 40%);
 }
 
 /* === TIPOGRAFI === */
 :root {
-  --font-heading: "Nunito", ui-rounded, sans-serif; /* 800/900 */
-  --font-body: "DM Sans", sans-serif;               /* 400/500/700 */
+  --font-heading: "Plus Jakarta Sans", sans-serif; /* 600/700/800 — display & judul */
+  --font-body: "Plus Jakarta Sans", sans-serif;    /* 400/500 — operasional */
   --font-mono: "Geist Mono", monospace;
 }
 

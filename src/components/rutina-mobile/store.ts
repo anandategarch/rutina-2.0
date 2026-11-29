@@ -1322,19 +1322,19 @@ export interface ScreenTheme {
   glowDark: readonly [string, string, string]
 }
 
-/* Kanvas v4.0 "Warm Clay Play" — krem amber hangat di terang,
-   arang-amber di gelap. Cahaya ambien: kabut amber + hint emerald. */
-const CANVAS_LIGHT = '#FFFBEB'
-const CANVAS_DARK = '#1A120B'
+/* Kanvas v5.0 "Bento Sunrise" — kertas hangat di terang, espresso tonal
+   di gelap. Cahaya ambien: kabut amber fajar + hint emerald. */
+const CANVAS_LIGHT = '#F4F1EA'
+const CANVAS_DARK = '#14110C'
 const GLOW_LIGHT: readonly [string, string, string] = [
-  'rgba(253,230,138,0.5)',
-  'rgba(16,185,129,0.06)',
-  'rgba(254,243,199,0.45)',
+  'rgba(253,230,138,0.4)',
+  'rgba(16,185,129,0.05)',
+  'rgba(244,241,234,0.55)',
 ]
 const GLOW_DARK: readonly [string, string, string] = [
   'rgba(251,191,36,0.05)',
   'rgba(16,185,129,0.04)',
-  'rgba(58,36,13,0.5)',
+  'rgba(24,18,10,0.5)',
 ]
 
 export const SCREEN_THEME: Record<Screen, ScreenTheme> = {

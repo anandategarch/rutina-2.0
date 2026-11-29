@@ -5,6 +5,31 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [5.0] — Redesain Total: "Bento Sunrise" (fondasi skill UI UX Pro Max)
+
+Redesain visual TOTAL aplikasi — identitas berpindah dari v4.0 "Warm Clay Play"
+(claymorphism krem-amber) menjadi **"Bento Sunrise"**: studio bento modern yang
+hangat. Seluruh keputusan desain bersumber dari katalog skill **UI UX Pro Max**
+(nextlevelbuilder/ui-ux-pro-max-skill): gaya *Bento Box Grid* (styles.csv #39),
+palet *Habit Tracker* (colors.csv #94), tipografi *"Friendly SaaS — Plus Jakarta
+Sans"* (typography.csv #13), dan pedoman gerak (motion.csv). Arsitektur grafik
+mengadopsi disiplin chart kit dari repo referensi **rutina-3.0** (token semantik
+keluar/netral + warna seri). **Fungsionalitas 100% dipertahankan** — redesain
+dilakukan di lapisan token & komponen inti, tanpa menyentuh logika 7 layar.
+
+| Perubahan | Rincian |
+|---|---|
+| **Palet baru — Bento Sunrise** | Kanvas kertas hangat `#F4F1EA` (dari krem amber `#FFFBEB`) + tekstur titik halus (`paper-grid` 22px), kartu putih melayang, CTA amber fajar `#D97706` dengan tint **ink `#231F1A`** (6.2:1 AA — teks putih di atas amber-600 hanya 2.7:1, kini terlarang), hover "memanas" `#EA8E0F`, aksen habit green `#059669`, hero gradasi sunrise `#C96805 → #92400E`, border ink 10%. Semua nama token primitive `--palette-*` DIPERTAHANHAN (nilai diganti) sehingga ±50 referensi dekoratif SVG/visualisasi ikut berubah otomatis tanpa edit call-site. Warna domain modul (emerald/orange/teal/violet/fuchsia/cocoa) dipertahankan sebagai identitas layar. |
+| **Mode gelap baru — tonal espresso** | Kanvas `#14110C`, kartu `#1E1A13`/`#292418`, sunken `#110E09`, teks `#F5F1E6`/`#A9A396`, aksi `#F59E0B` (fg ink), ring `#FBBF24` — dark mode TONAL (bukan inversi) sesuai pedoman dark-mode skill. Hero tetap sunrise amber (tidak terbalik). |
+| **Bayangan bento (tanpa clay inset)** | Inset highlight putih v4 DIHAPUS — kartu kini melayang lewat bayangan berlapis lembut (`0 1px 2px 6% + 0 4px 16px 7%`; lift untuk hover); radius inti bento `rounded-2xl = 24px` (sheet 28). |
+| **Hover-lift bento** | Utilitas baru `bento-tile` (opt-in untuk tile interaktif): hover terangkat 2px + lift + border menebal 240ms `[0.22,1,0.36,1]`, hanya pada pointer presisi — kartu statis tidak bergerak (disiplin rutina-3.0). |
+| **Tekstur kanvas** | Utilitas baru `paper-grid` — dot grid 22px (6% ink) di cangkang aplikasi; permukaan studio tenang tanpa gradient murahan. |
+| **Tipografi Plus Jakarta Sans** | Pasangan Nunito+DM Sans v4 → **Plus Jakarta Sans SEKELUARGA** (400–800 + italic, instance bersama `editorialFont` → `--font-jakarta` melayani `--font-display` & `--font-sans`) — pairing "Friendly SaaS" typography.csv #13. Skala px v1 (10–40) dipertahankan; display tracking `-0.02em`. |
+| **Token grafik semantik** | Meniru chart kit rutina-3.0: `--chart-out(-strong)` merah clay untuk PENGELUARAN/negatif + `--chart-neutral(-strong)` untuk seri pembanding — konsisten lintas layar (utilitas `bg-chart-out`, dst. terdaftar di @theme). |
+| **Kanvas & tema** | `SCREEN_THEME` store: `#F4F1EA`/`#14110C`; manifest & themeColor PWA ikut kertas hangat; cache SW dinaikkan (`rutina-2.0-v5`). |
+| **Design system terdokumentasi** | `design-system/rutina/MASTER.md` ditulis ulang untuk v5.0 + `tokens.css` ekspor referensi; `tokens.json` STALE (palet biru warisan) **dihapus**. |
+| **Pembuktian mutu** | Lint & typecheck hijau; seluruh test suite lulus; verifikasi browser 390px (7 layar + mode gelap) & 1440px (sidebar espresso + rail). |
+
 ## [4.0] — Redesain Total: "Warm Clay Play" (fondasi skill UI UX Pro Max)
 
 Redesain visual TOTAL aplikasi — identitas berpindah dari v3.1 "Calm Editorial
