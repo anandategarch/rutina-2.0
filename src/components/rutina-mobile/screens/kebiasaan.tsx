@@ -2038,7 +2038,7 @@ export default function KebiasaanScreen() {
                 animate="show"
                 className="mt-4"
               >
-                <div className="grid grid-cols-3 rounded-xl border border-module-accent/20 bg-module-accent-soft/40 py-3 [&>*+*]:border-l [&>*+*]:border-module-accent/15">
+                <div className="grid grid-cols-3 rounded-2xl border border-module-accent/20 bg-module-accent-soft/40 py-3 [&>*+*]:border-l [&>*+*]:border-module-accent/15">
                   <div className="min-w-0 px-3">
                     <RutinaMetric
                       popOn={maxStreak}

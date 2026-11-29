@@ -735,7 +735,7 @@ export default function ProfileScreen() {
                     onClick={() => goToSection(id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={
-                      'interactive shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-eyebrow font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
+                      'interactive shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-eyebrow font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
                       (danger
                         ? 'text-content-danger ' +
                           (isActive

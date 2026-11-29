@@ -797,8 +797,11 @@ export default function JournalScreen() {
           selalu mudah dijangkau (v2.83, audit UX §E: pencarian TETAP
           tersedia; filter folder/suasana/tanggal/pekan kini di balik SATU
           tombol Filter — bukan deret chip permanen; filter aktif tampil
-          sebagai chip yang bisa dilepas). Latar solid parchment. */}
-      <div className="sticky top-0 z-30 -mx-4 mt-4 border-b border-border-default bg-surface-primary px-4 pb-2.5 pt-2">
+          sebagai chip yang bisa dilepas).
+          v6: latar kanvas blur (bg-background/85 + backdrop-blur) — motif
+          sticky header rutina-3.0; bilah melebur ke ruang tulis, bukan
+          lempengan putih solid. */}
+      <div className="sticky top-0 z-30 -mx-4 mt-4 border-b border-border-default bg-background/85 px-4 pb-2.5 pt-2 backdrop-blur-md">
         <div className="flex gap-2">
           <m.div
             initial={playEntrance ? { opacity: 0, y: 12 } : false}
