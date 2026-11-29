@@ -38,8 +38,8 @@
 | secondary / accent-hover | `#F2EDE5` (sand) | fg `#292524` |
 | sunken | `#EFEBE2` | panel analitik & konteks |
 | border | `#ECE6DB` warm neutral | strong ink 20% |
-| **primary (aksi)** | `#D97706` amber-600 | **satu-satunya warna aksi global (restrained)**; fg INK `#231F1A` — 6.2:1 AA (putih di atas amber-600 hanya 2.7:1 — TERLARANG); warna modul TIDAK menjadi CTA global |
-| primary-hover | `#EA8E0F` | 6.6:1 |
+| **primary (aksi)** | `#D97706` amber-600 | **satu-satunya warna aksi global (restrained)**; fg INK `#231F1A` — 5.1:1 AA terukur (putih di atas amber-600 hanya 2.7:1 — TERLARANG); warna modul TIDAK menjadi CTA global |
+| primary-hover | `#EA8E0F` | 6.5:1 (terukur) |
 | ring | `#D97706` | fokus 2px |
 | destructive | `#B9433A` | fg putih (5.4:1) — sejajar status danger |
 | success | `#047857` | teks AA di atas terang |
@@ -56,7 +56,7 @@
 | kebiasaan (habits) — sage | `#42765D` | `#315B47` | `#E6EFE8` | 5.3:1 |
 | bugar (fitness) — terracotta | `#A94F2D` | `#873D26` | `#F5E7DE` | 5.5:1 |
 | keuangan (finance) — teal | `#2E6F68` | `#245853` | `#E2EEEC` | 5.9:1 |
-| jurnal (journal) — plum | `#695681` | `#514064` | `#EEE9F2` | 6.6:1 |
+| jurnal (journal) — plum | `#695681` | `#514064` | `#EEE9F2` | 6.5:1 |
 | statistik (stats) — slate mineral | `#4E687C` | `#3B5264` | `#E7EDF1` | 5.8:1 |
 | profil — cocoa | `#785A36` | `#5D442A` | `#F1EAE0` | 6.3:1 |
 
@@ -162,7 +162,7 @@ dark mode & light mode diuji terpisah.
 
 ## 7. Pemeriksaan pra-rilis
 
-- [ ] Kontras AA teks di kedua tema (ink `#231F1A` di atas amber-600 = 6.2:1; TANPA teks putih di atas amber terang; fg putih di base modul ≥ 5.3:1)
+- [ ] Kontras AA teks di kedua tema (ink `#231F1A` di atas amber-600 = 5.1:1 terukur; TANPA teks putih di atas amber terang; fg putih di base modul 5.3–6.5:1 terukur)
 - [ ] Screenshot 390px & 1440px terang **dan gelap** (desktop: sidebar espresso + rail)
 - [ ] Tanpa gradasi berlebihan / bayangan bersaing / nested card / kicker di atas heading
 - [ ] Tab keyboard melewati nav, FAB, sheet; escape menutup sheet teratas

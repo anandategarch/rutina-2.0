@@ -155,8 +155,8 @@
   /* Garis & aksi — v7: border warm neutral #ECE6DB (hairline netral,
      bukan amber-100 bertint). CTA amber fajar (#D97706) dengan tint
      INK hangat (bukan putih — putih di atas amber-600 hanya 2.7:1;
-     ink #231F1A mencapai 6.2:1 AA). Hover "memanas" lebih terang
-     (#EA8E0F, 6.6:1). */
+     ink #231F1A terukur 5.1:1 AA). Hover "memanas" lebih terang
+     (#EA8E0F, 6.5:1). */
   --border-default: #ece6db;
   --border-strong: rgb(41 32 16 / 20%);
   --action-primary: var(--palette-sage-deep);
