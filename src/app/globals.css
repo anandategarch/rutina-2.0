@@ -17,38 +17,30 @@
    nilai heksadesimal arbitrer. Primitive hanya dirujuk oleh lapisan
    semantic, tidak pernah langsung oleh komponen.
 
-   v6.0 "SUNRISE CLAY" (redesain total — fondasi UI UX Pro Max):
-   identitas v5 Bento Sunrise diberi jiwa CLAYMORPHISM — vonis skill
-   untuk produk Habit Tracker (ui-reasoning.csv #95: "Claymorphism +
-   Vibrant & Block-based, Playful + Rounded + Friendly"). Kanvas amber
-   fajar #FFFBEB (colors.csv #94 — warm amber-50, bukan putih/netral)
-   bertekstur titik halus, kartu putih melayang (radius 24px, bayangan
-   berlapis dengan sapuan hangat amber dari bawah), CTA amber fajar
-   (#D97706) bertinta ink, border hairline #FAEEE1 (colors.csv #94),
-   aksen habit green (#059669), anchor gelap espresso-ink di sidebar,
-   tipografi PASANGAN Nunito (display 800) + DM Sans (body 500)
-   — typography.csv #95 "Claymorphism Mobile", hover-lift bento −3px,
-   soft press 200ms spring bounce.
+   v7.0 "CALM EDITORIAL UTILITY — PERSONAL LIFE OS"
+   (thesis desain disetujui MASTER PROMPT §3; pengganti kulit
+   claymorphism v6.0–v6.3 — struktur & tata bahasa kartu v6.2/v6.3
+   dipertahankan, KULIT diganti tenang-editorial):
+   · Kanvas warm ivory #FAF7F1 (soft neutral hangat, BUKAN amber pekat
+     + tekstur titik — pola dekoratif tanpa fungsi dihentikan).
+   · Tinta batu hangat #292524; kartu putih; border warm neutral
+     #ECE6DB (hairline); bayangan NETRAL satu sumber (glow amber clay
+     dihapus — "avoid multiple competing shadows").
+   · Amber #D97706 tetap satu-satunya warna AKSI (restrained); hero
+     kembali permukaan espresso-ink tenang (gradasi 135° dipensiunkan
+     — "avoid excessive gradients"), aksen amber di atas ink.
+   · Radius kartu skala v6.3 dipertahankan (18px inti, sheet 24);
+     tombol berhenti kapsul → radius 14px ("avoid excessive capsule
+     and pill treatments"); FAB & tombol ikon tetap bulat.
+   · Tipografi PASANGAN tetap: Nunito display 700 (calm, bukan 800)
+     + DM Sans body; body dinaikkan 14 → 15px (MASTER PROMPT: body
+     15–16px); angka finansial tabular-nums.
+   · Motion tenang: ease-out 160–200ms, tanpa spring overshoot;
+     tekan tetap scale 0.98.
 
-   Sumber keputusan — skill UI UX Pro Max (nextlevelbuilder):
-   · ui-reasoning.csv #95 Habit Tracker → Claymorphism + Vibrant
-     Block-based; warna streak amber + progress green; efek multi-layer
-     shadow + spring bounce + soft press 200ms.
-   · typography.csv #95 "Claymorphism Mobile" → Nunito 800–900 display
-     (ujung membulat WAJIB untuk heading) + DM Sans 500 body; heading
-     tak pernah di bawah weight 700; skala Hero 48 · Section 32 ·
-     Card title 22 · Body 16; label w700 uppercase tracking +1.
-   · colors.csv #94 Habit Tracker palette → primary #D97706 dengan
-     on-primary INK (putih di atas amber gagal AA), accent #059669,
-     background #FFFBEB, card #FFFFFF, border #FAEEE1, destructive
-     #DC2626, ring #D97706.
-   · styles.csv #39 "Bento Box Grid" → grid modular 1×1/2×1/2×2,
-     --grid-gap 16px, --card-radius 24px, hover lift, responsif 4→2→1.
-   · styles.csv #82 Claymorphism → bayangan multi-layer lembut, radius
-     kartu besar, tombol pil, spring damping; motion.csv → mikro 150ms,
-     kartu 200–300ms, stagger bento 40–60ms, exit 60–70% dari enter.
-   · Referensi chart kit rutina-3.0: token semantik keluar/masuk/netral
-     (--chart-out, --chart-neutral) + disiplin warna seri.
+   Sumber keputusan — MASTER PROMPT "Calm Editorial Utility / Personal
+   Life OS" + disiplin craft pbakaus/impeccable + warisan skill UI UX
+   Pro Max (kontras AA, chart kit rutina-3.0, dark mode tonal).
    ===================================================================== */
 
 /* ---------- Lapisan 1 · Primitive tokens (nilai brand) ---------- */
@@ -61,23 +53,26 @@
   --palette-forest-deep: #191410;
   --palette-forest-raised: #362c1f;
   --palette-forest-ink: #292524;
-  /* Paper — kanvas utama & kartu putih (v6: amber-50 fajar #FFFBEB
-     persis colors.csv #94 — kanvas hangat yang menyala lembut; kartu
-     putih tetap netral di atasnya). */
-  --palette-cream: #fffbeb;
+  /* Paper — kanvas utama & kartu putih (v7: warm ivory #FAF7F1 —
+     soft neutral hangat CALM EDITORIAL; kartu putih netral di atasnya;
+     tekstur titik kanvas dipensiunkan). Nama token dipertahankan agar
+     seluruh konsumen tetap hidup. */
+  --palette-cream: #faf7f1;
   --palette-cream-card: #ffffff;
   --palette-cream-text: #f5f2e8;
-  /* Sand — kartu editorial & permukaan sekunder (pewaris beige amber). */
-  --palette-beige: #f1ebdd;
+  /* Sand — kartu editorial & permukaan sekunder (v7: ivory sand
+     diredam, tanpa tint amber pekat). */
+  --palette-beige: #f2ede5;
   /* Amber lembut — pil aktif, seleksi teks, kabut garden (pewaris sage).
-     v5: aksen fajar #D97706 menjadi PRIMARY (palette Habit Tracker). */
-  --palette-sage: #fde68a;
-  --palette-sage-pale: #fbefd0;
+     v5: aksen fajar #D97706 menjadi PRIMARY. v7: wash amber-100 diredam
+     jadi warm neutral tint tenang (deep/ink amber tetap). */
+  --palette-sage: #f1e6cf;
+  --palette-sage-pale: #f3ecdc;
   --palette-sage-deep: #d97706;
   --palette-sage-ink: #92400e;
   /* Amber — pil streak & aksen brand */
   --palette-tan: #f59e0b;
-  --palette-tan-soft: #fdf0d5;
+  --palette-tan-soft: #f5eedf;
   --palette-tan-deep: #b45309;
   /* Orange — domain Bugar */
   --palette-peach: #ffedd5;
@@ -126,7 +121,7 @@
 
   --surface-primary: var(--palette-cream-card);
   --surface-secondary: var(--palette-beige);
-  --surface-sunken: #ece7db;
+  --surface-sunken: #efebe2;
   --surface-inverse: var(--palette-forest);
   --surface-inverse-raised: var(--palette-forest-deep);
 
@@ -136,31 +131,30 @@
   --content-muted: #79716b;
   --content-inverse: var(--palette-cream-text);
 
-  /* Garis & aksi — v6.0: border hairline #FAEEE1 (colors.csv #94 —
-     amber-100 hangat, khas kartu clay di atas kanvas amber-50).
-     CTA amber fajar (#D97706) dengan tint INK hangat (bukan putih —
-     putih di atas amber-600 hanya 2.7:1; ink #231F1A mencapai 6.2:1
-     AA). Hover "memanas" lebih terang (#EA8E0F, 6.6:1) — bahasa
-     fajar: naik = menyala. */
-  --border-default: #faeee1;
+  /* Garis & aksi — v7: border warm neutral #ECE6DB (hairline netral,
+     bukan amber-100 bertint). CTA amber fajar (#D97706) dengan tint
+     INK hangat (bukan putih — putih di atas amber-600 hanya 2.7:1;
+     ink #231F1A mencapai 6.2:1 AA). Hover "memanas" lebih terang
+     (#EA8E0F, 6.6:1). */
+  --border-default: #ece6db;
   --border-strong: rgb(41 32 16 / 20%);
   --action-primary: var(--palette-sage-deep);
   --action-primary-fg: #231f1a;
   --action-hover: #ea8e0f;
 
-  /* Hero — kartu fokus sunrise amber + aksen amber muda. TIDAK ikut
-     terbalik dark mode. Titik terang gradasi #C96805 menjaga teks
-     putih-cream ≥3.7:1 (setara v4), ujung #92400E 6.3:1. */
-  --hero-surface: #c96805;
-  --hero-surface-raised: #92400e;
-  --hero-content: #fff9ea;
-  --hero-content-muted: rgb(255 249 234 / 70%);
-  --hero-accent: #fde68a;
+  /* Hero — v7: permukaan ESPRESSO-INK tenang (editorial, tanpa
+     gradasi); aksen amber-300 di atas ink (kontras aman). Identik di
+     terang & gelap — jangkar identitas, bukan blok saturasi. */
+  --hero-surface: var(--palette-forest);
+  --hero-surface-raised: var(--palette-forest-deep);
+  --hero-content: #f5f2e8;
+  --hero-content-muted: rgb(245 242 232 / 72%);
+  --hero-accent: #fcd34d;
 
   /* Permukaan editorial — kartu suasana & kutipan: sand hangat di mode
      terang, arang bertint di mode gelap. */
   --editorial-surface: var(--palette-beige);
-  --editorial-surface-deep: #f6e7c8;
+  --editorial-surface-deep: #ebe3d2;
 
   /* Warna domain modul — permen per domain dipertahankan (identitas
      domain berubah, bukan bahasa desain). Kebiasaan emerald · Bugar
@@ -170,27 +164,27 @@
      fg = teks di atas base. */
   --module-kebiasaan: #059669; /* Emerald */
   --module-kebiasaan-strong: #047857;
-  --module-kebiasaan-soft: #d1fae5;
+  --module-kebiasaan-soft: #d7ecdf;
   --module-kebiasaan-fg: #ffffff;
 
   --module-bugar: #ea580c; /* Orange */
   --module-bugar-strong: #c2410c;
-  --module-bugar-soft: #ffedd5;
+  --module-bugar-soft: #f5e7d6;
   --module-bugar-fg: #ffffff;
 
   --module-finance: #0d9488; /* Teal */
   --module-finance-strong: #0f766e;
-  --module-finance-soft: #ccfbf1;
+  --module-finance-soft: #d3e9e4;
   --module-finance-fg: #ffffff;
 
   --module-journal: #8b5cf6; /* Violet */
   --module-journal-strong: #6d28d9;
-  --module-journal-soft: #ede9fe;
+  --module-journal-soft: #e7e3f2;
   --module-journal-fg: #ffffff;
 
   --module-stats: #c026d3; /* Fuchsia */
   --module-stats-strong: #86198f;
-  --module-stats-soft: #fae8ff;
+  --module-stats-soft: #efe2f2;
   --module-stats-fg: #ffffff;
 
   --module-profil: #a16207; /* Cocoa */
@@ -278,7 +272,7 @@
      dikendalikan RutinaCard CVA, utilitas rounded-* memakai skala @theme.) */
   --button-height: 2.75rem; /* 44px — target sentuh minimum WCAG */
   --nav-height: 4rem;
-  --sheet-shadow: 0 -18px 48px rgb(28 22 12 / 20%);
+  --sheet-shadow: 0 -14px 40px rgb(28 22 12 / 12%);
   /* Measure kanvas tulis (v2.35) — lebar maksimum kolom konten untuk
      permukaan menulis Jurnal. Dideklarasikan di :root (bukan data-layout)
      karena kanvas menulis dipasang di level cangkang sebagai overlay
@@ -312,13 +306,13 @@
   --action-primary-fg: #231f1a;
   --action-hover: #fbbf24;
 
-  /* Hero tetap sunrise amber di kanvas gelap — terang & hangat agar
-     terbedakan dari background; aksen amber muda & teks cream kontras. */
-  --hero-surface: #c96805;
-  --hero-surface-raised: #92400e;
-  --hero-content: #fff9ea;
-  --hero-content-muted: rgb(255 249 234 / 70%);
-  --hero-accent: #fde68a;
+  /* Hero tetap espresso-ink di kanvas gelap — identik mode terang;
+     bayangan ink memisahkannya dari kanvas arang. */
+  --hero-surface: var(--palette-forest);
+  --hero-surface-raised: var(--palette-forest-deep);
+  --hero-content: #f5f2e8;
+  --hero-content-muted: rgb(245 242 232 / 72%);
+  --hero-accent: #fcd34d;
 
   /* Editorial gelap — sand hangat menjadi arang ber-tint redup. */
   --editorial-surface: #292217;
@@ -421,12 +415,11 @@
   --sidebar-ring: #fde68a;
 
   /* Bayangan mode gelap — kartu naik dari kanvas lewat bayangan hitam
-     murni (clay highlight inset sangat tipis). */
+     murni (v7: highlight inset clay dihapus — satu sumber elevasi). */
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%);
   --shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 8px 24px rgb(0 0 0 / 30%);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 14px 32px rgb(0 0 0 / 40%);
   --shadow-clay:
-    inset 0 1px 0 rgb(255 255 255 / 7%),
     0 1px 2px rgb(0 0 0 / 30%),
     0 8px 24px rgb(0 0 0 / 35%);
   --shadow-pop: 0 18px 42px rgb(0 0 0 / 50%);
@@ -623,7 +616,7 @@
   --text-meta--line-height: 1.45;
   --text-note: 13px;
   --text-note--line-height: 1.5;
-  --text-body: 14px;
+  --text-body: 15px;
   --text-body--line-height: 1.55;
   --text-section: 15px;
   --text-section--line-height: 1.4;
@@ -661,32 +654,25 @@
   --radius-2xl: 18px;
   --radius-sheet: 24px;
 
-  /* Elevasi — bayangan berlapis CLAY v6.3: multi-layer shadow stack
-     dengan sapuan hangat amber dari bawah — kartu tampak "diterangi
-     fajar"; lift untuk hover. Aturan kartu impeccable (polish.md):
-     ELEVASI DINYATAKAN SEKALI — hairline 1px berpasangan halo ≥32px
-     = "ghost card" (gpt-thin-border-wide-shadow); blur semua kartu
-     tidur kini ≤24–28px agar pairing hairline tetap satu sumber
-     elevasi (rutina-3.0 shadow-clay: max blur 24px). */
-  --shadow-soft: 0 1px 2px rgb(28 22 12 / 5%), 0 2px 8px rgb(28 22 12 / 5%);
+  /* Elevasi — v7 CALM: bayangan NETRAL diredam, SATU sumber elevasi
+     per permukaan (glow amber clay & highlight inset dihapus —
+     "avoid multiple competing shadows", craft impeccable). Lift
+     untuk hover opt-in. */
+  --shadow-soft: 0 1px 2px rgb(28 22 12 / 4%), 0 2px 6px rgb(28 22 12 / 4%);
   --shadow-card:
-    0 1px 2px rgb(28 22 12 / 6%),
-    0 4px 14px rgb(28 22 12 / 6%),
-    0 12px 24px rgb(217 119 6 / 7%);
+    0 1px 2px rgb(28 22 12 / 5%),
+    0 4px 12px rgb(28 22 12 / 5%);
   --shadow-lift:
-    0 2px 4px rgb(28 22 12 / 7%),
-    0 12px 26px rgb(28 22 12 / 12%),
-    0 18px 32px rgb(217 119 6 / 12%);
+    0 2px 4px rgb(28 22 12 / 6%),
+    0 10px 22px rgb(28 22 12 / 10%);
   --shadow-clay:
-    inset 0 1px 0 rgb(255 255 255 / 70%),
-    0 1px 2px rgb(28 22 12 / 6%),
-    0 8px 18px rgb(217 119 6 / 9%),
-    0 14px 28px rgb(28 22 12 / 10%);
-  --shadow-pop: 0 18px 42px rgb(28 22 12 / 17%);
-  --shadow-ink: 0 10px 28px rgb(15 11 5 / 42%);
-  --shadow-ink-deep: 0 24px 56px rgb(15 11 5 / 55%);
-  --shadow-leaf: 0 16px 38px rgb(217 119 6 / 32%);
-  --shadow-gold: 0 12px 30px rgb(251 191 36 / 42%);
+    0 1px 2px rgb(28 22 12 / 5%),
+    0 6px 18px rgb(28 22 12 / 7%);
+  --shadow-pop: 0 12px 32px rgb(28 22 12 / 14%);
+  --shadow-ink: 0 10px 28px rgb(15 11 5 / 34%);
+  --shadow-ink-deep: 0 18px 44px rgb(15 11 5 / 34%);
+  --shadow-leaf: 0 12px 28px rgb(28 22 12 / 14%);
+  --shadow-gold: 0 10px 24px rgb(28 22 12 / 12%);
   --shadow-sheet: var(--sheet-shadow);
 }
 
@@ -888,7 +874,7 @@
     border-color 160ms ease,
     color 160ms ease,
     box-shadow 160ms ease,
-    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 160ms ease-out;
   &:active {
     transform: scale(0.98);
   }
@@ -902,20 +888,16 @@
   }
 }
 
-/* ===== Bento tile — hover-lift khas kisi bento (styles.csv #39) =====
-   Kelas OPT-IN untuk tile yang benar-benar bisa diklik (per rutina-3.0:
-   hover-lift TIDAK boleh menempel pada kartu statis). Hover: terangkat
-   3px (motion.csv: kartu 200–300ms, y −4 band) + bayangan lift + garis
-   menebal; sentuh: tekan 0.98. Hanya aktif di pointer presisi (mouse)
-   — ponsel menerima umpan balik tekan saja. */
+/* ===== Bento tile — hover terangkal CALM (opt-in tile interaktif;
+   kartu statis tidak bergerak). v7: terangkat 2px tanpa drama. ===== */
 @utility bento-tile {
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out,
     border-color 160ms ease;
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-lift);
       border-color: var(--border-strong);
     }
@@ -1053,14 +1035,14 @@
    rapat khas display membulat. */
 @utility text-fluid-hero {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2rem, 9cqi, 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
 @utility text-fluid-title {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.5rem, 7cqi, 2rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1070,12 +1052,11 @@
   line-height: 1.6;
 }
 
-/* Judul halaman STANDAR v6 — SEMUA tab (Beranda, Kebiasaan, Bugar,
-   Keuangan, Statistik, Profil): Nunito ExtraBold 30→36px (skill:
-   Section 32px, heading ≥700). Personal-hangat DAN tegas sekaligus. */
+/* Judul halaman STANDAR v7 — SEMUA tab: Nunito Bold 30→36px (calm
+   editorial: 700, bukan 800 gembok clay). */
 @utility text-fluid-editorial {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.875rem, 9cqi, 2.25rem);
   line-height: 1.14;
   letter-spacing: -0.02em;
@@ -1096,14 +1077,11 @@
   }
 }
 
-/* Pop elastis — umpan balik saat pilihan baru aktif (mood, filter).
-   v5: kurva micro-interaction cubic-bezier(0.34,1.56,0.64,1). */
+/* Pop tenang — umpan balik saat pilihan baru aktif (mood, filter).
+   v7: tanpa overshoot bounce — masuk halus ease-out. */
 @keyframes rutina-pop {
   0% {
-    transform: scale(0.82);
-  }
-  55% {
-    transform: scale(1.09);
+    transform: scale(0.94);
   }
   100% {
     transform: scale(1);
@@ -1115,7 +1093,7 @@
 }
 
 @utility animate-pop {
-  animation: rutina-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: rutina-pop 0.25s ease-out both;
 }
 
 /* =====================================================================

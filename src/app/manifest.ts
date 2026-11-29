@@ -7,15 +7,15 @@ export default function manifest(): MetadataRoute.Manifest {
        URL bisa membuat sistem memperlakukan instalasi lama & baru sebagai
        dua aplikasi berbeda (duplikat ikon, data terpisah). */
     id: "/",
-    name: "Rutina — Kebun Kebiasaan",
+    name: "Rutina — Personal Life OS",
     short_name: "Rutina",
     description:
-      "Kebun kebiasaan: sirami tiap hari, tumbuhkan tanaman, pantau runtun dan statistiknya.",
+      "Kebiasaan, bugar, keuangan, jurnal, dan statistik dalam satu ruang pribadi yang tenang dan tertata.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#FFFBEB",
-    theme_color: "#FFFBEB",
+    background_color: "#FAF7F1",
+    theme_color: "#FAF7F1",
     lang: "id",
     categories: ["lifestyle", "productivity", "health"],
     icons: [

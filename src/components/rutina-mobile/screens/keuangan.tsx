@@ -1471,7 +1471,7 @@ function SaldoCard({
       /* v2.87: hover halus motion.dev — dompet terasa hidup di kursor
          desktop (perangkat sentuh tidak memicu hover). */
       whileHover={{ y: -3, transition: motionTokens.preset.interaction }}
-      className="relative cursor-pointer overflow-hidden rounded-[var(--layout-hero-radius)] bg-[linear-gradient(135deg,var(--hero-surface)_0%,var(--hero-surface-raised)_46%,var(--hero-surface)_100%)] p-5 shadow-ink-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="relative cursor-pointer overflow-hidden rounded-[var(--layout-hero-radius)] bg-hero-surface p-5 shadow-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {/* Cahaya emas lembut STATIS dari sudut kiri atas — sapuan radial
           halus (premium detail), bukan glow berulang. */}

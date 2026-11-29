@@ -1,78 +1,94 @@
 /* =========================================================
-   Rutina v5.0 "Bento Sunrise" — CSS Design Tokens
-   Sumber kebenaran: design-system/rutina/MASTER.md
+   Rutina v7.0 "Calm Editorial Utility" — CSS Design Tokens
+   Sumber kebenaran: design-system/rutina/MASTER.md (v7)
    Implementasi runtime: src/app/globals.css (tiga lapis)
-   Catatan: file ini adalah ekspor referensi dari workflow
-   skill UI UX Pro Max; globals.css tetap satu-satunya
-   sumber kebenaran runtime Tailwind.
+   Catatan: file ini adalah ekspor referensi; globals.css
+   tetap satu-satunya sumber kebenaran runtime Tailwind.
+   Rekonsiliasi v7.0 — sinkron penuh dari runtime (sebelumnya
+   ekspor tertinggal v5.0 yang menyebut Plus Jakarta Sans &
+   radius 24px yang sudah dipensiunkan).
    ========================================================= */
 
 /* === SEMANTIC — LIGHT === */
 :root {
   --color-primary: #d97706;
   --color-on-primary: #231f1a; /* ink — putih di atas amber-600 TERLARANG (2.7:1) */
-  --color-secondary: #f5f0e4;
+  --color-secondary: #f2ede5;
   --color-on-secondary: #292524;
   --color-accent: #059669;
   --color-on-accent: #ffffff;
-  --color-background: #f4f1ea;
+  --color-background: #faf7f1; /* warm ivory — calm editorial */
   --color-foreground: #292524;
   --color-card: #ffffff;
   --color-card-foreground: #292524;
   --color-muted: #f6f2e7;
   --color-muted-foreground: #79716b;
+  --color-sunken: #efebe2;
   --color-destructive: #dc2626;
   --color-on-destructive: #ffffff;
   --color-ring: #d97706;
   --color-success: #047857;
   --color-warning: #b45309;
-  --color-border: rgb(41 32 16 / 10%);
-  --color-hero: #c96805;
-  --color-hero-raised: #92400e;
-  --color-hero-content: #fff9ea;
+  --color-border: #ece6db; /* warm neutral hairline */
+  --color-border-strong: rgb(41 32 16 / 20%);
+  /* Hero — permukaan espresso-ink tenang (flat, tanpa gradasi),
+     identik di kedua tema; aksen amber-300 di atas ink. */
+  --color-hero: #251e15;
+  --color-hero-raised: #191410;
+  --color-hero-content: #f5f2e8;
+  --color-hero-accent: #fcd34d;
+  --color-editorial: #f2ede5;
+  --color-editorial-deep: #ebe3d2;
   --color-sidebar: #251e15;
   --color-sidebar-content: #f5f2e8;
   --color-sidebar-active: #fde68a;
 
-  /* Modul */
+  /* Modul (soft tint diredam v7) */
   --module-kebiasaan: #059669;
-  --module-kebiasaan-soft: #d1fae5;
+  --module-kebiasaan-soft: #d7ecdf;
   --module-bugar: #ea580c;
-  --module-bugar-soft: #ffedd5;
+  --module-bugar-soft: #f5e7d6;
   --module-keuangan: #0d9488;
-  --module-keuangan-soft: #ccfbf1;
+  --module-keuangan-soft: #d3e9e4;
   --module-jurnal: #8b5cf6;
-  --module-jurnal-soft: #ede9fe;
+  --module-jurnal-soft: #e7e3f2;
   --module-statistik: #c026d3;
-  --module-statistik-soft: #fae8ff;
+  --module-statistik-soft: #efe2f2;
   --module-profil: #a16207;
   --module-profil-soft: #f5efe0;
 
-  /* Grafik (chart kit v5) */
+  /* Grafik (chart kit — disiplin seri, referensi rutina-3.0) */
   --chart-1: #34d399;
   --chart-2: #fbbf24;
   --chart-3: #2dd4bf;
   --chart-4: #a78bfa;
   --chart-5: #f472b6;
+  --chart-stroke-1: #047857;
+  --chart-stroke-2: #b45309;
+  --chart-stroke-3: #0f766e;
+  --chart-stroke-4: #6d28d9;
+  --chart-stroke-5: #be185d;
   --chart-out: #ef8a7a;
   --chart-out-strong: #dc2626;
   --chart-neutral: #d6d1c4;
   --chart-neutral-strong: #78716c;
 
-  /* Bentuk bento */
+  /* Bentuk & elevasi (radius skala v6.3 dipertahankan; bayangan
+     netral satu sumber v7 — glow amber & inset clay dihapus) */
   --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 22px;
-  --radius-2xl: 24px;
-  --radius-sheet: 28px;
-  --shadow-card: 0 1px 2px rgb(28 22 12 / 6%), 0 4px 16px rgb(28 22 12 / 7%);
-  --shadow-lift: 0 2px 4px rgb(28 22 12 / 6%), 0 14px 32px rgb(28 22 12 / 13%);
-  --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 18px; /* kartu inti — SectionCard rutina-3.0 */
+  --radius-sheet: 24px;
+  --shadow-card: 0 1px 2px rgb(28 22 12 / 5%), 0 4px 12px rgb(28 22 12 / 5%);
+  --shadow-lift: 0 2px 4px rgb(28 22 12 / 6%), 0 10px 22px rgb(28 22 12 / 10%);
+  --shadow-clay: 0 1px 2px rgb(28 22 12 / 5%), 0 6px 18px rgb(28 22 12 / 7%);
+  --shadow-pop: 0 12px 32px rgb(28 22 12 / 14%);
+  --ease-calm: ease-out; /* v7: tanpa spring overshoot */
 }
 
-/* === SEMANTIC — DARK === */
+/* === SEMANTIC — DARK (tonal, bukan inversi) === */
 .dark {
   --color-primary: #f59e0b;
   --color-on-primary: #231f1a;
@@ -94,19 +110,22 @@
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 14px 32px rgb(0 0 0 / 40%);
 }
 
-/* === TIPOGRAFI === */
+/* === TIPOGRAFI (pasangan dipertahankan — MASTER PROMPT §3) === */
 :root {
-  --font-heading: "Plus Jakarta Sans", sans-serif; /* 600/700/800 — display & judul */
-  --font-body: "Plus Jakarta Sans", sans-serif;    /* 400/500 — operasional */
-  --font-mono: "Geist Mono", monospace;
+  --font-heading: var(--font-nunito), sans-serif; /* 700 display & judul (calm: bukan 800) */
+  --font-body: var(--font-dm-sans), sans-serif;   /* 400/500 — operasional */
+  --font-mono: var(--font-geist-mono), monospace; /* angka teknis & finansial */
+  /* Skala (px): chart-label 10 · eyebrow 11 · meta 12 · note 13 ·
+     body 15 · section 15/16 · lead 18 · kpi-sm 22 · kpi 28 ·
+     kpi-lg 32 · kpi-hero 40 */
 }
 
-/* === SPASI (skala baku) === */
+/* === SPASI (ritme 4/8px) === */
 :root {
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
+  --space-xs: 4px;   /* internal padat */
+  --space-sm: 8px;   /* internal */
+  --space-md: 16px;  /* antar-komponen */
+  --space-lg: 24px;  /* antar-seksi */
+  --space-xl: 32px;  /* pemisah seksi mayor */
   --space-2xl: 48px;
 }

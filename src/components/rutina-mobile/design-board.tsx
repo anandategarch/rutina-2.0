@@ -903,7 +903,7 @@ export function DesignBoard({
                 ))}
               </RutinaCard>
               <p className="mt-4 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-content-muted">
-                Rutina 2.0 · Bento Sunrise Edition
+                Rutina 2.0 · Personal Life OS
               </p>
             </BoardSection>
           </div>

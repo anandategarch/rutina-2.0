@@ -34,28 +34,27 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Rutina — Kebiasaan, Jurnal & Petualangan XP",
   description:
-    "Rutina 2.0: aplikasi kebiasaan utuh dengan dasbor bento clay, misi berhadiah XP, jurnal hangat, dan statistik gamified — dalam bahasa visual sunrise clay yang hangat.",
+    "Rutina 2.0: Personal Life OS — kebiasaan, bugar, keuangan, jurnal, dan statistik dalam satu ruang pribadi yang tenang dan tertata (calm editorial).",
   keywords: [
     "Rutina",
     "aplikasi mobile",
     "habit tracker",
     "kebiasaan",
     "jurnal",
-    "bento grid",
-    "sunrise clay",
-    "bento sunrise",
+    "personal life os",
+    "calm editorial",
+    "productivitas tenang",
+    "keuangan pribadi",
+    "fitness tracker",
     "amber",
     "habit green",
-    "dasbor bento",
     "tipografi Nunito",
     "mood tracker",
     "statistik kebiasaan",
     "XP",
     "gamifikasi",
     "shadcn/ui",
-    "Motion",
-    "anime.js",
-    "animasi",
+    "PWA",
   ],
   authors: [{ name: "Rutina" }],
   icons: {
@@ -71,7 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rutina — Kebiasaan, Jurnal & Petualangan XP",
     description:
-      "Rutinitas harian, jurnal hangat, dan statistik mingguan dalam bahasa visual sunrise clay yang hangat.",
+      "Rutinitas harian, jurnal hangat, dan statistik mingguan dalam satu Personal Life OS yang tenang dan tertata.",
     siteName: "Rutina",
     type: "website",
   },
@@ -85,7 +84,7 @@ export const viewport: Viewport = {
      (interactive-widget) — panduan modern web. */
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFBEB" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF7F1" },
     { media: "(prefers-color-scheme: dark)", color: "#14110C" },
   ],
 };

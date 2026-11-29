@@ -5,6 +5,30 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [7.0] — "Calm Editorial Utility / Personal Life OS": kulit tenang pengganti claymorphism
+
+Thesis desain disetujui MASTER PROMPT §3 (dokumen audit
+`agent-ctx/v7-calm-editorial-audit.md`): penggantian KULIT claymorphism
+v6.0–v6.3 dengan bahasa **calm editorial utility** — struktur & tata
+bahasa kartu v6.2/v6.3 (elevasi sekali, radius 18px, tanpa side-stripe,
+tanpa nested-card, angka→grafik) **dipertahankan**. Rekonsiliasi
+dokumen: `design-system/rutina/MASTER.md` (v6.0 → v7) dan
+`tokens.css` (v5.0, masih menyebut Plus Jakarta Sans → v7 sinkron
+runtime).
+
+| Keputusan | Rincian |
+|---|---|
+| **Kanvas ivory** | `#FFFBEB` amber-50 pekat + tekstur titik (`paper-grid` di cangkang) → **`#FAF7F1` warm ivory polos** — pola dekoratif tanpa fungsi dihentikan (impeccable). Kanvas crossfade store `CANVAS_LIGHT` ikut ivory. |
+| **Border netral** | Hairline `#FAEEE1` amber-100 → **`#ECE6DB` warm neutral**; sunken `#ECE7DB → #EFEBE2`; sand `#F1EBDD → #F2EDE5`. |
+| **Bayangan netral satu sumber** | Glow amber clay (`rgb(217 119 6/…)`), highlight inset putih, dan stack 3-lapis dihapus: `shadow-card/lift/clay/pop/leaf/gold` jadi bayangan hitam-hangat diredam (impeccable "avoid multiple competing shadows"). Sheet shadow diredam 20% → 12%. |
+| **Hero tenang** | Gradasi 135° amber (`#C96805→#92400E`) dipensiunkan → **permukaan espresso-ink flat** `#251E15` (identik terang & gelap), teks cream `#F5F2E8`, aksen amber-300 `#FCD34D`. Varian `hero` RutinaCard & Vault Keuangan (gradasi inline satu-satunya) ikut; Profil/Statistik sudah flat `bg-hero-surface` otomatis berubah lewat token. |
+| **Tint modul diredam** | Soft tint domain (emerald/orange/teal/violet/fuchsia) didesaturasi ~15% (`#D1FAE5→#D7ECDF` dst.) — identitas konteks, bukan blok layar; wash amber (`#FDE68A→#F1E6CF`, `#FBEFD0→#F3ECDC`). |
+| **Tombol berhenti kapsul** | `rounded-full` → `rounded-lg` 14px (impeccable "avoid excessive capsule/pill"); FAB & tombol ikon tetap bulat. Tab segmen: kontainer 16px, pil aktif 12px. |
+| **Tipografi calmer** | Heading Nunito 800 → **700** (`text-fluid-hero/title/editorial`); **body 14 → 15px** (MASTER PROMPT: body 15–16px). Pasangan Nunito+DM Sans+Geist Mono dipertahankan. |
+| **Motion tenang** | Spring overshoot `cubic-bezier(0.34,1.56,…)` di `interactive` & `animate-pop` → ease-out 160ms / 0.25s tanpa bounce; hover bento-lift −3px → −2px/200ms. |
+| **Branding** | Splash & papan desain "Bento Sunrise Edition" → **"Personal Life OS"**; manifest (nama, deskripsi, `background_color`/`theme_color` `#FAF7F1`), `themeColor` viewport, metadata SEO diubah dari bahasa bento-clay. |
+| **Higiene** | `version` 7.0.0, cache SW `rutina-2.0-v7.0`. Gerbang tiap tahap: `verify` + build + browser 7 tab terang/gelap. |
+
 ## [6.3] — Tata bahasa kartu rutina-3.0 + lantai craft Impeccable
 
 Gelombang kartu memadukan dua referensi: **rutina-3.0** (SectionCard — satu

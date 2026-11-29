@@ -76,7 +76,8 @@ const listVariants = cva('gap-1', {
   variants: {
     variant: {
       segment:
-        'inline-flex h-12 items-center rounded-full border border-border-default bg-surface-secondary p-1',
+        /* v7: kontainer segmen radius 16px (bukan kapsul penuh). */
+        'inline-flex h-12 items-center rounded-xl border border-border-default bg-surface-secondary p-1',
       underline: 'flex w-full items-end justify-start border-b border-border',
     },
   },
@@ -91,7 +92,8 @@ const triggerVariants = cva(
         /* Pil aktif dirender sebagai m.span layoutId (meluncur antar
            tombol) — CSS hanya mengatur warna teks. */
         segment:
-          'relative h-10 rounded-full px-4 text-content-secondary data-[state=active]:text-content-primary',
+          /* Pil aktif radius 12px — meluncur di dalam kontainer 16px. */
+          'relative h-10 rounded-md px-4 text-content-secondary data-[state=active]:text-content-primary',
         underline:
           'relative h-11 px-3.5 pb-2.5 text-content-muted data-[state=active]:text-primary data-[state=active]:after:absolute data-[state=active]:after:inset-x-2 data-[state=active]:after:-bottom-px data-[state=active]:after:h-[2.5px] data-[state=active]:after:rounded-t-full data-[state=active]:after:bg-primary',
       },
@@ -139,7 +141,7 @@ export const RutinaTabsTrigger = forwardRef<
           layoutId={ctx.pillId}
           aria-hidden="true"
           transition={motionTokens.spring.snappy}
-          className="absolute inset-0 rounded-full bg-surface-primary shadow-soft"
+          className="absolute inset-0 rounded-md bg-surface-primary shadow-soft"
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-1.5">

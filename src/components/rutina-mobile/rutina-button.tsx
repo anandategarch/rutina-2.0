@@ -44,9 +44,12 @@ const rutinaButtonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline active:scale-100',
       },
       size: {
-        md: 'h-11 rounded-full px-5 has-[>svg]:px-4',
-        lg: 'h-12 rounded-full px-6 text-section has-[>svg]:px-5',
-        sm: 'h-9 rounded-full px-3.5 text-note has-[>svg]:px-3',
+        /* v7: tombol berhenti kapsul — radius 14px tenang editorial
+           ("avoid excessive capsule and pill treatments"); FAB &
+           tombol ikon tetap bulat. */
+        md: 'h-11 rounded-lg px-5 has-[>svg]:px-4',
+        lg: 'h-12 rounded-lg px-6 text-section has-[>svg]:px-5',
+        sm: 'h-9 rounded-lg px-3.5 text-note has-[>svg]:px-3',
         /** Tombol ikon murni — area sentuh 44×44. */
         icon: 'size-11 rounded-full',
         iconSm: 'size-9 rounded-full',

@@ -1322,7 +1322,7 @@ export interface ScreenTheme {
    (colors.csv #94, identik --background), espresso tonal di gelap.
    Cahaya ambien tiga blob (glow) DIHAPUS dari skema — sejak v3.2 kanvas
    flat seragam; medan tersisa kini paper-grid titik halus. */
-const CANVAS_LIGHT = '#FFFBEB'
+const CANVAS_LIGHT = '#FAF7F1'
 const CANVAS_DARK = '#14110C'
 
 export const SCREEN_THEME: Record<Screen, ScreenTheme> = {

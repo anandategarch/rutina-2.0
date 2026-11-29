@@ -17,23 +17,15 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
  * Varian & densitas dipilih lewat prop, semuanya mengacu token
  * semantic (bg-surface-primary, border-border-default, dst.).
  *
- * Aturan Bento-Clay (v6.0 "Sunrise Clay" — styles.csv #39 + #82): kartu
- * biasa = putih melayang + hairline #FAEEE1 + bayangan berlapis dengan
- * sapuan hangat amber dari bawah (kartu "diterangi fajar"); variasi
- * hierarki lewat UKURAN tile (RutinaBentoItem), bukan warna. Varian
- * `module` memakai latar bertint domain (token module-*-soft) —
- * maksimal satu dua tile per layar agar tidak ramai. Hover-lift HANYA
- * lewat kelas opt-in `bento-tile` pada tile interaktif — kartu statis
- * tidak boleh bergerak (disiplin rutina-3.0).
- *
- * v6.3 — tata bahasa kartu rutina-3.0 + lantai craft impeccable:
- *   - ELEVASI SEKALI: hairline penuh + bayangan tidur blur ≤24px
- *     (bukan halo 32px+, "ghost card" gpt-thin-border-wide-shadow);
- *     value identik bahasa SectionCard rutina-3.0 (border + shadow-clay).
- *   - RADIUS KARTU 18px (2xl skala v6.3) — SectionCard rutina-3.0;
- *     lantai impeccable 12–16px untuk kartu kecil, bukan 24px over-round.
- *   - TANPA SIDE-STRIPE (ban impeccable): aksen domain dibawa tint
- *     permukaan + judul tone, bukan border satu sisi.
+ * v7.0 — CALM EDITORIAL UTILITY (thesis MASTER PROMPT §3):
+ *   - KULIT tenang: bayangan NETRAL satu sumber (glow amber clay &
+ *     highlight inset dihapus), border warm neutral, kanvas ivory.
+ *   - Struktur & tata bahasa kartu v6.3 dipertahankan: elevasi sekali,
+ *     radius 18px inti, tanpa side-stripe, tanpa nested-card.
+ *   - Varian `hero` = permukaan espresso-ink tenang (bukan gradasi
+ *     amber — "avoid excessive gradients"), aksen amber di atas ink.
+ *   - Hover-lift HANYA lewat kelas opt-in `bento-tile` pada tile
+ *     interaktif — kartu statis tidak boleh bergerak.
  *
  * Varian surface ekspresif berdasarkan FUNGSI:
  *   - editorial : permukaan planner kertas (paper-surface) — sapuan
@@ -50,16 +42,16 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
 export const cardVariants = cva('relative overflow-hidden', {
   variants: {
     variant: {
-      /** Kartu bento — putih melayang, bayangan hangat 3 lapis. */
+      /** Kartu bento — putih, hairline netral, bayangan tenang. */
       default: 'border border-border-default bg-surface-primary shadow-card',
-      /** Kartu terangkat — clay penuh: highlight inset + glow amber. */
+      /** Kartu terangkat — elevasi sedikit lebih tegas (tetap netral). */
       elevated: 'border border-border-default bg-surface-primary shadow-clay',
       /** Kartu tinta — kanvas gelap espresso. */
       dark: 'bg-surface-inverse text-content-inverse',
       /** Kartu brand — amber fajar penuh, tint ink (AA 6.2:1). */
       brand: 'bg-action-primary text-action-primary-fg',
-      /** Hero sunrise amber (identitas global, tak terbalik dark). */
-      hero: 'bg-[linear-gradient(135deg,var(--hero-surface)_0%,var(--hero-surface-raised)_46%,var(--hero-surface)_100%)] text-hero-content shadow-ink-deep',
+      /** Hero — permukaan espresso-ink tenang v7 (tanpa gradasi). */
+      hero: 'bg-hero-surface text-hero-content shadow-ink',
       /** Tile bertint domain modul — pasangkan prop `module`. */
       module: '',
       /** Kartu rata tanpa bingkai — di atas permukaan sunken. */
