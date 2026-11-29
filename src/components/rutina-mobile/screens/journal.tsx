@@ -798,16 +798,14 @@ export default function JournalScreen() {
         animate={{ opacity: 1, y: 0 }}
         transition={motionTokens.preset.panelReveal}
       >
-        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
-          />
-          {longDateLabel(todayISO())}
-        </p>
+        {/* v7: kicker tanggal dipensiunkan dari atas heading (impeccable:
+            kicker-above-heading) — tanggal jadi metadata fungsional di
+            baris ringkasan; headline diganti copy Indonesia alami
+            (MASTER PROMPT §E: "Pages of your life." bukan Bahasa
+            Indonesia). */}
         <WordReveal
           as="h1"
-          text="Pages of your life."
+          text="Halaman hidupmu."
           visitKey="jurnal-title"
           className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight text-content-primary`}
         />
@@ -817,7 +815,7 @@ export default function JournalScreen() {
           Tinta untuk hari-harimu.
         </p>
         <p className="mt-1 text-note leading-snug text-content-muted">
-          {summary}
+          {longDateLabel(todayISO())} · {summary}
         </p>
       </m.header>
 
@@ -832,7 +830,7 @@ export default function JournalScreen() {
           ...motionTokens.preset.panelReveal,
           delay: motionTokens.delay.tight,
         }}
-        className="interactive mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary text-section font-bold text-primary-foreground shadow-soft hover:bg-action-hover"
+        className="interactive mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary text-section font-bold text-primary-foreground shadow-soft hover:bg-action-hover"
       >
         <PenLine className="h-[18px] w-[18px]" strokeWidth={2.4} />
         Tulis catatan

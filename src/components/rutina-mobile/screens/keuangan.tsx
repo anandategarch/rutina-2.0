@@ -3088,10 +3088,8 @@ export default function KeuanganScreen() {
       {/* Kepala halaman — v3.1 mock Make: judul 'Keuangan yang lebih
           tenang' + subserif 'Uang terarah. Pikiran lapang.' */}
       <header>
-        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
-          <Wallet className="h-3.5 w-3.5" />
-          Vault &amp; ledger
-        </p>
+        {/* v7: kicker "Vault & ledger" dipensiunkan (impeccable:
+            kicker-above-heading); judul & subserif membawa identitas. */}
         <WordReveal
           as="h1"
           text="Keuangan yang lebih tenang"
