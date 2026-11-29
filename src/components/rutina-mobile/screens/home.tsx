@@ -52,6 +52,7 @@ import { MotionCard } from '../rutina-motion-card'
 import { useShellRevealed } from '../shell-reveal'
 import { RutinaBentoGrid, RutinaBentoItem } from '../rutina-bento'
 import { RutinaMetric } from '../rutina-metric'
+import { MiniBars } from '../chart-kit'
 import { formatIDRShort } from '../finance/utils'
 import { isDraftNote, noteFirstLine, useJournalUi } from '../journal-ui'
 import { useCheckInSheet } from '../checkin-sheet'
@@ -476,6 +477,17 @@ export default function HomeScreen() {
     [habits, completions, today],
   )
 
+  /* v6.2 (angka jadi grafik): jejak misi 14 hari — misi sadar-jadwal
+     per hari (dayCompliance, sumber yang sama dengan hero & rekap);
+     deret untuk MiniBars di bawah rel metrik hero. */
+  const missionTrail14 = useMemo(() => {
+    const out: number[] = []
+    for (let i = 13; i >= 0; i--) {
+      out.push(dayCompliance(habits, completions, addDaysISO(today, -i)).done)
+    }
+    return out
+  }, [habits, completions, today])
+
   /* v2.46 (Warm Editorial P2.0): misi pekan berjalan untuk rel hero —
      Senin..hari ini saja (hari berjalan), sadar-jadwal & sadar-createdAt
      senada weekTarget Kebiasaan; "Misi pekan d/s" menemani Streak di
@@ -525,13 +537,22 @@ export default function HomeScreen() {
     let masuk = 0
     let keluar = 0
     let count = 0
+    /* v6.2 (angka jadi grafik): deret arus kas bersih per hari —
+       jendela 7 hari yang sama, dipakai sparkline “Saldo bersih”. */
+    const dayIdx = new Map<string, number>()
+    for (let i = 0; i <= 6; i++) dayIdx.set(addDaysISO(today, -i), 6 - i)
+    const byDay = new Array<number>(7).fill(0)
     for (const t of txs) {
       if (t.type === 'transfer' || t.ts < from || t.ts > today) continue
       count++
       if (t.type === 'masuk') masuk += t.amount
       else if (t.type === 'keluar') keluar += t.amount
+      const idx = dayIdx.get(t.ts)
+      if (idx != null) {
+        byDay[idx] += t.type === 'masuk' ? t.amount : t.type === 'keluar' ? -t.amount : 0
+      }
     }
-    return { net: masuk - keluar, count }
+    return { net: masuk - keluar, count, byDay }
   }, [txs, today])
 
   /* SATU SUMBER TUGAS (audit v2.37): agenda, kartu pemulihan, dan
@@ -1054,6 +1075,30 @@ export default function HomeScreen() {
                   </span>
                 </div>
 
+                {/* Jejak misi 14 hari (v6.2 angka jadi grafik — skill
+                    charts.csv: bar untuk komparasi antar-hari; bar hari
+                    ini disorot). Misi = kepatuhan sadar-jadwal per hari
+                    (dayCompliance), sumber yang sama dengan hero; hanya
+                    digambar bila ada jejak sama sekali. */}
+                {missionTrail14.some((v) => v > 0) && (
+                  <MiniBars
+                    data={missionTrail14.map((v, i) => ({
+                      value: v,
+                      label:
+                        i === missionTrail14.length - 1
+                          ? 'Hari ini'
+                          : WEEKDAY_MIN[
+                              fromISO(addDaysISO(today, -(missionTrail14.length - 1 - i))).getDay()
+                            ],
+                    }))}
+                    highlightIndex={missionTrail14.length - 1}
+                    height={36}
+                    labelEvery={3}
+                    label="Jumlah misi selesai per hari, 14 hari terakhir"
+                    className="mt-3"
+                  />
+                )}
+
                 {/* Strip Level + XP (hero lama) — tetap satu baris tenang. */}
                 <div className="mt-3 border-t border-forest-ink/10 pt-3">
                   <div className="flex items-center justify-between gap-2.5">
@@ -1107,6 +1152,21 @@ export default function HomeScreen() {
                       Math.abs(netCash7.net),
                     )} dari arus kas 7 hari — transfer antar-dompet dikecualikan`
                   : 'seluruh transaksi — transfer antar-dompet dikecualikan'
+              }
+              /* v6.2 (angka jadi grafik): tren arus kas bersih 7 hari —
+                 hijau saat surplus, merah clay saat defisit (semantik
+                 konsisten chip kas Rekap Pekan). */
+              spark={
+                netCash7.count > 0
+                  ? {
+                      data: netCash7.byDay,
+                      label: 'Arus kas bersih per hari, 7 hari terakhir',
+                      color:
+                        netCash7.net >= 0
+                          ? 'var(--chart-stroke-1)'
+                          : 'var(--chart-out-strong)',
+                    }
+                  : undefined
               }
             />
           </div>

@@ -6,6 +6,7 @@ import * as m from 'motion/react-m'
 
 import { cn } from '@/lib/utils'
 import { barFill } from '@/lib/motion/transitions'
+import { Sparkline } from './chart-kit'
 import { useAnimePop } from './anime-kit'
 
 /**
@@ -42,6 +43,11 @@ export interface RutinaMetricProps {
    *  bar tipis di bawah caption; label+caption tetap membawa angka
    *  persis sehingga bar aman decorative (aria-hidden). */
   progress?: number
+  /** Deret tren mini (v6.2 “angka jadi grafik”, skill charts.csv:
+   *  sparkline = “inline metrics, compact trend indication”) — menggambar
+   *  Sparkline chart-kit di bawah caption/progress. Deret dikirim apa
+   *  adanya (≥1 titik); koma/deskripsi rangkuman via `spark.label`. */
+  spark?: { data: number[]; label?: string; color?: string }
   className?: string
 }
 
@@ -57,6 +63,7 @@ export function RutinaMetric({
   size = 'md',
   align = 'left',
   progress,
+  spark,
   className,
 }: RutinaMetricProps) {
   const popRef = useAnimePop<HTMLSpanElement>(null, popOn ?? null)
@@ -85,6 +92,15 @@ export function RutinaMetric({
       </p>
       {caption && (
         <p className="mt-0.5 text-meta leading-snug text-content-muted">{caption}</p>
+      )}
+      {spark && spark.data.length > 0 && (
+        <Sparkline
+          data={spark.data}
+          height={28}
+          color={spark.color}
+          label={spark.label ?? `Tren ${spark.data.length} titik`}
+          className="mt-1.5"
+        />
       )}
       {progress != null && (
         <span

@@ -25,7 +25,7 @@ import {
 } from './finance/utils'
 import { BUDGET_WARN_PCT } from './daily-highlight'
 import { budgetableCatIds } from './finance/cats'
-import { DeltaBadge } from './chart-kit'
+import { DeltaBadge, Sparkline } from './chart-kit'
 import { RutinaCard } from './rutina-card'
 import { RutinaSectionHeader } from './rutina-section-header'
 import { addDaysISO, fromISO, todayISO, useRutina, WEEKDAY_MIN } from './store'
@@ -97,6 +97,34 @@ export function HomeFinanceCard() {
     0,
   )
   const net = masuk - keluar
+
+  /* v6.2 (angka jadi grafik): deret keluar/masuk/net per hari 7 hari
+     terakhir — sparkline mini di bawah trio metrik harian memberi tren
+     tanpa menunggu strip pengeluaran digulir. Jendela & pengecualian
+     transfer sama dengan weekSpend di bawah. */
+  const weekFlow = useMemo(() => {
+    const from = addDaysISO(today, -6)
+    const out: { keluar: number[]; masuk: number[]; net: number[] } = {
+      keluar: new Array(7).fill(0),
+      masuk: new Array(7).fill(0),
+      net: new Array(7).fill(0),
+    }
+    const dayIdx = new Map<string, number>()
+    for (let i = 0; i <= 6; i++) dayIdx.set(addDaysISO(today, -i), 6 - i)
+    for (const t of txs) {
+      if (t.type === 'transfer' || t.ts < from || t.ts > today) continue
+      const idx = dayIdx.get(t.ts)
+      if (idx == null) continue
+      if (t.type === 'keluar') {
+        out.keluar[idx] += t.amount
+        out.net[idx] -= t.amount
+      } else if (t.type === 'masuk') {
+        out.masuk[idx] += t.amount
+        out.net[idx] += t.amount
+      }
+    }
+    return out
+  }, [txs, today])
 
   /* Top 3 kategori pengeluaran hari ini. */
   const topCats = useMemo(() => {
@@ -228,7 +256,9 @@ export function HomeFinanceCard() {
           </div>
         ) : (
           <>
-            {/* Tiga metrik harian */}
+            {/* Tiga metrik harian — v6.2 (angka jadi grafik): tiap angka
+                ditemani sparkline tren 7 hari (charts.csv: sparkline untuk
+                inline metrics); hanya digambar bila deretnya hidup. */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <div className="min-w-0">
                 <p className="flex items-center gap-1 text-meta font-semibold text-content-muted">
@@ -241,6 +271,18 @@ export function HomeFinanceCard() {
                 <p className="mt-1 truncate text-body font-bold tabular-nums text-content-danger">
                   {formatIDR(keluar)}
                 </p>
+                {weekFlow.keluar.some((v) => v > 0) && (
+                  <Sparkline
+                    data={weekFlow.keluar}
+                    height={18}
+                    strokeWidth={1.75}
+                    area={false}
+                    showDot={false}
+                    color="var(--chart-out-strong)"
+                    label="Pengeluaran per hari, 7 hari terakhir"
+                    className="mt-1"
+                  />
+                )}
               </div>
               <div className="min-w-0">
                 <p className="flex items-center gap-1 text-meta font-semibold text-content-muted">
@@ -253,6 +295,18 @@ export function HomeFinanceCard() {
                 <p className="mt-1 truncate text-body font-bold tabular-nums text-success">
                   {formatIDR(masuk)}
                 </p>
+                {weekFlow.masuk.some((v) => v > 0) && (
+                  <Sparkline
+                    data={weekFlow.masuk}
+                    height={18}
+                    strokeWidth={1.75}
+                    area={false}
+                    showDot={false}
+                    color="var(--chart-stroke-1)"
+                    label="Pemasukan per hari, 7 hari terakhir"
+                    className="mt-1"
+                  />
+                )}
               </div>
               <div className="min-w-0">
                 <p className="flex items-center gap-1 text-meta font-semibold text-content-muted">
@@ -270,6 +324,22 @@ export function HomeFinanceCard() {
                 >
                   {formatIDR(net)}
                 </p>
+                {weekFlow.net.some((v) => v !== 0) && (
+                  <Sparkline
+                    data={weekFlow.net}
+                    height={18}
+                    strokeWidth={1.75}
+                    area={false}
+                    showDot={false}
+                    color={
+                      weekFlow.net.reduce((a, b) => a + b, 0) >= 0
+                        ? 'var(--chart-stroke-1)'
+                        : 'var(--chart-out-strong)'
+                    }
+                    label="Arus kas bersih per hari, 7 hari terakhir"
+                    className="mt-1"
+                  />
+                )}
               </div>
             </div>
 

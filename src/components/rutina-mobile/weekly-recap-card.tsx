@@ -23,9 +23,9 @@ import { useFirstVisit } from '@/lib/motion/first-visit'
 import { DayDetailSheet } from './day-detail-sheet'
 import { editorialFont } from './serif'
 import { Counter } from './counter'
-import { DeltaBadge } from './chart-kit'
+import { DeltaBadge, Sparkline } from './chart-kit'
 import { formatIDRShort } from './finance/utils'
-import { longDateLabel, todayISO, useRutina } from './store'
+import { longDateLabel, todayISO, useRutina, XP_PER_TASK } from './store'
 import { weeklyRecapOf, type RecapDayInfo } from './weekly-recap'
 
 /* ===== Rekap Pekan — kartu perjalanan =====
@@ -45,6 +45,12 @@ interface ChipSpec {
   label: string
   icon: LucideIcon
   value: string
+  /** v6.2 (angka jadi grafik, skill charts.csv — sparkline untuk
+   *  “inline metrics, compact trend indication”): deret harian pekan
+   *  ini mengiringi angka ringkasan; kosong = chip tetap teks. */
+  series?: number[]
+  /** Label ARIA rangkuman deret (data tetap dibawa angka utama). */
+  seriesLabel?: string
 }
 
 /* ===== Lapisan sulur strip perjalanan (v2.47 · Daily Almanac) =====
@@ -215,26 +221,50 @@ export function WeeklyRecapCard({
       )
     : 0
 
-  /* Chip visual lintas modul — ikon + label + angka (v2.27: baris meta
-     inline, bukan angka telanjang / kisi kotak). */
+  /* Chip visual lintas modul — ikon + label + angka + sparkline harian
+     (v6.2: setiap angka ringkasan kini ditemani grafik mini pekan ini;
+     deret dihitung dari sumber yang sama dengan angkanya). */
+  const dayWorkouts = recap.days.map(
+    (d) => workouts.filter((w) => w.date === d.iso).length,
+  )
+  const dayFlow = recap.days.map((d) =>
+    txs.reduce(
+      (acc, t) =>
+        acc +
+        (t.ts === d.iso
+          ? t.type === 'masuk'
+            ? t.amount
+            : t.type === 'keluar'
+              ? -t.amount
+              : 0
+          : 0),
+      0,
+    ),
+  )
   const chips: ChipSpec[] = [
     {
       key: 'streak',
       label: 'Streak',
       icon: Flame,
       value: `${recap.streak} hari`,
+      series: recap.days.map((d) => (d.isFuture ? 0 : d.done)),
+      seriesLabel: 'Misi selesai per hari pekan ini',
     },
     {
       key: 'latihan',
       label: 'Latihan',
       icon: Dumbbell,
       value: `${recap.workouts} sesi`,
+      series: dayWorkouts,
+      seriesLabel: 'Sesi latihan per hari pekan ini',
     },
     {
       key: 'xp',
       label: 'XP misi',
       icon: Zap,
       value: `+${recap.xp}`,
+      series: recap.days.map((d) => (d.isFuture ? 0 : d.done * XP_PER_TASK)),
+      seriesLabel: 'XP misi per hari pekan ini',
     },
     {
       key: 'kas',
@@ -244,6 +274,8 @@ export function WeeklyRecapCard({
         recap.netFlow >= 0
           ? formatIDRShort(recap.netFlow)
           : `−${formatIDRShort(-recap.netFlow)}`,
+      series: dayFlow,
+      seriesLabel: 'Arus kas bersih per hari pekan ini',
     },
   ]
 
@@ -572,25 +604,45 @@ export function WeeklyRecapCard({
         </span>
       </div>
 
-      {/* Chip visual lintas modul — baris meta inline tanpa kotak (v2.27
-          Daybook: informasi pendamping dibaca sekali sapuan; tidak lagi
-          kisi 4 kotak seragam yang menyaingi headline & strip perjalanan). */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {/* Chip visual lintas modul — kisi 2×2 mini-stat (v6.2: tiap angka
+          ditemani sparkline harian; mobile 2 kolom, ≥sm tetap 4 sebaris
+          agar kartu tidak memanjang). Sparkline semantik: kas memakai
+          hijau/merah clay mengikuti arah net, lainnya aksen taman. */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {chips.map((c) => (
-          <span
+          <div
             key={c.key}
-            className="flex items-center gap-1.5 text-meta text-content-muted"
+            className="min-w-0 rounded-xl border border-border-default/70 bg-surface-primary/70 p-2.5"
           >
-            <c.icon
-              aria-hidden="true"
-              className="h-3.5 w-3.5 shrink-0 text-content-secondary"
-              strokeWidth={2.2}
-            />
-            {c.label}
-            <span className="font-bold tabular-nums text-content-primary">
-              {c.value}
+            <span className="flex items-center gap-1.5 text-meta text-content-muted">
+              <c.icon
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 text-content-secondary"
+                strokeWidth={2.2}
+              />
+              <span className="truncate">{c.label}</span>
             </span>
-          </span>
+            <p className="mt-1 truncate text-note font-bold tabular-nums text-content-primary">
+              {c.value}
+            </p>
+            {c.series && c.series.some((v) => v !== 0) && (
+              <Sparkline
+                data={c.series}
+                height={20}
+                strokeWidth={1.75}
+                area={false}
+                color={
+                  c.key === 'kas'
+                    ? recap.netFlow >= 0
+                      ? 'var(--chart-stroke-1)'
+                      : 'var(--chart-out-strong)'
+                    : 'var(--module-accent-strong)'
+                }
+                label={c.seriesLabel}
+                className="mt-1"
+              />
+            )}
+          </div>
         ))}
       </div>
 
