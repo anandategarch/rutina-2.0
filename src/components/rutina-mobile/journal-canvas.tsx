@@ -61,7 +61,7 @@ interface Draft {
 /**
  * JournalCanvas — mode MENULIS layar penuh: kertas parchment hangat
  * (surface-primary) tanpa elemen dasbor, tipografi editorial (judul serif
- * Nunito (editorialFont), UI operasional DM Sans), metadata ringkas (suasana hati +
+ * Plus Jakarta Sans (editorialFont — sekeluarga sejak v5)), metadata ringkas (suasana hati +
  * kategori), autosave ber-debounce dengan indikator tiga keadaan yang
  * tenang di pojok bilah bawah ("Menyimpan…" / "Tersimpan +waktu" /
  * "Offline — tersimpan di perangkat"), dan bilah format mungil

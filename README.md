@@ -9,6 +9,29 @@ offline-first.
 > sejak v2.35 mengikuti `version` di package.json (2.49.0) — tidak ada lagi
 > tiga penomoran berbeda. Riwayat lengkap ada di CHANGELOG.md.
 
+## v5.0 — Redesain Total "Bento Sunrise" (fondasi skill UI UX Pro Max)
+
+Identitas visual baru sepenuhnya: dari v4.0 "Warm Clay Play" (claymorphism
+krem-amber) menjadi **studio bento modern yang hangat** — kanvas kertas hangat
+`#F4F1EA` bertekstur titik halus (`paper-grid`), kartu putih melayang radius
+24px dengan bayangan berlapis lembut (tanpa inset clay), CTA amber fajar
+`#D97706` bertinta ink `#231F1A` (6.2:1 AA — teks putih di atas amber kini
+terlarang), hover-lift bento pada tile interaktif (`bento-tile`), mode gelap
+**tonal espresso** `#14110C` (bukan inversi), serta tipografi **Plus Jakarta
+Sans sekeluarga** (typography.csv #13 "Friendly SaaS"). Grafik memakai chart
+kit pure-SVG baru (`chart-kit.tsx`) yang mengadopsi disiplin chart kit repo
+referensi rutina-3.0: token semantik keluar/netral, ARIA merangkum data,
+animasi rAF-flip transform-only. Seluruh keputusan bersumber dari katalog
+skill **UI UX Pro Max** — gaya Bento Box Grid (styles.csv #39), palet Habit
+Tracker (colors.csv #94), pairing Friendly SaaS (typography.csv), pedoman
+motion.csv — dengan sumber kebenaran di `design-system/rutina/MASTER.md`.
+Fungsionalitas 100% dipertahankan: redesain terjadi di lapisan token tiga
+lapis (`globals.css`), komponen inti, dan chrome — nama token primitive
+dipertahankan sehingga seluruh layar, visualisasi SVG, dan dekorasi ikut
+berubah otomatis. Verifikasi: lint/typecheck hijau, 156 test lulus, E2E
+browser 390px & 1440px (mode terang & gelap) tanpa error konsol. Rincian
+lengkap: CHANGELOG [5.0].
+
 ## v4.0 — Redesain Total "Warm Clay Play" (fondasi skill UI UX Pro Max)
 
 Identitas visual baru sepenuhnya: dari v3.1 "Calm Editorial Wellness"

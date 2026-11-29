@@ -1484,9 +1484,9 @@ export default function KebiasaanScreen() {
       >
         <div className="flex flex-col gap-4 @[34rem]:flex-row @[34rem]:items-end @[34rem]:justify-between @[34rem]:gap-7">
           <div className="min-w-0">
-            {/* Eyebrow & judul editorial — Nunito sebagai aksen
-                botanical (Tipografi System v1: satu-satunya serif di luar
-                sapaan Beranda; nama kebiasaan & kontrol tetap Geist Sans
+            {/* Eyebrow & judul editorial — Plus Jakarta Sans sebagai aksen
+                botanical (Tipografi System v1: display di luar sapaan
+                Beranda; nama kebiasaan & kontrol tetap Geist Mono/Sans
                 demi kecepatan). */}
             <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-module-accent-strong">
               <span
