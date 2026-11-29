@@ -9,6 +9,26 @@ offline-first.
 > sejak v2.35 mengikuti `version` di package.json (2.49.0) — tidak ada lagi
 > tiga penomoran berbeda. Riwayat lengkap ada di CHANGELOG.md.
 
+## v4.0 — Redesain Total "Warm Clay Play" (fondasi skill UI UX Pro Max)
+
+Identitas visual baru sepenuhnya: dari v3.1 "Calm Editorial Wellness"
+(hijau forest/krem/sage) menjadi **claymorphism hangat yang ceria** — kanvas
+krem amber `#FFFBEB`, kartu putih berbayangan ganda clay (drop hangat + inset
+highlight), CTA amber panggang `#B45309`, aksen permen per modul (kebiasaan
+emerald · bugar orange · keuangan teal · jurnal violet · statistik fuchsia ·
+profil cocoa), mode gelap arang-amber `#1A120B`, serta tipografi **Nunito
+(800/900 display)** + **DM Sans (body operasional)**. Seluruh keputusan
+bersumber dari katalog skill **UI UX Pro Max** — palet Habit Tracker
+(colors.csv), gaya Claymorphism (styles.csv), pairing Claymorphism Mobile
+Nunito+DM Sans (typography.csv), dan pedoman motion.csv — dikerjakan lewat
+workflow resminya (`search.py --design-system --tokens css --persist`), dengan
+sumber kebenaran terdokumentasi di `design-system/rutina/MASTER.md`.
+Fungsionalitas 100% dipertahankan: redesain terjadi di lapisan token tiga
+lapis (`globals.css`), komponen inti, dan chrome — nama token primitive
+dipertahankan sehingga seluruh layar, visualisasi SVG, dan dekorasi ikut
+berubah otomatis. Verifikasi: lint/typecheck hijau + E2E browser 390px & 1440px
+(mode terang & gelap) tanpa error konsol. Rincian lengkap: CHANGELOG [4.0].
+
 ## v2.49 — Audit Lanjutan: Tumpukan Escape, Provenance Manual & Pruning
 
 Audit penuh enam arah (paralel per modul + fondasi) atas v2.48, kelas P1+P3:

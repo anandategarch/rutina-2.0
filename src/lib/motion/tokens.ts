@@ -17,6 +17,11 @@
  * (progressArc, rowEnter, letter). Karakter tiap ruang tetap berbeda;
  * yang disamakan adalah SUMBER angkanya, bukan rasanya.
  *
+ * v4.0 "Warm Clay Play" (redesain UI UX Pro Max): angka diretune ke
+ * pedoman motion.csv — mikro 150ms, cepat 200ms, entrance besar 500ms,
+ * spring playful dilebihkan memantul (khas clay bounce). Nama token
+ * TIDAK berubah agar seluruh konsumen tetap hidup.
+ *
  * LAPISAN CSS PRESS (di luar Motion, disengaja): umpan balik tekan murah
  * di komponen dasar memakai kelas CSS `active:scale-*` + `duration-150`
  * (rutina-button 0.97 · bottom-nav 0.94 · rutina-tabs 0.96), utility
@@ -47,25 +52,28 @@ export const motionTokens = {
     instant: 0.1,
     /** Crossfade cahaya ambien (blob kanvas) — sengaja paling lambat. */
     ambient: 0.8,
-    /** Mikro-interaksi (chip, ikon). */
-    micro: 0.16,
-    /** Reaksi cepat (tutup chip, tekan tombol). */
-    fast: 0.22,
+    /** Mikro-interaksi (chip, ikon) — pedoman motion.csv 150ms. */
+    micro: 0.15,
+    /** Reaksi cepat (tutup chip, tekan tombol) — 200ms clay press. */
+    fast: 0.2,
     /** Interaksi standar (fade kartu, expand). */
-    normal: 0.32,
+    normal: 0.3,
     /** Masuk elemen besar (kartu, panel). */
-    enter: 0.42,
+    enter: 0.4,
     /** Momen dramatis (splash, perayaan). */
     dramatic: 0.65,
   },
 
   easing: {
-    /** Standar Rutina — deselerasi lembut khas aplikasi tenang. */
+    /** Standar Rutina — deselerasi lembut. */
     standard: [0.22, 1, 0.36, 1] as const,
     /** Kurva material — untuk perubahan state yang netral. */
     smooth: [0.4, 0, 0.2, 1] as const,
     /** Entrance tegas — elemen "mendarat" dengan pasti. */
     entrance: [0.16, 1, 0.3, 1] as const,
+    /** Bounce clay (v4.0) — lepasan mengeluang khas claymorphism
+     *  (styles.csv claymorphism: cubic-bezier(0.34,1.56,0.64,1)). */
+    bounce: [0.34, 1.56, 0.64, 1] as const,
     /** Jatuh konfeti — akselerasi menuju lantai lalu memudar. */
     confettiFall: [0.4, 0.05, 0.8, 0.6] as const,
   },
@@ -89,11 +97,12 @@ export const motionTokens = {
       stiffness: 340,
       damping: 34,
     },
-    /** Perayaan — lentur, ceria, boleh memantul. */
+    /** Perayaan — lentur, ceria, boleh memantul. v4.0: sedikit lebih
+     *  bouncy (damping turun) untuk karakter clay yang ceria. */
     playful: {
       type: 'spring' as const,
-      stiffness: 300,
-      damping: 18,
+      stiffness: 280,
+      damping: 16,
     },
     /** Angka/statistik naik — lambat dan meyakinkan. */
     ticker: {
@@ -212,9 +221,9 @@ export const motionTokens = {
      *  ambientPulse karena menandakan pekerjaan sedang berjalan. */
     activityPulse: { duration: 1.1, repeat: Infinity, ease: 'easeInOut' },
     /** Masuk blok BESAR layar (hero, panel utama, cincin sorotan) —
-     *  tenang dan editorial. (v2.35: menggantikan literal 0.55 di
-     *  hero Beranda, kebun, kartu keuangan Beranda, sidebar desktop.) */
-    pageEntrance: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+     *  tenang dan hangat. (v4.0: 0.55 → 0.50 mengikuti rentang
+     *  motion.csv "scroll reveal 300–500ms".) */
+    pageEntrance: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
     /** Panel sedang — kepala seksi, tombol utama, metadata Jurnal,
      *  detail Kebiasaan. (menggantikan literal 0.45.) */
     panelReveal: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },

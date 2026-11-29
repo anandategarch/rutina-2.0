@@ -5,6 +5,30 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [4.0] — Redesain Total: "Warm Clay Play" (fondasi skill UI UX Pro Max)
+
+Redesain visual TOTAL aplikasi — identitas berpindah dari v3.1 "Calm Editorial
+Wellness" (hijau forest/krem/sage editorial) menjadi **"Warm Clay Play"**:
+claymorphism hangat yang ceria. Seluruh keputusan desain bersumber dari katalog
+skill **UI UX Pro Max** (nextlevelbuilder/ui-ux-pro-max-skill) lewat workflow
+resminya (analyze → design-system → domain search → stack guidelines): palet
+*Habit Tracker* (colors.csv #94), gaya *Claymorphism* (styles.csv), tipografi
+*"Claymorphism Mobile — Nunito + DM Sans"* (typography.csv #71), dan pedoman
+gerak (motion.csv). **Fungsionalitas 100% dipertahankan** — redesain dilakukan
+di lapisan token & komponen inti, tanpa menyentuh logika 7 layar.
+
+| Perubahan | Rincian |
+|---|---|
+| **Palet baru — streak amber + habit green** | Kanvas krem amber `#FFFBEB`, kartu putih, CTA amber panggang `#B45309` (4.5:1 AA di atas teks putih), aksen `#D97706`, destruktif `#DC2626`. Aksen per domain kini permen: Kebiasaan emerald `#059669` · Bugar orange `#EA580C` · Keuangan teal `#0D9488` · Jurnal violet `#8B5CF6` · Statistik fuchsia `#C026D3` · Profil cocoa `#A16207`. Kategori kebiasaan candy (emerald/lime/orange/pink/violet). Semua nama token primitive `--palette-*` DIPERTAHANHAN (nilai diganti) sehingga ±50 referensi dekoratif SVG/visualisasi ikut berubah otomatis tanpa edit call-site. |
+| **Mode gelap baru — arang amber** | Kanvas `#1A120B`, permukaan `#282016`, aksi `#F59E0B` (fg `#431407`), bayangan hitam murni menggantikan inset highlight putih clay yang tak tampak di gelap. Hero tetap amber (tidak terbalik). |
+| **Tipografi Nunito + DM Sans** | Body operasional pindah Geist → **DM Sans** (400/500/700); display/judul **Nunito** 700/800/900 (terminal bulat wajib claymorphism) — diimpor sekali sebagai instance bersama `editorialFont` (dulu `playfair`/Playfair Display, di-rename ke 14 konsumen). Utilitas `text-fluid-page/editorial/hero/title` kini memakai `--font-display` (Nunito). |
+| **Bentuk & elevasi clay** | Radius dinaikkan seluruh skala (sm 8→10 · md 12→14 · lg 16→18 · xl 20→22 · 2xl 24→26 · sheet 28→30). Bayangan ganda khas clay: drop hangat amber-900 + **inset highlight putih** di tepi atas kartu (`--shadow-card/lift`); mode gelap memakai bayangan hitam. |
+| **Gerak clay** | `interactive` kini melepas tekan dengan **bounce** `cubic-bezier(0.34,1.56,0.64,1)` 200ms; `animate-pop` ikut kurva bounce; durasi diretune ke motion.csv (mikro 150ms, cepat 200ms, pageEntrance 500ms); spring playful lebih memantul (280/16); easing token baru `bounce`. |
+| **Kanvas & cahaya ambien** | `SCREEN_THEME` store: `#FFFBEB`/`#1A120B` + kabut amber-emerald; manifest & themeColor PWA ikut krem amber. |
+| **Chrome diperbarui** | Splash: wordmark Nunito Black + badge "Warm Clay Edition"; sidebar desktop tetap jangkar gelap (roast `#451A03`) dengan pil aktif amber muda `#FDE68A`; label design-board menyesuaikan. |
+| **Design system terdokumentasi** | `design-system/rutina/MASTER.md` (sumber kebenaran visual) + `tokens.css` ekspor referensi — dihasilkan & diverifikasi lewat `search.py --design-system` milik skill. |
+| **Pembuktian mutu** | Lint & typecheck hijau; E2E browser 390px (7 layar + mode gelap) & 1440px (sidebar + panel konteks) tanpa error konsol; seluruh alur navigasi, toggle tema, hub aksi cepat terverifikasi hidup. |
+
 ## [2.53] — Tipografi Kustom Selamat dari tailwind-merge + Statistik Mobile
 
 Laporan pengguna: "di tab Statistik bagian Ruang Suasana tampak bug, teks
