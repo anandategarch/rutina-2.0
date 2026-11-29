@@ -470,7 +470,7 @@ export function QuickActionHub() {
                     }
                   : motionTokens.spring.sheet
               }
-              className="pointer-events-auto flex max-h-[82dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-sheet bg-surface-primary shadow-sheet sm:max-h-[600px] sm:max-w-md sm:rounded-3xl sm:shadow-ink-deep"
+              className="pointer-events-auto flex max-h-[82dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-sheet bg-surface-primary shadow-sheet sm:max-h-[600px] sm:max-w-md sm:rounded-3xl sm:shadow-pop"
             >
               {/* Pegangan seret — hanya ponsel. */}
               <div
@@ -878,7 +878,8 @@ export function QuickActionFab({ revealed }: { revealed: boolean }) {
               menghilang saat hub terbuka agar tidak bersaing dengan panel. */}
           <span
             aria-hidden="true"
-            className={`absolute -inset-2 rounded-full bg-primary/40 blur-md ${
+            /* v7: halo pintu aksi diredam (calm). */
+            className={`absolute -inset-2 rounded-full bg-primary/30 blur-sm ${
               open ? 'opacity-0' : 'opacity-100'
             } transition-opacity duration-300`}
           />

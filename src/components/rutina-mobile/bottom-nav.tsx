@@ -153,7 +153,9 @@ export function BottomNav({ revealed }: { revealed: boolean }) {
           <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-[45%]">
             <span
               aria-hidden="true"
-              className={`absolute -inset-2 rounded-full bg-primary/40 blur-md ${
+              /* v7: halo pintu aksi diredam (calm — tetap menandai pintu,
+                 tanpa glow berat). */
+              className={`absolute -inset-2 rounded-full bg-primary/30 blur-sm ${
                 hubOpen ? 'opacity-0' : 'opacity-100'
               } transition-opacity duration-300`}
             />
