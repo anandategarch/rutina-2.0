@@ -1,0 +1,98 @@
+/* =========================================================
+   Rutina v4.0 "Warm Clay Play" — CSS Design Tokens
+   Sumber kebenaran: design-system/rutina/MASTER.md
+   Implementasi runtime: src/app/globals.css (tiga lapis)
+   Catatan: file ini adalah ekspor referensi dari workflow
+   skill UI UX Pro Max; globals.css tetap satu-satunya
+   sumber kebenaran runtime Tailwind.
+   ========================================================= */
+
+/* === SEMANTIC — LIGHT === */
+:root {
+  --color-primary: #b45309;
+  --color-on-primary: #ffffff;
+  --color-secondary: #fef6de;
+  --color-on-secondary: #292524;
+  --color-accent: #059669;
+  --color-on-accent: #ffffff;
+  --color-background: #fffbeb;
+  --color-foreground: #292524;
+  --color-card: #ffffff;
+  --color-card-foreground: #292524;
+  --color-muted: #fff7e6;
+  --color-muted-foreground: #79716b;
+  --color-destructive: #dc2626;
+  --color-on-destructive: #ffffff;
+  --color-ring: #d97706;
+  --color-success: #047857;
+  --color-warning: #b45309;
+  --color-border: rgb(120 53 15 / 14%);
+  --color-hero: #b45309;
+  --color-hero-raised: #92400e;
+  --color-hero-content: #fffbeb;
+  --color-sidebar: #451a03;
+  --color-sidebar-content: #fff8e7;
+  --color-sidebar-active: #fde68a;
+
+  /* Modul */
+  --module-kebiasaan: #059669;
+  --module-kebiasaan-soft: #d1fae5;
+  --module-bugar: #ea580c;
+  --module-bugar-soft: #ffedd5;
+  --module-keuangan: #0d9488;
+  --module-keuangan-soft: #ccfbf1;
+  --module-jurnal: #8b5cf6;
+  --module-jurnal-soft: #ede9fe;
+  --module-statistik: #c026d3;
+  --module-statistik-soft: #fae8ff;
+  --module-profil: #a16207;
+  --module-profil-soft: #f5efe0;
+
+  /* Bentuk clay */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 26px;
+  --radius-sheet: 30px;
+  --shadow-clay: 0 6px 18px rgb(120 53 15 / 10%), inset 0 1px 0 rgb(255 255 255 / 55%);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === SEMANTIC — DARK === */
+.dark {
+  --color-primary: #f59e0b;
+  --color-on-primary: #431407;
+  --color-secondary: #332a1d;
+  --color-on-secondary: #f7f1e5;
+  --color-accent: #6ee7b7;
+  --color-background: #1a120b;
+  --color-foreground: #f7f1e5;
+  --color-card: #282016;
+  --color-card-foreground: #f7f1e5;
+  --color-muted: #332a1d;
+  --color-muted-foreground: #a8a196;
+  --color-destructive: #f87171;
+  --color-on-destructive: #450a0a;
+  --color-ring: #fbbf24;
+  --color-border: rgb(247 241 229 / 12%);
+  --color-sidebar: #331302;
+  --shadow-clay: 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+/* === TIPOGRAFI === */
+:root {
+  --font-heading: "Nunito", ui-rounded, sans-serif; /* 800/900 */
+  --font-body: "DM Sans", sans-serif;               /* 400/500/700 */
+  --font-mono: "Geist Mono", monospace;
+}
+
+/* === SPASI (skala baku) === */
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
