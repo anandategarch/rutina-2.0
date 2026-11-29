@@ -17,13 +17,14 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
  * Varian & densitas dipilih lewat prop, semuanya mengacu token
  * semantic (bg-surface-primary, border-border-default, dst.).
  *
- * Aturan Bento (v5.0 "Bento Sunrise" — styles.csv #39): kartu biasa =
- * putih melayang + hairline ink + bayangan lembut berlapis TANPA inset
- * clay; variasi hierarki lewat UKURAN tile (RutinaBentoItem), bukan
- * warna. Varian `module` memakai latar bertint domain (token
- * module-*-soft) — maksimal satu dua tile per layar agar tidak ramai.
- * Hover-lift HANYA lewat kelas opt-in `bento-tile` pada tile interaktif —
- * kartu statis tidak boleh bergerak (disiplin rutina-3.0).
+ * Aturan Bento-Clay (v6.0 "Sunrise Clay" — styles.csv #39 + #82): kartu
+ * biasa = putih melayang + hairline #FAEEE1 + bayangan berlapis dengan
+ * sapuan hangat amber dari bawah (kartu "diterangi fajar"); variasi
+ * hierarki lewat UKURAN tile (RutinaBentoItem), bukan warna. Varian
+ * `module` memakai latar bertint domain (token module-*-soft) —
+ * maksimal satu dua tile per layar agar tidak ramai. Hover-lift HANYA
+ * lewat kelas opt-in `bento-tile` pada tile interaktif — kartu statis
+ * tidak boleh bergerak (disiplin rutina-3.0).
  *
  * Varian surface ekspresif berdasarkan FUNGSI:
  *   - editorial : permukaan planner kertas (paper-surface) — garis
@@ -40,10 +41,10 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
 export const cardVariants = cva('relative overflow-hidden', {
   variants: {
     variant: {
-      /** Kartu bento — putih melayang dengan bayangan lembut. */
-      default: 'border border-border-default bg-surface-primary shadow-soft',
-      /** Kartu terangkat — bayangan card lebih dalam di atas kanvas. */
-      elevated: 'border border-border-default bg-surface-primary shadow-card',
+      /** Kartu bento — putih melayang, bayangan hangat 3 lapis. */
+      default: 'border border-border-default bg-surface-primary shadow-card',
+      /** Kartu terangkat — clay penuh: highlight inset + glow amber. */
+      elevated: 'border border-border-default bg-surface-primary shadow-clay',
       /** Kartu tinta — kanvas gelap espresso. */
       dark: 'bg-surface-inverse text-content-inverse',
       /** Kartu brand — amber fajar penuh, tint ink (AA 6.2:1). */
@@ -84,8 +85,8 @@ export const cardVariants = cva('relative overflow-hidden', {
     /* v2.37: default lg → 2xl — audit menemukan SEMUA kartu seksi layar
        (home/kebiasaan/stats/day-detail) menulis radius="2xl" eksplisit;
        default kini mencerminkan realitas. Context-rail (kartu inspektur
-       padat) tetap lg secara eksplisit. v5.0: rounded-2xl = 24px —
-       radius inti Bento Box Grid. */
+       padat) tetap lg secara eksplisit. v6.0: rounded-2xl = 24px —
+       radius inti Bento Box Grid di atas kanvas clay. */
     radius: '2xl',
   },
 })

@@ -17,30 +17,36 @@
    nilai heksadesimal arbitrer. Primitive hanya dirujuk oleh lapisan
    semantic, tidak pernah langsung oleh komponen.
 
-   v5.0 "BENTO SUNRISE" (redesain total — fondasi UI UX Pro Max):
-   identitas berpindah dari claymorphism v4 menjadi STUDIO BENTO MODERN
-   yang hangat. Kanvas kertas hangat (#F4F1EA) bertekstur titik halus,
-   kartu putih melayang (radius 24px, bayangan berlapis lembut TANPA
-   inset clay), CTA amber fajar cerah (#D97706) bertinta ink hangat,
+   v6.0 "SUNRISE CLAY" (redesain total — fondasi UI UX Pro Max):
+   identitas v5 Bento Sunrise diberi jiwa CLAYMORPHISM — vonis skill
+   untuk produk Habit Tracker (ui-reasoning.csv #95: "Claymorphism +
+   Vibrant & Block-based, Playful + Rounded + Friendly"). Kanvas amber
+   fajar #FFFBEB (colors.csv #94 — warm amber-50, bukan putih/netral)
+   bertekstur titik halus, kartu putih melayang (radius 24px, bayangan
+   berlapis dengan sapuan hangat amber dari bawah), CTA amber fajar
+   (#D97706) bertinta ink, border hairline #FAEEE1 (colors.csv #94),
    aksen habit green (#059669), anchor gelap espresso-ink di sidebar,
-   tipografi tunggal Plus Jakarta Sans, dan hover-lift bento 1.02.
+   tipografi PASANGAN Nunito (display 800) + DM Sans (body 500)
+   — typography.csv #95 "Claymorphism Mobile", hover-lift bento −3px,
+   soft press 200ms spring bounce.
 
    Sumber keputusan — skill UI UX Pro Max (nextlevelbuilder):
-   · styles.csv #39 "Bento Box Grid" → grid modular 1×1/2×1/2×2,
-     --grid-gap 16px, --card-radius 24px, --card-bg #FFFFFF,
-     --page-bg #F5F5F7 (adaptasi hangat #F4F1EA), hover scale 1.02,
-     responsif 4→2→1 kolom.
+   · ui-reasoning.csv #95 Habit Tracker → Claymorphism + Vibrant
+     Block-based; warna streak amber + progress green; efek multi-layer
+     shadow + spring bounce + soft press 200ms.
+   · typography.csv #95 "Claymorphism Mobile" → Nunito 800–900 display
+     (ujung membulat WAJIB untuk heading) + DM Sans 500 body; heading
+     tak pernah di bawah weight 700; skala Hero 48 · Section 32 ·
+     Card title 22 · Body 16; label w700 uppercase tracking +1.
    · colors.csv #94 Habit Tracker palette → primary #D97706 dengan
-     on-primary INK (bukan putih — putih di atas amber gagal AA),
-     accent #059669 habit green, border #FAEEE1→amber-900/10%,
-     destructive #DC2626, ring #D97706; kanvas krem #FFFBEB diadaptasi
-     menjadi kertas hangat #F4F1EA yang lebih tenang.
-   · styles.csv #16 "Micro-interactions" → umpan balik 50–200ms,
-     hover-lift kartu 240ms, tekan scale 0.98.
-   · typography.csv #13 "Friendly SaaS" → Plus Jakarta Sans SEKELUARGA
-     (display + body) — modern-humanis, pengganti pasangan Nunito/DM Sans.
-   · motion.csv → mikro 150ms, kartu 200–300ms, stagger bento 40–60ms,
-     exit 60–70% dari enter (tokens.ts).
+     on-primary INK (putih di atas amber gagal AA), accent #059669,
+     background #FFFBEB, card #FFFFFF, border #FAEEE1, destructive
+     #DC2626, ring #D97706.
+   · styles.csv #39 "Bento Box Grid" → grid modular 1×1/2×1/2×2,
+     --grid-gap 16px, --card-radius 24px, hover lift, responsif 4→2→1.
+   · styles.csv #82 Claymorphism → bayangan multi-layer lembut, radius
+     kartu besar, tombol pil, spring damping; motion.csv → mikro 150ms,
+     kartu 200–300ms, stagger bento 40–60ms, exit 60–70% dari enter.
    · Referensi chart kit rutina-3.0: token semantik keluar/masuk/netral
      (--chart-out, --chart-neutral) + disiplin warna seri.
    ===================================================================== */
@@ -55,9 +61,10 @@
   --palette-forest-deep: #191410;
   --palette-forest-raised: #362c1f;
   --palette-forest-ink: #292524;
-  /* Paper — kanvas utama & kartu putih (v5: kertas hangat, bukan krem
-     amber — netral yang membiarkan kartu & aksen bernapas). */
-  --palette-cream: #f4f1ea;
+  /* Paper — kanvas utama & kartu putih (v6: amber-50 fajar #FFFBEB
+     persis colors.csv #94 — kanvas hangat yang menyala lembut; kartu
+     putih tetap netral di atasnya). */
+  --palette-cream: #fffbeb;
   --palette-cream-card: #ffffff;
   --palette-cream-text: #f5f2e8;
   /* Sand — kartu editorial & permukaan sekunder (pewaris beige amber). */
@@ -129,11 +136,13 @@
   --content-muted: #79716b;
   --content-inverse: var(--palette-cream-text);
 
-  /* Garis & aksi — v5.0: CTA amber fajar (#D97706) dengan tint INK
-     hangat (bukan putih — putih di atas amber-600 hanya 2.7:1; ink
-     #231F1A mencapai 6.2:1 AA). Hover "memanas" lebih terang (#EA8E0F,
-     6.6:1) — bahasa fajar: naik = menyala. */
-  --border-default: rgb(41 32 16 / 10%);
+  /* Garis & aksi — v6.0: border hairline #FAEEE1 (colors.csv #94 —
+     amber-100 hangat, khas kartu clay di atas kanvas amber-50).
+     CTA amber fajar (#D97706) dengan tint INK hangat (bukan putih —
+     putih di atas amber-600 hanya 2.7:1; ink #231F1A mencapai 6.2:1
+     AA). Hover "memanas" lebih terang (#EA8E0F, 6.6:1) — bahasa
+     fajar: naik = menyala. */
+  --border-default: #faeee1;
   --border-strong: rgb(41 32 16 / 20%);
   --action-primary: var(--palette-sage-deep);
   --action-primary-fg: #231f1a;
@@ -412,10 +421,14 @@
   --sidebar-ring: #fde68a;
 
   /* Bayangan mode gelap — kartu naik dari kanvas lewat bayangan hitam
-     murni (tanpa inset highlight). */
+     murni (clay highlight inset sangat tipis). */
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%);
   --shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 8px 24px rgb(0 0 0 / 30%);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 14px 32px rgb(0 0 0 / 40%);
+  --shadow-clay:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 8px 24px rgb(0 0 0 / 35%);
   --shadow-pop: 0 18px 42px rgb(0 0 0 / 50%);
   --sheet-shadow: 0 -18px 48px rgb(0 0 0 / 55%);
 }
@@ -578,12 +591,12 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Tipografi v5.0 — Plus Jakarta Sans SEKELUARGA (typography.csv #13
-     "Friendly SaaS"): satu instance `--font-jakarta` melayani display
-     DAN body — geometris-humanis, modern, tanpa kembaran unduhan.
+  /* Tipografi v6.0 — pasangan Nunito + DM Sans (typography.csv #95
+     "Claymorphism Mobile", profil Habit Tracker): display membulat
+     Nunito (heading ≥700, identitas 800), body geometris DM Sans 500.
      Mono dipertahankan untuk angka teknis. */
-  --font-sans: var(--font-jakarta);
-  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-nunito);
   --font-mono: var(--font-geist-mono);
 
   /* ===== Tipografi System v1 — skala baku seluruh layar =====
@@ -635,7 +648,8 @@
   --text-kpi-hero: 40px;
   --text-kpi-hero--line-height: 1;
 
-  /* Radius — skala Bento v5.0 (styles.csv #39: card-radius 24px):
+  /* Radius — skala Clay-Bento v6.0 (styles.csv #39: card-radius 24px;
+     styles.csv #82 clay: kartu besar membulat):
      sudut inti 18–24; skala kecil tetap hidup untuk chip & input. */
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -644,15 +658,24 @@
   --radius-2xl: 24px;
   --radius-sheet: 28px;
 
-  /* Elevasi — bayangan berlapis lembut bento (TANPA inset clay): kartu
-     putih melayang tenang di atas kanvas kertas; lift untuk hover. */
+  /* Elevasi — bayangan berlapis CLAY v6.0 (styles.csv #82: multi-layer
+     shadow stack, TANPA inset keras): kartu putih melayang di atas
+     kanvas amber-50 dengan sapuan hangat amber dari bawah — kartu
+     tampak "diterangi fajar"; lift untuk hover. */
   --shadow-soft: 0 1px 2px rgb(28 22 12 / 5%), 0 2px 8px rgb(28 22 12 / 5%);
   --shadow-card:
     0 1px 2px rgb(28 22 12 / 6%),
-    0 4px 16px rgb(28 22 12 / 7%);
+    0 4px 16px rgb(28 22 12 / 7%),
+    0 12px 32px rgb(217 119 6 / 8%);
   --shadow-lift:
-    0 2px 4px rgb(28 22 12 / 6%),
-    0 14px 32px rgb(28 22 12 / 13%);
+    0 2px 4px rgb(28 22 12 / 7%),
+    0 14px 32px rgb(28 22 12 / 13%),
+    0 22px 44px rgb(217 119 6 / 12%);
+  --shadow-clay:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 1px 2px rgb(28 22 12 / 6%),
+    0 8px 20px rgb(217 119 6 / 10%),
+    0 16px 36px rgb(28 22 12 / 10%);
   --shadow-pop: 0 18px 42px rgb(28 22 12 / 17%);
   --shadow-ink: 0 10px 28px rgb(15 11 5 / 42%);
   --shadow-ink-deep: 0 24px 56px rgb(15 11 5 / 55%);
@@ -741,15 +764,15 @@
     --layout-grid-gap: 1rem;
   }
   [data-layout='daybook'] {
-    --layout-gap: 1.75rem;
+    --layout-gap: 2rem;
     --layout-hero-radius: 1.75rem;
   }
   [data-layout='performance'] {
-    --layout-gap: 1.25rem;
+    --layout-gap: 1.5rem;
     --layout-hero-radius: 1.5rem;
   }
   [data-layout='vault'] {
-    --layout-gap: 1.25rem;
+    --layout-gap: 1.5rem;
     --layout-hero-radius: 1.75rem;
   }
   [data-layout='garden'] {
@@ -757,14 +780,14 @@
     --layout-hero-radius: 1.5rem;
   }
   [data-layout='observatory'] {
-    --layout-gap: 1.25rem;
+    --layout-gap: 1.5rem;
     --layout-hero-radius: 1.5rem;
   }
   /* Writing Room (Jurnal) — ruang tulis tenang: satu kanvas, tanpa grid
-     dashboard. Radius DITAHAN (restrained); jarak seksi sedang agar
+     dashboard. Radius DITAHAN (restrained); jarak seksi 24px (8pt) agar
      daftar catatan bernapas tanpa terasa dashboard. */
   [data-layout='writing-room'] {
-    --layout-gap: 1.25rem;
+    --layout-gap: 1.5rem;
     --layout-hero-radius: 1rem;
   }
   /* Control Room (Profil) — ruang kendali presisi: baris pengaturan,
@@ -874,8 +897,9 @@
 /* ===== Bento tile — hover-lift khas kisi bento (styles.csv #39) =====
    Kelas OPT-IN untuk tile yang benar-benar bisa diklik (per rutina-3.0:
    hover-lift TIDAK boleh menempel pada kartu statis). Hover: terangkat
-   2px + bayangan lift + garis menebal; sentuh: tekan 0.98. Hanya aktif
-   di pointer presisi (mouse) — ponsel menerima umpan balik tekan saja. */
+   3px (motion.csv: kartu 200–300ms, y −4 band) + bayangan lift + garis
+   menebal; sentuh: tekan 0.98. Hanya aktif di pointer presisi (mouse)
+   — ponsel menerima umpan balik tekan saja. */
 @utility bento-tile {
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -883,7 +907,7 @@
     border-color 160ms ease;
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-lift);
       border-color: var(--border-strong);
     }
@@ -893,8 +917,8 @@
   }
 }
 
-/* ===== Tekstur kertas — kanvas bento v5 =====
-   Titik-titik halus (dot grid 22px) di atas kanvas kertas hangat —
+/* ===== Tekstur kertas — kanvas bento clay v6 =====
+   Titik-titik halus (dot grid 22px) di atas kanvas amber fajar —
    permukaan studio yang tenang tanpa gradient murahan. Pasang pada
    cangkang (app-frame/rutina-app), bukan per-kartu. */
 @utility paper-grid {
@@ -1001,16 +1025,19 @@
    Layar Rutina berjalan dalam kolom @container (lihat rutina-app), maka
    judul menyesuaikan lebar konteksnya — bukan hanya lebar viewport —
    sehingga tetap proporsional di ponsel, tablet, maupun panel desktop.
-   v5: Plus Jakarta Sans, tracking sedikit lebih rapat (identitas
-   geometris-humanis, typography.csv #13). */
+   v6: Nunito display membulat (typography.csv #95), weight 800 GEMBOK
+   di dalam utilitas — heading tak pernah di bawah 700; tracking sedikit
+   rapat khas display membulat. */
 @utility text-fluid-hero {
   font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 800;
   font-size: clamp(2rem, 9cqi, 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
 @utility text-fluid-title {
   font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 800;
   font-size: clamp(1.5rem, 7cqi, 2rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1020,8 +1047,8 @@
   line-height: 1.6;
 }
 
-/* Judul halaman operasional (Bugar, Keuangan, Statistik) — Plus Jakarta
-   Sans ExtraBold, 32→36px mengikuti ruang kontainer. Tegas & modern. */
+/* Judul halaman operasional (pewaris v5; Bugar & Statistik bermigrasi
+   ke text-fluid-editorial di v6) — Nunito ExtraBold 32→36px. */
 @utility text-fluid-page {
   font-family: var(--font-display), var(--font-sans), sans-serif;
   font-weight: 800;
@@ -1030,12 +1057,14 @@
   letter-spacing: -0.02em;
 }
 
-/* Judul editorial (sapaan Beranda, judul Kebiasaan) — display 28→32px;
-   personal & hangat, bukan operasional. */
+/* Judul halaman STANDAR v6 — SEMUA tab (Beranda, Kebiasaan, Bugar,
+   Keuangan, Statistik, Profil): Nunito ExtraBold 30→36px (skill:
+   Section 32px, heading ≥700). Personal-hangat DAN tegas sekaligus. */
 @utility text-fluid-editorial {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: clamp(1.75rem, 8cqi, 2rem);
-  line-height: 1.12;
+  font-weight: 800;
+  font-size: clamp(1.875rem, 9cqi, 2.25rem);
+  line-height: 1.14;
   letter-spacing: -0.02em;
 }
 

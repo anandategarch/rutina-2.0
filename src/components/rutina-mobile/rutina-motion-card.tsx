@@ -95,7 +95,7 @@ export function MotionCard({
       initial={play ? hidden : false}
       animate={play ? (inView ? shown : hidden) : undefined}
       whileHover={
-        hover ? { y: -3, transition: motionTokens.preset.interaction } : undefined
+        hover ? { y: -4, transition: motionTokens.preset.interaction } : undefined
       }
       transition={{ ...motionTokens.preset.cardReveal, delay }}
       className={cn(

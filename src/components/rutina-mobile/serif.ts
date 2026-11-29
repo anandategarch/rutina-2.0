@@ -1,21 +1,34 @@
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { DM_Sans, Nunito } from 'next/font/google'
 
 /**
- * Font identitas Rutina v5 — Plus Jakarta Sans.
+ * Font identitas Rutina v6 — "Sunrise Clay".
  *
- * Redesain v5.0 "Bento Sunrise": tipografi SEKELUARGA mengikuti pairing
- * "Friendly SaaS" (typography.csv #13 dari skill UI UX Pro Max) — satu
- * keluarga geometris-humanis modern untuk display DAN body, menggantikan
- * pasangan Nunito (display) + DM Sans (body) v4.
+ * Kembali ke pasangan KANONIK skill UI UX Pro Max untuk produk Habit
+ * Tracker (typography.csv #95 "Claymorphism Mobile (Nunito + DM Sans)"):
  *
- * Instance bersama yang sama dipakai RootLayout sebagai --font-jakarta
- * (dipetakan ke --font-display DAN --font-sans di globals.css) — satu
- * unduhan font, dua peran: display operasional & aksen editorial
- * (sapaan Beranda, wordmark splash, kutipan — italic untuk hangat).
+ *   · Nunito    → DISPLAY (editorialFont) — ujung huruf membulat,
+ *                 hangat & ceria ("Playful + Rounded + Friendly" —
+ *                 ui-reasoning.csv #95). Heading TIDAK PERNAH di bawah
+ *                 weight 700; identitas memakai 800 (ExtraBold).
+ *   · DM Sans   → BODY (bodyFont) — geometris tenang 500, keterbacaan
+ *                 tinggi untuk teks operasional & angka tabular.
+ *
+ * Nama export `editorialFont` dipertahankan (pewaris v3–v5) agar seluruh
+ * konsumen tetap hidup tanpa perubahan; kini ia adalah instance Nunito.
+ * Instance bersama yang sama dipakai RootLayout sebagai --font-nunito
+ * (dipetakan ke --font-display) dan --font-dm-sans (dipetakan ke
+ * --font-sans) — satu unduhan per peran, tanpa kembaran.
  */
-export const editorialFont = Plus_Jakarta_Sans({
+export const editorialFont = Nunito({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['600', '700', '800', '900'],
   style: ['normal', 'italic'],
-  variable: '--font-jakarta',
+  variable: '--font-nunito',
+})
+
+export const bodyFont = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-dm-sans',
 })

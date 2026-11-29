@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
-import { editorialFont } from "@/components/rutina-mobile/serif";
+import {
+  bodyFont,
+  editorialFont,
+} from "@/components/rutina-mobile/serif";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
-/* Tipografi v5.0 "Bento Sunrise" (pedoman skill UI UX Pro Max,
-   typography.csv #13 "Friendly SaaS"):
-   · Plus Jakarta Sans — SEKELUARGA (display + body), diimpor sekali
-     sebagai instance bersama editorialFont → --font-jakarta
+/* Tipografi v6.0 "Sunrise Clay" (pedoman skill UI UX Pro Max,
+   typography.csv #95 "Claymorphism Mobile (Nunito + DM Sans)" —
+   profil Habit Tracker):
+   · Nunito 600–900 — DISPLAY (editorialFont → --font-nunito);
+     heading selalu ≥700, identitas 800.
+   · DM Sans 400–700 — BODY (bodyFont → --font-dm-sans).
    · Geist Mono — angka teknis → --font-geist-mono */
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -18,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Rutina — Kebiasaan, Jurnal & Petualangan XP",
   description:
-    "Rutina 2.0: aplikasi kebiasaan utuh dengan dasbor bento, misi berhadiah XP, jurnal hangat, dan statistik gamified — dalam bahasa visual bento sunrise yang hangat.",
+    "Rutina 2.0: aplikasi kebiasaan utuh dengan dasbor bento clay, misi berhadiah XP, jurnal hangat, dan statistik gamified — dalam bahasa visual sunrise clay yang hangat.",
   keywords: [
     "Rutina",
     "aplikasi mobile",
@@ -26,11 +31,12 @@ export const metadata: Metadata = {
     "kebiasaan",
     "jurnal",
     "bento grid",
+    "sunrise clay",
     "bento sunrise",
     "amber",
     "habit green",
     "dasbor bento",
-    "tipografi modern",
+    "tipografi Nunito",
     "mood tracker",
     "statistik kebiasaan",
     "XP",
@@ -54,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rutina — Kebiasaan, Jurnal & Petualangan XP",
     description:
-      "Rutinitas harian, jurnal hangat, dan statistik mingguan dalam bahasa visual bento sunrise yang hangat.",
+      "Rutinitas harian, jurnal hangat, dan statistik mingguan dalam bahasa visual sunrise clay yang hangat.",
     siteName: "Rutina",
     type: "website",
   },
@@ -68,7 +74,7 @@ export const viewport: Viewport = {
      (interactive-widget) — panduan modern web. */
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFBEB" },
     { media: "(prefers-color-scheme: dark)", color: "#14110C" },
   ],
 };
@@ -81,7 +87,7 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <body
-        className={`${editorialFont.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${editorialFont.variable} ${bodyFont.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"
