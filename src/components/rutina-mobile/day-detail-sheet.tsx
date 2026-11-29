@@ -269,7 +269,6 @@ function DayDetailBody({
     <>
       <div className="pb-1">
         <RutinaSectionHeader
-          eyebrow="Detail harian"
           title={longDateLabel(shown)}
           action={headerAction}
         />

@@ -26,14 +26,23 @@ import { MODULE_SOFT_BG, type RutinaModule } from './rutina-module'
  * lewat kelas opt-in `bento-tile` pada tile interaktif — kartu statis
  * tidak boleh bergerak (disiplin rutina-3.0).
  *
+ * v6.3 — tata bahasa kartu rutina-3.0 + lantai craft impeccable:
+ *   - ELEVASI SEKALI: hairline penuh + bayangan tidur blur ≤24px
+ *     (bukan halo 32px+, "ghost card" gpt-thin-border-wide-shadow);
+ *     value identik bahasa SectionCard rutina-3.0 (border + shadow-clay).
+ *   - RADIUS KARTU 18px (2xl skala v6.3) — SectionCard rutina-3.0;
+ *     lantai impeccable 12–16px untuk kartu kecil, bukan 24px over-round.
+ *   - TANPA SIDE-STRIPE (ban impeccable): aksen domain dibawa tint
+ *     permukaan + judul tone, bukan border satu sisi.
+ *
  * Varian surface ekspresif berdasarkan FUNGSI:
- *   - editorial : permukaan planner kertas (paper-surface) — garis
- *                 margin kiri + sapuan aksen; untuk agenda & daftar
+ *   - editorial : permukaan planner kertas (paper-surface) — sapuan
+ *                 aksen + hairline penuh; untuk agenda & daftar
  *                 linimasa (Beranda, Kebiasaan).
  *   - botanical : permukaan kebun (garden-surface) — kabut aksen lembut;
  *                 untuk area pertumbuhan (hero progres, streak).
- *   - ledger    : buku kas — putih dengan garis tebal atas aksen
- *                 domain; untuk panel keuangan (mutasi, ringkasan).
+ *   - ledger    : buku kas — kabut aksen domain dari atas + hairline
+ *                 penuh; untuk panel keuangan (mutasi, ringkasan).
  *   - data      : panel analitik sunken — bingkai hairline tipis dan
  *                 latar tenggelam; untuk grafik & observatorium.
  *   Ink/espresso tetap dilayani varian `dark` (identitas global).
@@ -55,15 +64,17 @@ export const cardVariants = cva('relative overflow-hidden', {
       module: '',
       /** Kartu rata tanpa bingkai — di atas permukaan sunken. */
       flat: 'bg-surface-sunken',
-      /** Kartu editorial — planner kertas: garis margin kiri aksen modul
-       * (paper-surface); pas di dalam wilayah data-module. */
-      editorial: 'paper-surface',
+      /** Kartu editorial — planner kertas: sapuan tint aksen modul
+       * (paper-surface) + hairline penuh; v6.3 tanpa garis margin
+       * satu sisi (ban side-stripe impeccable). */
+      editorial: 'paper-surface border border-border-default',
       /** Kartu botanical — kebun: kabut aksen lembut dari kiri atas
        * (garden-surface); untuk hero progres & area pertumbuhan. */
       botanical: 'garden-surface',
-      /** Kartu ledger — buku kas: garis tebal atas aksen domain di atas
-       * putih (hairline di sisi lain). */
-      ledger: 'border border-border-default border-t-2 border-t-module-accent bg-surface-primary',
+      /** Kartu ledger — buku kas: kabut aksen domain turun dari atas
+       * (ledger-surface) di atas putih + hairline penuh; v6.3 garis
+       * tebal atas aksen dipensiunkan (ban side-stripe impeccable). */
+      ledger: 'ledger-surface border border-border-default',
       /** Kartu data — panel analitik: latar sunken + hairline tipis. */
       data: 'border border-border-default/60 bg-surface-sunken',
     },
@@ -82,11 +93,10 @@ export const cardVariants = cva('relative overflow-hidden', {
   defaultVariants: {
     variant: 'default',
     density: 'comfortable',
-    /* v2.37: default lg → 2xl — audit menemukan SEMUA kartu seksi layar
-       (home/kebiasaan/stats/day-detail) menulis radius="2xl" eksplisit;
-       default kini mencerminkan realitas. Context-rail (kartu inspektur
-       padat) tetap lg secara eksplisit. v6.0: rounded-2xl = 24px —
-       radius inti Bento Box Grid di atas kanvas clay. */
+    /* v6.3: default tetap 2xl, kini = 18px — radius SectionCard
+       rutina-3.0 (14px base + 4). Skala v6.0 24px dipensiunkan:
+       lantai craft impeccable memandang 24px kartu over-round.
+       Context-rail (kartu inspektur padat) tetap lg secara eksplisit. */
     radius: '2xl',
   },
 })

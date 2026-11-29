@@ -1195,7 +1195,6 @@ export default function HomeScreen() {
           <RutinaBentoItem span="wide">
             <section aria-label="Agenda hari ini" id="agenda-hari-ini">
               <RutinaSectionHeader
-                eyebrow={viewingToday ? 'Your daily little wins' : undefined}
                 title={viewingToday ? 'Satu per satu, hari ini.' : 'Agenda'}
                 description={
                   viewingToday
@@ -1206,12 +1205,13 @@ export default function HomeScreen() {
                 }
               />
 
-              {/* Halaman planner agenda: paper-surface memberi garis margin
-                  kiri 2px + sapuan matcha lembut dari sisi awal; tiap
+              {/* Halaman planner agenda: paper-surface memberi sapuan tint
+                  aksen lembut dari sisi awal (v6.3 tanpa garis margin — ban
+                  side-stripe impeccable) di atas hairline penuh; tiap
                   kelompok waktu mengalir di atas rel timeline. (Pita konteks
                   tanggal lampau kini hidup di bawah kalender DateStrip —
                   satu sumber, tanpa duplikasi review v2.44.) */}
-              <div className="paper-surface mt-4 rounded-2xl border-y border-e p-4 shadow-soft sm:p-6">
+              <div className="paper-surface mt-4 rounded-2xl border border-border-default p-4 shadow-soft sm:p-6">
 
                 {dayHabits.length === 0 ? (
                   /* Tidak ada misi terjadwal — halaman kosong yang dirayakan,

@@ -100,7 +100,8 @@ import {
  * (TaskRow di mana-mana) kini dipisah dengan IDENTITAS KOMPOSISI berbeda:
  *
  *   1. AGENDA HARI INI  — paling operasional. Halaman planner kertas
- *      (paper-surface): garis margin kiri rose clay; baris menunggu
+ *      (paper-surface): sapuan tint rose clay + hairline penuh (v6.3,
+ *      tanpa garis margin — ban side-stripe impeccable); baris menunggu
  *      dikelompokkan ke rel timeline Pagi/Siang/Malam (agenda-rail),
  *      baris padat mudah dipindai (nama + jam · kategori + mini-history
  *      7 hari), selesai diredupkan di ekor "Selesai", plus stepper
@@ -702,8 +703,6 @@ function HabitDetailPanel({
     >
         <RutinaSectionHeader
           title={habit.title}
-          eyebrow="Detail kebiasaan"
-          accent
         />
 
         {/* Baris identitas — titik warna kategori + labelnya */}
@@ -1660,8 +1659,10 @@ export default function KebiasaanScreen() {
               sehingga state internal tiap ruang tak ter-reset. */}
           <div className={room === 'agenda' ? 'block' : 'hidden'}>
           {/* ============ 1 — AGENDA HARI INI (paling operasional) ============
-              Halaman planner kertas: paper-surface memberi garis margin kiri
-              Rose Clay; yang menunggu naik ke rel timeline Pagi/Siang/Malam
+              Halaman planner kertas: paper-surface memberi sapuan tint Rose
+              Clay di atas hairline penuh (v6.3, tanpa garis margin — ban
+              side-stripe impeccable); yang menunggu naik ke rel timeline
+              Pagi/Siang/Malam
               (agenda-rail — titik aksen + hairline vertikal ala linimasa
               kertas), baris padat (centang · nama · jam/kategori · titik
               pekan) mudah dipindai; selesai diredupkan di ekor "Selesai"
@@ -1675,7 +1676,6 @@ export default function KebiasaanScreen() {
             transition={motionTokens.preset.chipReveal}
           >
             <RutinaSectionHeader
-              eyebrow="Your daily little wins"
               title="Satu per satu, hari ini."
               reveal
               visitKey="kebiasaan-agenda-title"
@@ -1737,7 +1737,7 @@ export default function KebiasaanScreen() {
                 {/* Halaman planner — rel waktu Pagi/Siang/Malam (agenda-rail):
                     titik aksen + hairline vertikal ala linimasa kertas; baris
                     menunggu terurut jam di dalam tiap rel. */}
-                <div className="paper-surface mt-3 rounded-2xl border-y border-e p-3 shadow-soft sm:p-4">
+                <div className="paper-surface mt-3 rounded-2xl border border-border-default p-3 shadow-soft sm:p-4">
                   <LayoutGroup>
                   <div className="space-y-5">
                     {agendaGroups.map((g) => (
@@ -2042,7 +2042,6 @@ export default function KebiasaanScreen() {
               transition={motionTokens.preset.chipReveal}
             >
               <RutinaSectionHeader
-                accent
                 title="Konsistensi"
                 description="Runtun, capaian pekan, dan taman pertumbuhan"
                 reveal

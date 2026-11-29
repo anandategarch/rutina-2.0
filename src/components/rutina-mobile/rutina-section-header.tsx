@@ -10,8 +10,12 @@ import { WordReveal } from './word-reveal'
  * Tipografi System v1: judul seksi memakai DM Sans 16px semibold
  * normal case (token --text-section-lg) — hierarki lewat ukuran +
  * weight; display Nunito dikhususkan untuk judul halaman (v6).
- * `accent` mewarnai titik & eyebrow dengan warna domain layar (token
- * module-accent kontekstual) — identitas modul tanpa mengubah judul.
+ *
+ * v6.3 (impeccable, ban kicker di atas heading): prop `eyebrow` dan
+ * titik aksen di atas judul dipensiunkan — judul membawa bobotnya
+ * sendiri, label kecil di atas heading tidak dipakai lagi di seluruh
+ * seksi (identik rutina-3.0 yang nol eyebrow). Aksen domain tetap
+ * hidup lewat warna aksi/deskripsi dan konteks data-module.
  *
  * v2.87: `reveal` — judul seksi terungkap per kata (GSAP ScrollTrigger)
  * saat seksi masuk viewport; tanpa prop ini perilaku lama (teks statis)
@@ -22,14 +26,10 @@ export interface RutinaSectionHeaderProps
   extends HTMLAttributes<HTMLDivElement> {
   /** Judul bagian. */
   title: string
-  /** Kicker kecil di atas judul (opsional) — label konteks 11–12px. */
-  eyebrow?: string
   /** Aksi di sisi kanan (tombol "Lihat semua", pemilih periode, dsb.). */
   action?: ReactNode
   /** Uraian singkat di bawah judul. */
   description?: string
-  /** Tampilkan titik aksen warna domain (pakai bersama data-module). */
-  accent?: boolean
   /** Ungkap judul per kata saat masuk viewport (GSAP, v2.87). */
   reveal?: boolean
   /** Gerbang anti-replay untuk reveal — konvensi '<layar>-<blok>'. */
@@ -38,10 +38,8 @@ export interface RutinaSectionHeaderProps
 
 export function RutinaSectionHeader({
   title,
-  eyebrow,
   action,
   description,
-  accent = false,
   reveal = false,
   visitKey,
   className,
@@ -56,24 +54,6 @@ export function RutinaSectionHeader({
       {...props}
     >
       <div className="min-w-0">
-        {eyebrow && (
-          <p
-            className={cn(
-              'mb-0.5 flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em]',
-              accent
-                ? 'text-module-accent-strong'
-                : 'text-content-muted',
-            )}
-          >
-            {accent && (
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
-              />
-            )}
-            {eyebrow}
-          </p>
-        )}
         {reveal ? (
           <WordReveal
             as="h2"

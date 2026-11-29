@@ -2324,10 +2324,8 @@ export default function BugarScreen() {
           hairline di dalam satu permukaan (dulu tiga kartu bertumpuk). */}
       <section aria-label="Coach Bugar">
         <RutinaSectionHeader
-          eyebrow="Saran latihan"
           title="Coach Bugar"
           description="Kesiapan, deload, dan alat bantu — dihitung dari data latihanmu sendiri."
-          accent
           reveal
           visitKey="bugar-coach-title"
         />

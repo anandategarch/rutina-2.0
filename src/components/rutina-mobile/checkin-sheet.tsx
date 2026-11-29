@@ -164,7 +164,6 @@ export function CheckInSheet() {
     >
       <div className="pb-1">
         <RutinaSectionHeader
-          eyebrow="Suasana & pemulihan"
           title="Check-in hari ini"
           description="Catat suasana hati, energi, nyeri otot, stres, dan tidur — semuanya opsional."
         />
