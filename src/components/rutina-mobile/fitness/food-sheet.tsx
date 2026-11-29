@@ -334,7 +334,7 @@ export function FoodSheet() {
 
                   {/* Stepper porsi */}
                   <div className="mt-3.5">
-                    <p className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                    <p className="text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                       Porsi
                     </p>
                     <div className="mt-1.5 flex gap-2">
@@ -404,7 +404,7 @@ export function FoodSheet() {
 
                   {/* Waktu makan */}
                   <div className="mt-3">
-                    <p className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                    <p className="text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                       Waktu makan
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-2">
@@ -432,7 +432,7 @@ export function FoodSheet() {
                   {/* Tanggal asupan (v2.42) — makan kemarin yang terlupa
                       tetap bisa dicatat pagi ini; maks. hari ini. */}
                   <div className="mt-3">
-                    <p className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                    <p className="text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                       Tanggal
                     </p>
                     <div className="mt-1.5 flex gap-2">

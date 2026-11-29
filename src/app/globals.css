@@ -1047,16 +1047,6 @@
   line-height: 1.6;
 }
 
-/* Judul halaman operasional (pewaris v5; Bugar & Statistik bermigrasi
-   ke text-fluid-editorial di v6) — Nunito ExtraBold 32→36px. */
-@utility text-fluid-page {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-weight: 800;
-  font-size: clamp(2rem, 10cqi, 2.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-}
-
 /* Judul halaman STANDAR v6 — SEMUA tab (Beranda, Kebiasaan, Bugar,
    Keuangan, Statistik, Profil): Nunito ExtraBold 30→36px (skill:
    Section 32px, heading ≥700). Personal-hangat DAN tegas sekaligus. */

@@ -681,7 +681,7 @@ export default function ProfileScreen() {
       {/* Header editorial — eyebrow memakai aksen Cocoa Gold (identitas
           kamar preferensi). */}
       <header className="mt-2">
-        <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-module-accent-strong">
+        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em] text-module-accent-strong">
           <Leaf className="h-3.5 w-3.5 text-module-accent-strong" />
           Akun &amp; preferensi
         </p>
@@ -690,7 +690,7 @@ export default function ProfileScreen() {
           text="Profil"
           visitKey="profil-title"
           suffix={<span className="text-module-accent">.</span>}
-          className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial font-semibold leading-none tracking-tight text-content-primary`}
+          className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight text-content-primary`}
         />
         <p
           className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-profil-strong`}
@@ -889,7 +889,7 @@ export default function ProfileScreen() {
                 className="h-3.5 w-3.5 shrink-0 text-hero-accent"
                 aria-hidden="true"
               />
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-accent">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-accent">
                 Suara Identitas
               </p>
               {identityText !== '' && !editingIdentity && (
@@ -960,7 +960,7 @@ export default function ProfileScreen() {
               >
                 &ldquo;{identityText}&rdquo;
               </blockquote>
-              <figcaption className="mt-2 text-eyebrow font-semibold uppercase tracking-[0.16em] text-hero-content-muted">
+              <figcaption className="mt-2 text-eyebrow font-bold uppercase tracking-[0.16em] text-hero-content-muted">
                 Suara identitasku
               </figcaption>
             </figure>
@@ -1077,7 +1077,7 @@ export default function ProfileScreen() {
               control={
                 <>
                   Indonesia
-                  <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                  <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                     aktif
                   </span>
                 </>

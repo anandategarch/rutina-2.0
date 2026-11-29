@@ -192,7 +192,7 @@ function Stepper({
     <div className="rounded-xl border border-hero-content/12 bg-hero-content/[0.06] p-3.5">
       <p
         aria-hidden="true"
-        className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-hero-content-muted"
+        className="text-eyebrow font-bold uppercase tracking-[0.16em] text-hero-content-muted"
       >
         {label}
       </p>
@@ -301,7 +301,7 @@ function RestCard({
       className="rounded-xl border border-hero-content/12 bg-hero-content/[0.06] p-4"
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.16em] text-hero-content-muted">
+        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-hero-content-muted">
           <Timer className="h-3.5 w-3.5" aria-hidden="true" />
           Istirahat · Timer berjalan
         </p>
@@ -426,7 +426,7 @@ function AddExercisePanel({
         transition={motionTokens.preset.chipReveal}
         className="rounded-xl border border-hero-content/12 bg-hero-content/[0.06] p-4"
       >
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
           Tambah Gerakan
         </p>
         {/* Pemicu pemilih gerakan — menggantikan <select> native;
@@ -841,7 +841,7 @@ function SessionView({
         {/* Header sesi */}
         <header className="flex shrink-0 items-center justify-between gap-3 px-5 pb-3 pt-[max(0.875rem,env(safe-area-inset-top))]">
           <div className="min-w-0">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content">
               Sesi Latihan
             </p>
             <p className="mt-1 flex items-center gap-1.5 text-eyebrow font-medium text-hero-content-muted">
@@ -937,7 +937,7 @@ function SessionView({
               }}
               className="select-none pb-2"
             >
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
                 {SESSION_KIND_LABEL} · Set{' '}
                 <span className="text-hero-accent">
                   {Math.min(ex.sets.length + 1, ex.targetSets)}
@@ -1021,7 +1021,7 @@ function SessionView({
                       />
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+                      <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
                         Saran Coach
                       </p>
                       <p className="mt-0.5 text-note font-semibold leading-relaxed text-hero-content">
@@ -1294,7 +1294,7 @@ function SessionCelebration({
             >
               <Trophy className="h-9 w-9" strokeWidth={2.2} aria-hidden="true" />
             </span>
-            <p className="mt-4 text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-accent">
+            <p className="mt-4 text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-accent">
               Sesi Latihan Tersimpan
             </p>
             {/* KPI utama — meletup elastis di timeline perayaan. */}
@@ -1318,7 +1318,7 @@ function SessionCelebration({
                   <p className="text-section font-bold tabular-nums text-hero-content">
                     {s.value}
                   </p>
-                  <p className="mt-0.5 text-eyebrow font-semibold uppercase tracking-wide text-hero-content-muted">
+                  <p className="mt-0.5 text-eyebrow font-bold uppercase tracking-wide text-hero-content-muted">
                     {s.label}
                   </p>
                 </div>
@@ -1498,7 +1498,7 @@ export function SessionPickerSheet({
 
               {/* Cepat mulai — dari riwayat nyata */}
               <div className="mt-4">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-secondary">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-secondary">
                   Cepat Mulai
                 </p>
                 {recent.length > 0 ? (
@@ -1538,7 +1538,7 @@ export function SessionPickerSheet({
 
               {/* Tambah gerakan dari pustaka */}
               <div className="mt-4">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-secondary">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-secondary">
                   Tambah Gerakan
                 </p>
                 {/* Pemicu pemilih gerakan — menggantikan <select> native;

@@ -536,7 +536,7 @@ export function AnatomyMap({
               </p>
               {selStat.dates.length > 0 && (
                 <div className="mt-2">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                     Tanggal latihan
                   </p>
                   <div className="mt-1 flex flex-wrap gap-1">
@@ -558,7 +558,7 @@ export function AnatomyMap({
               )}
               {selStat.exercises.length > 0 && (
                 <div className="mt-2">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                     Gerakan
                   </p>
                   <div className="mt-1 flex flex-wrap gap-1">

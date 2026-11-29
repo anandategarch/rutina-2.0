@@ -385,7 +385,7 @@ function WorkoutRow({
                    (v2.17: sesuai rancangan detail lari). */
                 <div className="flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                    <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                       Jarak tempuh
                     </p>
                     <p className="mt-0.5 text-kpi font-bold leading-none tabular-nums text-content-primary">
@@ -622,7 +622,7 @@ function ExerciseCard({
                 {ex.desc}
               </p>
               <div>
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-success">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-success">
                   Langkah
                 </p>
                 <ol className="mt-1.5 space-y-1.5">
@@ -907,7 +907,7 @@ function WeekActivityCard({ embedded = false }: { embedded?: boolean }) {
       }
     >
       <div className="flex items-baseline justify-between gap-2 px-0.5">
-        <h2 className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-secondary">
+        <h2 className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-secondary">
           Aktivitas Pekan Ini
         </h2>
         <p
@@ -1249,7 +1249,7 @@ function WeekActivityCard({ embedded = false }: { embedded?: boolean }) {
         return (
           <div className="mt-4 border-t border-border-default pt-3">
             <div className="flex items-baseline justify-between gap-2 px-0.5">
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                 {meta.trendLabel}
               </p>
               <p className="text-eyebrow font-medium tabular-nums text-content-muted">
@@ -1436,7 +1436,7 @@ function CardioTrendCard({ sessions }: { sessions: Workout[] }) {
       className="mt-3 rounded-xl border border-border bg-surface-primary p-4 shadow-soft"
     >
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-secondary">
+        <h3 className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-secondary">
           Tren Kardio
         </h3>
         {/* Pilihan metrik — Jarak | Pace; dua unit tidak pernah dicampur
@@ -1814,7 +1814,7 @@ export default function BugarScreen() {
       {/* Header studio performa — judul operasional Geist Sans tegas
           (bukan serif editorial); Tipografi System v1. */}
       <header>
-        <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.16em] text-module-accent-strong">
+        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
           <Dumbbell className="h-3.5 w-3.5" />
           Gerak &amp; kekuatan
         </p>
@@ -1823,7 +1823,7 @@ export default function BugarScreen() {
           text="Bugar"
           visitKey="bugar-title"
           suffix={<span className="text-module-accent">.</span>}
-          className="mt-1.5 text-balance text-fluid-page font-bold leading-none"
+          className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight`}
         />
         <p
           className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-bugar-strong`}

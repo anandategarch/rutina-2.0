@@ -720,7 +720,7 @@ export default function HomeScreen() {
           aria-label="Sapaan hari ini"
         >
           <div className="flex items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-muted">
+            <p className="min-w-0 truncate text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
               {dateBadge}
             </p>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -781,8 +781,15 @@ export default function HomeScreen() {
             text={greeting}
             visitKey="home-greeting"
             hold={!shellRevealed}
-            className={`${editorialFont.className} mt-2.5 text-balance text-fluid-editorial font-semibold leading-tight tracking-tight text-content-primary`}
+            className={`${editorialFont.className} mt-2.5 text-balance text-fluid-editorial leading-tight tracking-tight text-content-primary`}
           />
+          {/* Subserif v6 — semua tab kini memakai subserif italic aksen
+              domain (paritas dengan Bugar/Keuangan/Statistik/Profil). */}
+          <p
+            className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-accent-strong`}
+          >
+            Sekecil apa pun langkahmu, tetap berarti.
+          </p>
         </m.header>
       </div>
 
@@ -895,11 +902,11 @@ export default function HomeScreen() {
                 </span>
 
                 <div className="relative z-[1] max-w-[34rem]">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
                     The Daily Edition · Rutina
                   </p>
                   <h2
-                    className={`${editorialFont.className} mt-2.5 text-balance text-fluid-title font-semibold leading-[1.08] tracking-tight text-content-primary`}
+                    className={`${editorialFont.className} mt-2.5 text-balance text-fluid-title leading-[1.08] tracking-tight text-content-primary`}
                   >
                     Hidup bukan perlombaan.{' '}
                     <em className="text-sage-deep">Nikmati ritmenya.</em>
@@ -937,7 +944,7 @@ export default function HomeScreen() {
                 visitKey="home-progress"
                 className="flex h-full flex-col rounded-2xl bg-module-kebiasaan-soft p-5 shadow-soft"
               >
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-sage-ink/70">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-sage-ink/70">
                   Hari ini, kamu
                 </p>
                 <h3
@@ -1618,7 +1625,7 @@ export default function HomeScreen() {
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
                 A moment for yourself
               </p>
               <h3
@@ -1701,7 +1708,7 @@ export default function HomeScreen() {
             <BookOpen className="h-5 w-5" strokeWidth={1.9} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-module-journal-strong/80">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-module-journal-strong/80">
               Dear me,
             </p>
             <p
@@ -1808,7 +1815,7 @@ export default function HomeScreen() {
           <div className="flex items-start justify-between gap-3">
             <Quote aria-hidden="true" className="h-6 w-6 shrink-0 text-content-inverse/45" />
             <div className="flex items-center gap-2">
-              <span className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-inverse/70">
+              <span className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-inverse/70">
                 Refleksi Hari Ini
               </span>
               <m.button

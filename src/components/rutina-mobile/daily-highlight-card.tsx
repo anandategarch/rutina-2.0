@@ -204,7 +204,7 @@ export function DailyHighlightCard({
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
             Sorotan Hari Ini
           </p>
           <h2

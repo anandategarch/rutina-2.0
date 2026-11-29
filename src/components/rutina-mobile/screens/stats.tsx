@@ -981,7 +981,7 @@ export default function StatsScreen() {
         {/* Kepala halaman — Tipografi System v1: judul operasional Geist
             Sans weight 700; disiplin angka tabular di seluruh layar. */}
         <header>
-          <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.16em] text-module-accent-strong">
+          <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
@@ -992,7 +992,7 @@ export default function StatsScreen() {
             as="h1"
             text="Statistik"
             visitKey="stats-title"
-            className="mt-1.5 text-balance text-fluid-page font-bold leading-none tracking-tight"
+            className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight`}
           />
           <p
             className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-stats-strong`}
@@ -1132,7 +1132,7 @@ export default function StatsScreen() {
                   </defs>
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
                     Level
                   </p>
                   <p className="text-kpi font-semibold leading-none tabular-nums text-hero-content">
@@ -1149,7 +1149,7 @@ export default function StatsScreen() {
               </m.div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
                   Konsistensi · 30 hari
                 </p>
                 <p className="mt-1.5 flex items-baseline gap-1.5">
@@ -1759,7 +1759,7 @@ export default function StatsScreen() {
                 className="rounded-2xl border border-border bg-surface-primary p-4 shadow-soft sm:p-5"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-secondary">
+                  <h2 className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-secondary">
                     Wawasan Periode Ini
                   </h2>
                   <p className="text-eyebrow font-medium text-content-muted">
@@ -2073,7 +2073,7 @@ export default function StatsScreen() {
                 <div>
                   {/* v2.47 Mission Harvest: eyebrow kecil “panen misi” —
                       copy tambahan sadar-batang, judul kartu tak berubah. */}
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                     panen misi
                   </p>
                   <p className="text-body font-semibold tracking-tight text-content-secondary">

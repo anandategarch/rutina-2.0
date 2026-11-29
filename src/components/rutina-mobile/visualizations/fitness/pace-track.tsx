@@ -136,7 +136,7 @@ export function PaceTrack({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
           Pace per sesi · menit/km
         </p>
         <p className="text-eyebrow font-medium tabular-nums text-content-muted">

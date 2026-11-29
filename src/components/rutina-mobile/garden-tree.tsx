@@ -131,7 +131,7 @@ export function GardenTree() {
           />
         </m.div>
         <div className="min-w-0 flex-1">
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
             Pohon Kebun
           </p>
           <p className="mt-1 text-lead font-bold leading-tight text-content-primary">

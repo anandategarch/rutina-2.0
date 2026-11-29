@@ -229,7 +229,7 @@ export function FinDrillSheet() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                     {isCat ? 'Bedah kategori' : 'Bedah dompet'}
                   </p>
                   <h2 className="line-clamp-1 break-words text-lead font-semibold tracking-tight text-content-primary">
@@ -253,7 +253,7 @@ export function FinDrillSheet() {
               {/* Statistik bulan berjalan */}
               <div className="grid grid-cols-3 gap-2.5">
                 <div className="rounded-2xl bg-surface-sunken px-3 py-2.5">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                     Masuk
                   </p>
                   <p className="mt-1 truncate text-section font-bold tabular-nums text-success">
@@ -261,7 +261,7 @@ export function FinDrillSheet() {
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-sunken px-3 py-2.5">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                     Keluar
                   </p>
                   <p className="mt-1 truncate text-section font-bold tabular-nums text-content-danger">
@@ -269,7 +269,7 @@ export function FinDrillSheet() {
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-sunken px-3 py-2.5">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                     {isCat ? 'Anggaran' : 'Saldo'}
                   </p>
                   <p className="mt-1 truncate text-section font-bold tabular-nums text-content-primary">
@@ -318,7 +318,7 @@ export function FinDrillSheet() {
               {/* Dompet: bar proporsi arus bulan ini */}
               {flow && (
                 <div className="mt-3 rounded-2xl bg-surface-sunken px-3.5 py-3">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                     Arus {fmtDate(monthRange(currentMonthKey()).start)} — hari ini
                   </p>
                   <div className="mt-2 flex items-center gap-2">

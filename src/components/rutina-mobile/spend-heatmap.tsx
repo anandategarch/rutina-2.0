@@ -163,7 +163,7 @@ export function SpendHeatmap() {
             {grid.marks.map((mk, w) => (
               <span
                 key={w}
-                className={`h-3 leading-none text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted ${
+                className={`h-3 leading-none text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted ${
                   w === WEEKS - 1
                     ? 'w-full border-b border-module-finance/70'
                     : 'w-max'

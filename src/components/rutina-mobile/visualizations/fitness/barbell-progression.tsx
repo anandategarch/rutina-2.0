@@ -194,7 +194,7 @@ export function BarbellProgression({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
           e1RM (estimasi Epley) per sesi
         </p>
         <p className="text-eyebrow font-medium tabular-nums text-content-muted">

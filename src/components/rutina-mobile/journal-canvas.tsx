@@ -559,7 +559,7 @@ function CanvasPanel() {
         )}
         <span
           aria-live="off"
-          className="shrink-0 pr-1 text-eyebrow font-semibold uppercase tracking-[0.12em] tabular-nums text-content-muted"
+          className="shrink-0 pr-1 text-eyebrow font-bold uppercase tracking-[0.12em] tabular-nums text-content-muted"
         >
           {/* v2.49 (audit): format id-ID — seluruh permukaan kata lain
               memakai "1.234", penghitung kanvas satu-satunya yang polos. */}

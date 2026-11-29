@@ -111,7 +111,7 @@ export function MuscleBalanceCard() {
       className="rounded-xl border border-border bg-surface-primary p-4 shadow-soft"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-        <h2 className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-secondary">
+        <h2 className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-secondary">
           Neraca Kelompok Otot
         </h2>
         {/* Jendela waktu — pil kecil bergaya pemilih mode Heatmap. */}

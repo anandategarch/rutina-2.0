@@ -31,7 +31,6 @@ const twMergeCustom = extendTailwindMerge({
         "text-fluid-hero",
         "text-fluid-title",
         "text-fluid-body",
-        "text-fluid-page",
         "text-fluid-editorial",
       ],
     },

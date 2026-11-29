@@ -126,7 +126,7 @@ export function DesktopTopbar() {
                 transition={{ duration: motionTokens.duration.fast }}
                 className="absolute right-0 top-12 z-50 w-72 rounded-2xl border border-border bg-surface-primary p-4 shadow-lift"
               >
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                   Pengingat harian
                 </p>
                 <p

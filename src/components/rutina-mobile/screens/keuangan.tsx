@@ -601,7 +601,7 @@ function DetailCell({
 }) {
   return (
     <div className="min-w-0 rounded-xl bg-surface-sunken px-2 py-2 text-center">
-      <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+      <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
         {label}
       </p>
       <p className={`mt-0.5 truncate text-meta font-semibold ${tone ?? 'text-content-primary'}`}>
@@ -740,7 +740,7 @@ const catMeta = useCatMeta()
 
               {tx.note && (
                 <div className="mt-2.5 rounded-xl bg-surface-sunken px-3 py-2 text-left">
-                  <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                  <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                     Catatan
                   </p>
                   <p className="mt-0.5 text-meta leading-relaxed text-content-secondary">
@@ -1000,7 +1000,7 @@ const catMeta = useCatMeta()
 
         <dl className="mt-4">
           <div className="ledger-row flex items-center justify-between gap-3 py-2.5">
-            <dt className="shrink-0 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <dt className="shrink-0 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Kategori
             </dt>
             <dd className="flex min-w-0 items-center gap-1.5 text-note font-semibold text-content-primary">
@@ -1009,7 +1009,7 @@ const catMeta = useCatMeta()
             </dd>
           </div>
           <div className="ledger-row flex items-center justify-between gap-3 py-2.5">
-            <dt className="shrink-0 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <dt className="shrink-0 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Dompet
             </dt>
             <dd className="min-w-0 truncate text-note font-semibold text-content-primary">
@@ -1017,7 +1017,7 @@ const catMeta = useCatMeta()
             </dd>
           </div>
           <div className="ledger-row flex items-center justify-between gap-3 py-2.5">
-            <dt className="shrink-0 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <dt className="shrink-0 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Tanggal
             </dt>
             <dd className="shrink-0 text-note font-semibold tabular-nums text-content-primary">
@@ -1026,7 +1026,7 @@ const catMeta = useCatMeta()
           </div>
           {tx.recurrence && !tx.recurOf && (
             <div className="ledger-row flex items-center justify-between gap-3 py-2.5">
-              <dt className="shrink-0 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+              <dt className="shrink-0 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                 Jadwal
               </dt>
               <dd className="shrink-0 text-note font-semibold text-content-primary">
@@ -1038,7 +1038,7 @@ const catMeta = useCatMeta()
 
         {tx.note && (
           <div className="mt-3 rounded-xl bg-surface-sunken px-3 py-2.5 text-left">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
               Catatan
             </p>
             <p className="mt-1 text-note leading-relaxed text-content-secondary">
@@ -1289,7 +1289,7 @@ const catMeta = useCatMeta()
                   {visibleGroups.map((g) => (
                     <section key={g.date} aria-label={`Mutasi ${fmtDate(g.date)}`}>
                       <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-border bg-surface-primary/95 px-4 py-2 backdrop-blur-sm">
-                        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                           {fmtDate(g.date)}
                         </p>
                         <p className="text-eyebrow font-semibold tabular-nums text-content-muted">
@@ -1475,7 +1475,7 @@ function SaldoCard({
 
       {/* Baris merek + aksi cepat tambah transaksi (pengganti FAB emas) */}
       <div className="relative z-10 flex items-center justify-between gap-3">
-        <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.16em] text-hero-accent">
+        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-hero-accent">
           <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2.2} />
           Rutina Vault
         </p>
@@ -1495,7 +1495,7 @@ function SaldoCard({
 
       {/* Saldo + perubahan periode */}
       <div className="relative z-10 mt-4">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
           Saldo Tersedia
         </p>
         {/* min-w-0 + truncate: saldo ekstrem (10 digit) terpotong elips
@@ -1691,7 +1691,7 @@ function SaldoCard({
           di mana pun; pengganti yang jujur & tetap informatif). */}
       <div className="relative z-10 mt-4 flex items-end justify-between gap-3">
         <div>
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
             Transaksi bulan ini
           </p>
           <p className="mt-0.5 text-note font-semibold tabular-nums text-hero-accent">
@@ -1699,7 +1699,7 @@ function SaldoCard({
           </p>
         </div>
         <div className="text-right">
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-hero-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
             Dompet aktif
           </p>
           <p className="mt-0.5 text-note font-bold tracking-tight text-hero-accent">
@@ -2485,7 +2485,7 @@ function SubscriptionsCard() {
         className="mt-3 rounded-2xl border border-border bg-surface-primary p-4 shadow-soft"
       >
         <div className="flex items-baseline justify-between gap-2">
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
             Total per bulan
           </p>
           <p className="text-lead font-bold tabular-nums text-content-primary">
@@ -3045,7 +3045,7 @@ export default function KeuanganScreen() {
       {/* Kepala halaman — v3.1 mock Make: judul 'Keuangan yang lebih
           tenang' + subserif 'Uang terarah. Pikiran lapang.' */}
       <header>
-        <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.16em] text-module-accent-strong">
+        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
           <Wallet className="h-3.5 w-3.5" />
           Vault &amp; ledger
         </p>
@@ -3053,7 +3053,7 @@ export default function KeuanganScreen() {
           as="h1"
           text="Keuangan yang lebih tenang"
           visitKey="keuangan-title"
-          className="mt-1.5 text-balance text-fluid-editorial font-bold leading-tight tracking-tight"
+          className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight`}
         />
         <p
           className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-finance-strong`}
@@ -4067,7 +4067,7 @@ function MutasiPhoneList({
           className="mt-2.5 space-y-3 rounded-2xl border border-border bg-surface-primary p-3.5 shadow-soft"
         >
           <div>
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Jenis arus
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -4098,7 +4098,7 @@ function MutasiPhoneList({
             </div>
           </div>
           <div>
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Tanggal
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -4159,7 +4159,7 @@ function MutasiPhoneList({
           {groups.slice(0, limit).map((g) => (
             <div key={g.date} className="[&+&]:mt-5">
               <div className="mb-2 flex items-center justify-between px-0.5">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                   {fmtDate(g.date)}
                 </p>
                 <p className="text-eyebrow font-semibold tabular-nums text-content-muted">

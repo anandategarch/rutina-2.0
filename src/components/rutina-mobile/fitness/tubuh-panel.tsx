@@ -499,7 +499,7 @@ function BodyHistory({
               (v2.50 Tahap 2) — di atas baris riwayat; satelit
               putus-putus = belum dicatat. --- */}
           <div>
-            <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Orbit Pemulihan
             </p>
             <RecoveryOrbit
@@ -545,7 +545,7 @@ function BodyHistory({
           {bodyCoverage(sleep) > 0 && metric === 'tidur' && (
             <div>
               <div className="flex items-baseline justify-between px-0.5">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                   Tidur · zona 7–8 jam
                 </p>
                 <p className="text-eyebrow font-semibold tabular-nums text-content-muted">
@@ -606,7 +606,7 @@ function BodyHistory({
           {bodyCoverage(energy) > 0 && metric === 'energi' && (
             <div>
               <div className="flex items-baseline justify-between px-0.5">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                   Energi · skala 1–5
                 </p>
                 <p className="text-eyebrow font-semibold tabular-nums text-content-muted">
@@ -662,7 +662,7 @@ function BodyHistory({
           {bodyCoverage(soreness) > 0 && metric === 'nyeri' && (
             <div>
               <div className="flex items-baseline justify-between px-0.5">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                   Nyeri otot · skala 1–5
                 </p>
                 <p className="text-eyebrow font-semibold tabular-nums text-content-muted">
@@ -722,7 +722,7 @@ function BodyHistory({
           {bodyCoverage(stress) > 0 && metric === 'stres' && (
             <div>
               <div className="flex items-baseline justify-between px-0.5">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                   Stres · skala 1–5
                 </p>
                 <p className="text-eyebrow font-semibold tabular-nums text-content-muted">
@@ -784,7 +784,7 @@ function BodyHistory({
           {bodyCoverage(water) > 0 && metric === 'hidrasi' && (
             <div>
               <div className="flex items-baseline justify-between px-0.5">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                   Hidrasi · target {waterTarget} gelas
                 </p>
                 <p className="text-eyebrow font-semibold tabular-nums text-content-muted">
@@ -990,7 +990,7 @@ export function TubuhPanel() {
         {/* Tidur — stepper 30 menit */}
         <div className="mt-4">
           <div className="flex items-center justify-between px-0.5">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
               Jam tidur semalam
             </p>
             <span className="text-note font-bold tabular-nums text-content-primary">
@@ -1029,7 +1029,7 @@ export function TubuhPanel() {
 
         {/* Energi 1–5 */}
         <div className="mt-3.5">
-          <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+          <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
             Energi hari ini
           </p>
           <div className="mt-2 flex gap-1.5">
@@ -1083,7 +1083,7 @@ export function TubuhPanel() {
             <Sparkles className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-primary-foreground/75">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-primary-foreground/75">
               Kesiapan latihan
             </p>
             {readiness ? (
@@ -1532,7 +1532,7 @@ export function TubuhPanel() {
             ]
           ).map((f) => (
             <div key={f.key} className="min-w-0">
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.1em] text-content-muted">
                 {f.label}
               </p>
               <div className="mt-1.5 flex items-center gap-2">

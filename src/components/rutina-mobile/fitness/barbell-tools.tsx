@@ -173,7 +173,7 @@ function PlateLoaderTab() {
         <div className="space-y-1.5">
           <label
             htmlFor="bb-total"
-            className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted"
+            className="text-eyebrow font-bold uppercase tracking-wide text-content-muted"
           >
             Total beban (kg)
           </label>
@@ -189,7 +189,7 @@ function PlateLoaderTab() {
           />
         </div>
         <div className="space-y-1.5">
-          <p className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-wide text-content-muted">
             Barbel
           </p>
           <div className="flex gap-1.5">
@@ -338,7 +338,7 @@ function OneRmTab() {
         <div className="space-y-1.5">
           <label
             htmlFor="bb-rm-w"
-            className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted"
+            className="text-eyebrow font-bold uppercase tracking-wide text-content-muted"
           >
             Beban (kg)
           </label>
@@ -356,7 +356,7 @@ function OneRmTab() {
         <div className="space-y-1.5">
           <label
             htmlFor="bb-rm-r"
-            className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted"
+            className="text-eyebrow font-bold uppercase tracking-wide text-content-muted"
           >
             Repetisi
           </label>
@@ -374,7 +374,7 @@ function OneRmTab() {
       {e1rm != null && table ? (
         <>
           <div className="mt-3.5 rounded-2xl border border-border bg-secondary p-4 text-center">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
               Estimasi 1RM
             </p>
             <p className="mt-1 text-kpi-hero font-bold leading-none tabular-nums text-content-primary">
@@ -460,7 +460,7 @@ function WarmupTab() {
       <div className="mt-3 space-y-1.5">
         <label
           htmlFor="bb-wu"
-          className="text-eyebrow font-semibold uppercase tracking-wide text-content-muted"
+          className="text-eyebrow font-bold uppercase tracking-wide text-content-muted"
         >
           Beban kerja (kg)
         </label>

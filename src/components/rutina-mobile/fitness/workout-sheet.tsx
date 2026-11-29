@@ -648,7 +648,7 @@ export function WorkoutSheet() {
 
                         <div className="mt-2.5 grid grid-cols-[1fr_1fr_auto] items-end gap-2">
                           <div>
-                            <p className="mb-1 text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                            <p className="mb-1 text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                               Beban (kg)
                             </p>
                             <Input
@@ -665,7 +665,7 @@ export function WorkoutSheet() {
                             />
                           </div>
                           <div>
-                            <p className="mb-1 text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                            <p className="mb-1 text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                               Repetisi
                             </p>
                             <Input
@@ -682,7 +682,7 @@ export function WorkoutSheet() {
                             />
                           </div>
                           <div>
-                            <p className="mb-1 text-eyebrow font-semibold uppercase tracking-wide text-content-muted">
+                            <p className="mb-1 text-eyebrow font-bold uppercase tracking-wide text-content-muted">
                               Set
                             </p>
                             <div className="flex h-10 items-center rounded-xl border border-border bg-surface-sunken">

@@ -32,7 +32,7 @@ function Scale1to5({
 }) {
   return (
     <div className="mt-4">
-      <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+      <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
         {label}
       </p>
       <div className="mt-2 flex gap-2">
@@ -172,7 +172,7 @@ export function CheckInSheet() {
 
       {/* Suasana hati — pil MOODS */}
       <div className="mt-4">
-        <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+        <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
           Suasana hati
         </p>
         <div className="mt-2 flex gap-2">
@@ -263,7 +263,7 @@ export function CheckInSheet() {
       {/* Tidur — stepper setengah jam */}
       <div className="mt-4">
         <div className="flex items-center justify-between px-0.5">
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
             Jam tidur semalam
           </p>
           <span className="text-note font-bold tabular-nums text-content-primary">

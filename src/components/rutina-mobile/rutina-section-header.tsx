@@ -7,9 +7,9 @@ import { WordReveal } from './word-reveal'
 
 /**
  * RutinaSectionHeader — judul standar setiap bagian layar.
- * Tipografi System v1: judul seksi memakai Plus Jakarta Sans 16px
- * semibold normal case (token --text-section-lg) — hierarki lewat
- * ukuran + weight, bukan keluarga font berbeda (v5 satu keluarga).
+ * Tipografi System v1: judul seksi memakai DM Sans 16px semibold
+ * normal case (token --text-section-lg) — hierarki lewat ukuran +
+ * weight; display Nunito dikhususkan untuk judul halaman (v6).
  * `accent` mewarnai titik & eyebrow dengan warna domain layar (token
  * module-accent kontekstual) — identitas modul tanpa mengubah judul.
  *
@@ -59,7 +59,7 @@ export function RutinaSectionHeader({
         {eyebrow && (
           <p
             className={cn(
-              'mb-0.5 flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.14em]',
+              'mb-0.5 flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em]',
               accent
                 ? 'text-module-accent-strong'
                 : 'text-content-muted',

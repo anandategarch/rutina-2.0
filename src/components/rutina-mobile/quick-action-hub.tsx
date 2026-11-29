@@ -639,7 +639,7 @@ export function QuickActionHub() {
                                   </m.button>
                                 ))}
                               </div>
-                              <p className="mt-3 text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                              <p className="mt-3 text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                                 Jelajahi
                               </p>
                               <div className="mt-2 flex flex-wrap gap-2 pb-1">

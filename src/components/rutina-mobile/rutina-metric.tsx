@@ -64,7 +64,7 @@ export function RutinaMetric({
 
   const body = (
     <>
-      <p className="text-eyebrow font-semibold uppercase tracking-[0.08em] text-content-muted">
+      <p className="text-eyebrow font-bold uppercase tracking-[0.08em] text-content-muted">
         {label}
       </p>
       <p

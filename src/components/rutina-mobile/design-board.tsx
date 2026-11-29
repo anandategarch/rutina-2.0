@@ -388,32 +388,32 @@ export function DesignBoard({
             <BoardSection
               index="03"
               title="Tipografi"
-              desc="Plus Jakarta Sans SEKELUARGA untuk display & teks operasional (v5). Skala fluid berbasis container (cqi)."
+              desc="Nunito (display 800) + DM Sans (body 500) — pasangan kanonik Habit Tracker (v6). Skala fluid berbasis container (cqi)."
             >
               <div className="space-y-3">
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Display · Plus Jakarta Sans · text-fluid-hero
+                    Display · Nunito · text-fluid-hero
                   </p>
                   <p
-                    className={`${editorialFont.className} text-fluid-hero mt-1 font-semibold text-content-primary`}
+                    className={`${editorialFont.className} text-fluid-hero mt-1 text-content-primary`}
                   >
                     Rutina.
                   </p>
                 </RutinaCard>
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Judul · Plus Jakarta Sans · text-fluid-title
+                    Judul · Nunito · text-fluid-title
                   </p>
                   <p
-                    className={`${editorialFont.className} text-fluid-title mt-1 font-semibold text-content-primary`}
+                    className={`${editorialFont.className} text-fluid-title mt-1 text-content-primary`}
                   >
                     Jurnal &amp; Refleksi
                   </p>
                 </RutinaCard>
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Body · Plus Jakarta Sans · text-fluid-body
+                    Body · DM Sans · text-fluid-body
                   </p>
                   <p className="text-fluid-body mt-1 font-normal text-content-secondary">
                     Kebiasaan kecil yang konsisten mengalahkan motivasi besar

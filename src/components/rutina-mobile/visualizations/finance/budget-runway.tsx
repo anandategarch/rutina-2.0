@@ -81,7 +81,7 @@ export function BudgetRunway({
   return (
     <div className="mt-3 rounded-xl bg-surface-sunken px-3.5 py-3">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
           Laju vs waktu bulan
         </p>
         <p className="text-eyebrow font-medium tabular-nums text-content-muted">
@@ -171,7 +171,7 @@ export function BudgetRunway({
         {/* Label penanda — "100% batas" & "ideal N%" */}
         <div aria-hidden="true" className="relative mt-1 h-4">
           <span
-            className={`absolute top-0 whitespace-nowrap text-eyebrow font-semibold uppercase tracking-[0.1em] text-content-secondary ${
+            className={`absolute top-0 whitespace-nowrap text-eyebrow font-bold uppercase tracking-[0.1em] text-content-secondary ${
               beyond ? '-translate-x-1/2' : '-translate-x-full'
             }`}
             style={{ left: `${gateLeft}%` }}

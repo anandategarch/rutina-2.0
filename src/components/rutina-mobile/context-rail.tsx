@@ -230,7 +230,7 @@ function NextUpCard({ title = 'Berikutnya' }: { title?: string }) {
             <Timer className="h-[18px] w-[18px]" strokeWidth={2.1} />
           </span>
           <div className="min-w-0">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.08em] tabular-nums text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.08em] tabular-nums text-content-muted">
               {next.reminder}
             </p>
             <p className="mt-0.5 line-clamp-2 break-words text-body font-semibold leading-tight text-content-primary">
@@ -986,7 +986,7 @@ export function ContextRail() {
       {/* Baris judul + tombol ringkas — rail terasa seperti panel program
           desktop profesional, bukan kolom statis. */}
       <div className="flex items-center justify-between gap-2">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
           Panel konteks
         </p>
         <button

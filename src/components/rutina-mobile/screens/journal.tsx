@@ -29,9 +29,8 @@ import {
   type Note,
 } from '../store'
 import { RutinaEmptyState } from '../rutina-empty-state'
-import { RutinaSectionHeader } from '../rutina-section-header'
-import { SmoothScrollArea } from '../smooth-scroll-area'
 import { WordReveal } from '../word-reveal'
+import { SmoothScrollArea } from '../smooth-scroll-area'
 import { MotionCard } from '../rutina-motion-card'
 import { InkDot, InkStroke } from '../visualizations/journal/ink-stroke'
 import { MoodWheel } from '../visualizations/journal/mood-wheel'
@@ -271,7 +270,7 @@ function WritingActivityCard({
             className="interactive group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span className="min-w-0">
-              <span className="block text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+              <span className="block text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                 Aktivitas Menulis
               </span>
               <span className="mt-0.5 block truncate text-meta font-medium text-content-muted">
@@ -337,7 +336,7 @@ function WritingActivityCard({
                 <path d="m15 18-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="min-w-[118px] text-center text-eyebrow font-semibold uppercase tracking-[0.14em] tabular-nums text-content-muted">
+            <span className="min-w-[118px] text-center text-eyebrow font-bold uppercase tracking-[0.14em] tabular-nums text-content-muted">
               {monthLabel}
             </span>
             <button
@@ -746,23 +745,35 @@ export default function JournalScreen() {
       className="mx-auto w-full max-w-[var(--layout-content-max)] overscroll-contain"
       contentClassName="px-4 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] text-content-primary [&>*+*]:mt-[var(--layout-gap)]"
     >
-      {/* Judul layar untuk pembaca layar — satu-satunya layar tanpa h1;
-         kepala editorial visual tetap dipimpin RutinaSectionHeader. */}
-      <h1 className="sr-only">Jurnal</h1>
-      {/* Kepala editorial tenang — tanggal kecil kapital + judul seksi */}
+      {/* Kepala editorial v6 — tanggal kapital + judul display Nunito +
+          subserif italic; kini SEJAJAR dengan enam layar lain (tipografi
+          halaman seragam text-fluid-editorial di seluruh tab). */}
       <m.header
         initial={playEntrance ? { opacity: 0, y: 12 } : false}
         animate={{ opacity: 1, y: 0 }}
         transition={motionTokens.preset.panelReveal}
       >
-        <RutinaSectionHeader
-          eyebrow={longDateLabel(todayISO())}
-          title="Pages of your life."
-          description={summary}
-          accent
-          reveal
+        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
+          />
+          {longDateLabel(todayISO())}
+        </p>
+        <WordReveal
+          as="h1"
+          text="Pages of your life."
           visitKey="jurnal-title"
+          className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight text-content-primary`}
         />
+        <p
+          className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-journal-strong`}
+        >
+          Tinta untuk hari-harimu.
+        </p>
+        <p className="mt-1 text-note leading-snug text-content-muted">
+          {summary}
+        </p>
       </m.header>
 
       {/* Ajakan menulis — pintu utama ke kanvas menulis */}
@@ -1121,7 +1132,7 @@ export default function JournalScreen() {
 /** Label seksi kecil kapital — pemisah tenang antar kelompok catatan. */
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-2.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+    <p className="mb-2.5 text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
       {children}
     </p>
   )
@@ -1336,7 +1347,7 @@ function NoteCard({
               {mood}
             </span>
           ) : null}
-          <span className="ml-auto text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+          <span className="ml-auto text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
             {/* v2.36: label diturunkan dari tanggal ISO — "Hari ini"/
                 "Kemarin"/"5 Jan"; catatan lawas tanpa tanggal pasti
                 jujur ditandai "Tanpa tanggal". */}

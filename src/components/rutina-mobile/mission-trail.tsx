@@ -99,7 +99,7 @@ export function MissionTrail({
       {/* Kepala strip — dekoratif; ringkasan lengkap dibawa aria-label
           role=img + baris live di bawah, tidak diumumkan dobel. */}
       <div aria-hidden="true" className="flex items-center justify-between gap-2">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
           Jalur Misi
         </p>
         <p className="flex items-center gap-1 text-chart-label font-bold tabular-nums text-content-secondary">

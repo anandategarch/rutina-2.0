@@ -761,7 +761,7 @@ function HabitDetailPanel({
               />
             </span>
             <div className="min-w-0">
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.08em] text-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.08em] text-content-muted">
                 Tahap tanaman
               </p>
               <p className="mt-0.5 text-note font-bold leading-none tracking-tight text-content-primary">
@@ -836,7 +836,7 @@ function HabitDetailPanel({
             terjadwal-terlewat, hari jeda, tanpa jadwal, masa depan. */}
         <div className="mt-5">
           <div className="flex items-baseline justify-between gap-2">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
               30 hari terakhir
             </p>
             <p className="text-eyebrow font-medium tabular-nums text-content-muted">
@@ -907,7 +907,7 @@ function HabitDetailPanel({
             (audit v2.36 Tahap 2); pekan tanpa jadwal = soket kosong. */}
         {weekly.some((w) => w.pct != null) && (
           <div className="mt-5">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+            <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
               Tren 4 pekan
             </p>
             <div
@@ -1488,7 +1488,7 @@ export default function KebiasaanScreen() {
                 botanical (Tipografi System v1: display di luar sapaan
                 Beranda; nama kebiasaan & kontrol tetap Geist Mono/Sans
                 demi kecepatan). */}
-            <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-module-accent-strong">
+            <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em] text-module-accent-strong">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
@@ -1499,7 +1499,7 @@ export default function KebiasaanScreen() {
               as="h1"
               text={gardenHeadline}
               visitKey="kebiasaan-title"
-              className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial font-semibold leading-tight tracking-tight text-content-primary`}
+              className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial leading-tight tracking-tight text-content-primary`}
             />
             <p className="mt-2 text-body font-medium tabular-nums text-content-muted">
               {activeHabits.length} kebiasaan aktif · {tendedCount} dirawat
@@ -1789,7 +1789,7 @@ export default function KebiasaanScreen() {
                           <button
                             type="button"
                             aria-label={`Tugas selesai hari ini (${doneToday.length}) — buka untuk melihat`}
-                            className="interactive group flex min-h-11 w-full cursor-pointer items-center gap-2.5 px-2 text-eyebrow font-semibold uppercase tracking-[0.14em] tabular-nums text-content-muted transition-colors hover:text-content-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            className="interactive group flex min-h-11 w-full cursor-pointer items-center gap-2.5 px-2 text-eyebrow font-bold uppercase tracking-[0.14em] tabular-nums text-content-muted transition-colors hover:text-content-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                           >
                             Selesai ({doneToday.length})
                             <span

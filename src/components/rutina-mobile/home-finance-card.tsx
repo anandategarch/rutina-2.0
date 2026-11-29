@@ -278,7 +278,7 @@ export function HomeFinanceCard() {
                 bar hari ini disorot. Nilai persis tinggal di tab Keuangan. */}
             {weekMax > 0 && (
               <div className="mt-4">
-                <div className="flex items-baseline justify-between gap-2 text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                <div className="flex items-baseline justify-between gap-2 text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                   <span>Pengeluaran 7 hari</span>
                   {/* v5.0 chart-kit: hari ini dibanding rata-rata mingguan —
                       semantik ▲/▼/• seragam dengan Rekap Pekan. */}
@@ -448,7 +448,7 @@ export function HomeFinanceCard() {
             {/* Top 3 kategori pengeluaran */}
             {topCats.length > 0 && (
               <div className="mt-4">
-                <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                   Top 3 kategori pengeluaran
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -475,7 +475,7 @@ export function HomeFinanceCard() {
 
             {/* Transaksi hari ini — maks. 3 baris, sisanya di tab Keuangan */}
             <div className="mt-4">
-              <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                 Transaksi hari ini
               </p>
               <div className="mt-0.5">

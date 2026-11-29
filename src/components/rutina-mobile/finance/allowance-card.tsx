@@ -69,7 +69,7 @@ export function AllowanceCard() {
     <div className="rounded-xl border border-border bg-surface-primary p-4 shadow-soft sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-module-accent-strong">
+          <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em] text-module-accent-strong">
             <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
             Jatah Hari Ini
           </p>

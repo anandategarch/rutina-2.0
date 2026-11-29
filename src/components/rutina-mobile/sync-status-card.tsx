@@ -147,7 +147,7 @@ export function SyncStatusCard({
   /* Varian rail (Profil) — RutinaCard + baris metrik + aksi. */
   return (
     <div className="rounded-xl border border-border-default bg-surface-primary p-4">
-      <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+      <p className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
         Sinkronisasi
       </p>
       <div

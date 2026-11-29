@@ -288,7 +288,7 @@ function DayDetailBody({
               {/* Kebiasaan — ringkasan read-only. */}
               {data.habitRows.length > 0 && (
                 <div>
-                  <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                  <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                     Kebiasaan — {data.doneCount} dari {data.dueCount} selesai
                     {/* v2.47 (audit #7): persentase kepatuhan hari itu —
                         penyebut = kebiasaan terjadwal NON-JEDA saja (jeda
@@ -343,7 +343,7 @@ function DayDetailBody({
               {/* Catatan — pencocokan label terbaik. */}
               {data.dayNotes.length > 0 && (
                 <div>
-                  <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                  <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                     Catatan
                   </p>
                   <ul className="mt-2 space-y-2">
@@ -371,7 +371,7 @@ function DayDetailBody({
               {/* Keuangan — total arus + hingga 5 mutasi. */}
               {(data.masuk > 0 || data.keluar > 0) && (
                 <div>
-                  <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                  <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                     Keuangan
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -429,7 +429,7 @@ function DayDetailBody({
               {/* Aktivitas — latihan & asupan. */}
               {(data.dayWorkouts.length > 0 || data.foodCount > 0) && (
                 <div>
-                  <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                  <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                     Aktivitas
                   </p>
                   <ul className="mt-2 space-y-2">
@@ -496,7 +496,7 @@ function DayDetailBody({
               {/* Tubuh & mood — chip ringkas. */}
               {(data.mood || data.water != null || data.sleepH != null || data.energy != null) && (
                 <div>
-                  <p className="px-0.5 text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+                  <p className="px-0.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
                     Tubuh &amp; suasana
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">

@@ -200,7 +200,7 @@ export function TrainingCalendar() {
       className="mt-[var(--layout-gap)] rounded-xl border border-border bg-surface-primary p-4 shadow-soft"
     >
       <div className="flex items-baseline justify-between gap-2 px-0.5">
-        <h3 className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-secondary">
+        <h3 className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-secondary">
           Kalender Latihan
         </h3>
         <p

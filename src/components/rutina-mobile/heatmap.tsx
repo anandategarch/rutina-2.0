@@ -219,7 +219,7 @@ export default function Heatmap({
       className="rounded-2xl border border-border bg-surface-primary p-5 shadow-soft"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-secondary">
+        <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-secondary">
           Konsistensi
         </p>
         {/* Toggle mode pembacaan — jumlah selesai vs kepatuhan jadwal
@@ -345,7 +345,7 @@ export default function Heatmap({
             : 'Legenda intensitas: persentase kepatuhan terhadap jadwal'
         }
       >
-        <span className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-content-muted">
+        <span className="text-eyebrow font-bold uppercase tracking-[0.12em] text-content-muted">
           {mode === 'jumlah' ? 'Selesai/hari' : 'Kepatuhan'}
         </span>
         <span className="flex flex-wrap items-center gap-1.5">

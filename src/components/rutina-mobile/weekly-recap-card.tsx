@@ -275,7 +275,7 @@ export function WeeklyRecapCard({
           tab sejak navigasi plus-tengah v2.14; rekap menjadi pintunya). */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.16em] text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
             Rekap Pekan
           </p>
           <p className="mt-0.5 truncate text-meta font-medium text-content-muted">

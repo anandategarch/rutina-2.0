@@ -1009,7 +1009,7 @@ export function HabitSheet() {
                         />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-eyebrow font-semibold uppercase tracking-[0.14em] text-content-muted">
+                        <span className="block text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
                           Pemicu
                         </span>
                         <span className="block line-clamp-2 break-words text-note font-semibold leading-snug text-content-primary">
