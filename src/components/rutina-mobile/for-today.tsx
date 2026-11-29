@@ -194,10 +194,9 @@ export function ForTodaySection({
                         <Icon className="h-4 w-4" strokeWidth={2.2} />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
-                          Saran Coach
-                        </p>
-                        <h3 className="mt-0.5 text-body font-semibold text-content-primary">
+                        {/* v6.3: kicker "Saran Coach" dipensiunkan (ban eyebrow
+                            di atas heading impeccable) — ikon + judul cukup. */}
+                        <h3 className="text-body font-semibold text-content-primary">
                           {group.title}
                         </h3>
                         <p className="mt-0.5 text-pretty text-meta leading-relaxed text-content-muted">

@@ -769,25 +769,27 @@
        --grid-gap: 16px) — kartu bento terbaca sebagai blok terpisah. */
     --layout-grid-gap: 1rem;
   }
+  /* v6.3: radius hero selaras skala kartu (18px) — hero 20px,
+     restrained (impeccable: over-round dipensiunkan). */
   [data-layout='daybook'] {
     --layout-gap: 2rem;
-    --layout-hero-radius: 1.75rem;
+    --layout-hero-radius: 1.25rem;
   }
   [data-layout='performance'] {
     --layout-gap: 1.5rem;
-    --layout-hero-radius: 1.5rem;
+    --layout-hero-radius: 1.25rem;
   }
   [data-layout='vault'] {
     --layout-gap: 1.5rem;
-    --layout-hero-radius: 1.75rem;
+    --layout-hero-radius: 1.25rem;
   }
   [data-layout='garden'] {
     --layout-gap: 1.5rem;
-    --layout-hero-radius: 1.5rem;
+    --layout-hero-radius: 1.25rem;
   }
   [data-layout='observatory'] {
     --layout-gap: 1.5rem;
-    --layout-hero-radius: 1.5rem;
+    --layout-hero-radius: 1.25rem;
   }
   /* Writing Room (Jurnal) — ruang tulis tenang: satu kanvas, tanpa grid
      dashboard. Radius DITAHAN (restrained); jarak seksi 24px (8pt) agar

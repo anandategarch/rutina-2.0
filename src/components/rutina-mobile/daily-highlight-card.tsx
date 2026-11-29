@@ -204,11 +204,10 @@ export function DailyHighlightCard({
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
-            Sorotan Hari Ini
-          </p>
+          {/* v6.3: kicker "Sorotan Hari Ini" dipensiunkan (ban eyebrow di
+              atas heading impeccable) — judul bicara sendiri. */}
           <h2
-            className={`${editorialFont.className} mt-1 text-balance text-base font-semibold leading-snug tracking-tight text-content-primary`}
+            className={`${editorialFont.className} text-balance text-base font-semibold leading-snug tracking-tight text-content-primary`}
           >
             {hl.title}
           </h2>

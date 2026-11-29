@@ -923,11 +923,11 @@ export default function HomeScreen() {
                 </span>
 
                 <div className="relative z-[1] max-w-[34rem]">
-                  <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
-                    The Daily Edition · Rutina
-                  </p>
+                  {/* v6.3: kicker "The Daily Edition · Rutina" dipensiunkan —
+                      ban eyebrow di atas heading impeccable; judul bicara
+                      sendiri, suara editorial hidup di em italic. */}
                   <h2
-                    className={`${editorialFont.className} mt-2.5 text-balance text-fluid-title leading-[1.08] tracking-tight text-content-primary`}
+                    className={`${editorialFont.className} text-balance text-fluid-title leading-[1.08] tracking-tight text-content-primary`}
                   >
                     Hidup bukan perlombaan.{' '}
                     <em className="text-sage-deep">Nikmati ritmenya.</em>
@@ -965,11 +965,10 @@ export default function HomeScreen() {
                 visitKey="home-progress"
                 className="flex h-full flex-col rounded-2xl bg-module-kebiasaan-soft p-5 shadow-soft"
               >
-                <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-sage-ink/70">
-                  Hari ini, kamu
-                </p>
+                {/* v6.3: kicker "Hari ini, kamu" dipensiunkan (ban eyebrow
+                    di atas heading impeccable) — judul bicara sendiri. */}
                 <h3
-                  className={`${editorialFont.className} mt-1 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
+                  className={`${editorialFont.className} text-lg font-semibold leading-snug tracking-tight text-content-primary`}
                 >
                   Sudah melangkah sejauh ini.
                 </h3>
@@ -1006,7 +1005,7 @@ export default function HomeScreen() {
                     </svg>
                     <span className="absolute inset-0 flex items-center justify-center text-kpi-sm font-bold tabular-nums text-content-primary">
                       <Counter to={pct} immediate={!playEntrance} />
-                      <span className="ml-0.5 text-note font-bold text-content-muted">%</span>
+                      <span className="ml-0.5 text-note font-bold text-sage-ink/70">%</span>
                     </span>
                   </div>
                   <div className="min-w-0">
@@ -1029,7 +1028,7 @@ export default function HomeScreen() {
                         'mt-1 text-note font-medium ' +
                         (scheduledToday > 0 && missionRemaining === 0
                           ? 'text-success'
-                          : 'text-content-muted')
+                          : 'text-sage-ink/70')
                       }
                     >
                       {scheduledToday === 0
@@ -1384,9 +1383,11 @@ export default function HomeScreen() {
 
                     {/* Penghitung pagar agenda + akses sisa (audit v2.37):
                         "4 dari 12 tugas" — sisa jelas, satu CTA ke
-                        Kebiasaan, satu ekspansi lokal. */}
+                        Kebiasaan, satu ekspansi lokal. v6.3 (impeccable,
+                        ban nested-cards): pita tint flat — tanpa hairline
+                        ganda di dalam halaman planner. */}
                     {totalPending > 0 && (
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-lg border border-border bg-surface-sunken/50 px-3.5 py-2.5">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-lg bg-surface-sunken/60 px-3.5 py-2.5">
                         <p className="text-meta font-semibold tabular-nums text-content-secondary">
                           {compactAgenda
                             ? `${visibleAgenda.length} dari ${totalPending} tugas`
@@ -1429,7 +1430,7 @@ export default function HomeScreen() {
                           onClick={() => setShowDone((v) => !v)}
                           aria-expanded={showDone}
                           aria-controls="agenda-done-panel"
-                          className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-primary/20 bg-secondary/50 px-3.5 py-2.5 text-left transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg bg-secondary/50 px-3.5 py-2.5 text-left transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                             <Check className="h-4 w-4" strokeWidth={2.6} />
@@ -1512,7 +1513,7 @@ export default function HomeScreen() {
                       onClick={() => setShowArchive((v) => !v)}
                       aria-expanded={showArchive}
                       whileTap={{ scale: 0.96, transition: pressSnappy }}
-                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-surface-primary px-3.5 py-2.5 text-left shadow-soft transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg bg-surface-secondary/70 px-3.5 py-2.5 text-left transition-colors hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       <span className="flex items-center gap-2 text-meta font-bold tabular-nums text-content-secondary">
                         <Archive className="h-3.5 w-3.5" />
@@ -1537,7 +1538,7 @@ export default function HomeScreen() {
                         {archivedHabits.map((h) => (
                           <div
                             key={h.id}
-                            className="flex items-center gap-3 rounded-lg border border-border bg-surface-primary px-3.5 py-2.5 shadow-soft"
+                            className="flex items-center gap-3 rounded-lg bg-surface-secondary/70 px-3.5 py-2.5"
                           >
                             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-content-muted">
                               <Archive className="h-4 w-4" />
@@ -1685,11 +1686,10 @@ export default function HomeScreen() {
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
-                A moment for yourself
-              </p>
+              {/* v6.3: kicker "A moment for yourself" dipensiunkan (ban
+                  eyebrow di atas heading impeccable). */}
               <h3
-                className={`${editorialFont.className} mt-1 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
+                className={`${editorialFont.className} text-lg font-semibold leading-snug tracking-tight text-content-primary`}
               >
                 Bagaimana perasaanmu?
               </h3>
@@ -1767,7 +1767,10 @@ export default function HomeScreen() {
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-primary/90 text-module-journal-strong">
             <BookOpen className="h-5 w-5" strokeWidth={1.9} />
           </span>
-          <div className="min-w-0 flex-1">
+          {/* v6.3: basis minimal agar tombol turun ke baris kedua di
+              ponsel sempit — teks judul tidak tergencet (content fits
+              cards, bento #39; lantai craft impeccable). */}
+          <div className="min-w-[190px] flex-1">
             <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-module-journal-strong/80">
               Dear me,
             </p>
@@ -1776,7 +1779,7 @@ export default function HomeScreen() {
             >
               Hari ini layak dicatat.
             </p>
-            <p className="mt-0.5 text-meta font-medium text-content-muted">
+            <p className="mt-0.5 text-meta font-medium text-module-journal-strong/75">
               {notes.length} catatan di {FOLDERS.length} folder
             </p>
           </div>

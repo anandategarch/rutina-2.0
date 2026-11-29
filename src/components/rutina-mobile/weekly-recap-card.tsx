@@ -307,10 +307,10 @@ export function WeeklyRecapCard({
           tab sejak navigasi plus-tengah v2.14; rekap menjadi pintunya). */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-content-muted">
+          <p className="text-eyebrow font-bold uppercase tracking-[0.16em] text-sage-ink/75">
             Rekap Pekan
           </p>
-          <p className="mt-0.5 truncate text-meta font-medium text-content-muted">
+          <p className="mt-0.5 truncate text-meta font-medium text-sage-ink/75">
             {recap.rangeLabel}
           </p>
         </div>
@@ -461,7 +461,7 @@ export function WeeklyRecapCard({
                 <span
                   className={
                     'text-chart-label font-semibold ' +
-                    (d.isToday ? 'text-success' : 'text-content-muted')
+                    (d.isToday ? 'text-success' : 'text-sage-ink/75')
                   }
                 >
                   {d.label}
@@ -516,7 +516,7 @@ export function WeeklyRecapCard({
                       : 'Belum ada misi selesai'}
                 </span>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-eyebrow font-semibold text-content-muted">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-eyebrow font-semibold text-sage-ink/75">
                 <span className="tabular-nums">{sel.done} misi selesai</span>
                 {/* v2.36: jadwal + persentase kepatuhan — hari tanpa jadwal
                     tidak menampilkan angka kosong yang menyesatkan. */}
@@ -599,7 +599,7 @@ export function WeeklyRecapCard({
         {/* v5.0: pil delta dari chart-kit — semantik warna & ikon seragam
             seluruh aplikasi (▲/▼/• + angka tabular). */}
         <DeltaBadge delta={recap.delta} />
-        <span className="text-eyebrow font-semibold text-content-muted">
+        <span className="text-eyebrow font-semibold text-sage-ink/75">
           vs pekan lalu
         </span>
       </div>
@@ -614,7 +614,7 @@ export function WeeklyRecapCard({
             key={c.key}
             className="min-w-0 rounded-xl border border-border-default/70 bg-surface-primary/70 p-2.5"
           >
-            <span className="flex items-center gap-1.5 text-meta text-content-muted">
+            <span className="flex items-center gap-1.5 text-meta text-sage-ink/75">
               <c.icon
                 aria-hidden="true"
                 className="h-3.5 w-3.5 shrink-0 text-content-secondary"

@@ -201,10 +201,13 @@ export function HomeFinanceCard() {
                 : `sisa ${formatIDRShort(budgetAlert.limit - budgetAlert.spent)}`
             } — buka tab anggaran di Keuangan`}
             className={
-              'mb-4 flex w-full cursor-pointer items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
+              /* v6.3 (impeccable, ban nested-cards): peringatan sebagai
+                  pita tint FLAT di dalam kartu — tanpa hairline sendiri;
+                  urgensi dibawa tint + ikon, bukan bingkai ganda. */
+              'mb-4 flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-3.5 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
               (budgetAlert.pct >= 1
-                ? 'border-clay/40 bg-clay/15 hover:bg-clay/20'
-                : 'border-gold/45 bg-gold/15 hover:bg-gold/20')
+                ? 'bg-clay/15 hover:bg-clay/20'
+                : 'bg-gold/15 hover:bg-gold/20')
             }
           >
             <TriangleAlert
@@ -218,7 +221,7 @@ export function HomeFinanceCard() {
             <span className="min-w-0 text-note font-semibold text-content-primary">
               Anggaran {catMeta(budgetAlert.cat).label} terpakai{' '}
               {Math.round(budgetAlert.pct * 100)}%
-              <span className="text-meta font-medium text-content-muted">
+              <span className="text-meta font-medium text-module-finance-strong/80">
                 {' '}
                 {budgetAlert.spent > budgetAlert.limit
                   ? `— lewat batas ${formatIDRShort(budgetAlert.spent - budgetAlert.limit)}`
@@ -238,7 +241,7 @@ export function HomeFinanceCard() {
             <p className="mt-1 text-body font-semibold text-content-primary">
               Belum ada transaksi hari ini
             </p>
-            <p className="max-w-[32ch] text-meta leading-relaxed text-content-muted">
+            <p className="max-w-[32ch] text-meta leading-relaxed text-module-finance-strong/80">
               Catat pemasukan dan pengeluaranmu agar arus kas hari ini
               tergambar di sini.
             </p>
@@ -261,7 +264,7 @@ export function HomeFinanceCard() {
                 inline metrics); hanya digambar bila deretnya hidup. */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <div className="min-w-0">
-                <p className="flex items-center gap-1 text-meta font-semibold text-content-muted">
+                <p className="flex items-center gap-1 text-meta font-semibold text-module-finance-strong/80">
                   <TrendingDown
                     aria-hidden="true"
                     className="h-3 w-3 shrink-0 text-content-danger"
@@ -285,7 +288,7 @@ export function HomeFinanceCard() {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="flex items-center gap-1 text-meta font-semibold text-content-muted">
+                <p className="flex items-center gap-1 text-meta font-semibold text-module-finance-strong/80">
                   <TrendingUp
                     aria-hidden="true"
                     className="h-3 w-3 shrink-0 text-success"
@@ -309,7 +312,7 @@ export function HomeFinanceCard() {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="flex items-center gap-1 text-meta font-semibold text-content-muted">
+                <p className="flex items-center gap-1 text-meta font-semibold text-module-finance-strong/80">
                   <Scale
                     aria-hidden="true"
                     className="h-3 w-3 shrink-0 text-content-secondary"
@@ -348,7 +351,7 @@ export function HomeFinanceCard() {
                 bar hari ini disorot. Nilai persis tinggal di tab Keuangan. */}
             {weekMax > 0 && (
               <div className="mt-4">
-                <div className="flex items-baseline justify-between gap-2 text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
+                <div className="flex items-baseline justify-between gap-2 text-eyebrow font-bold uppercase tracking-[0.14em] text-module-finance-strong/80">
                   <span>Pengeluaran 7 hari</span>
                   {/* v5.0 chart-kit: hari ini dibanding rata-rata mingguan —
                       semantik ▲/▼/• seragam dengan Rekap Pekan. */}
@@ -418,7 +421,7 @@ export function HomeFinanceCard() {
                             'text-center text-chart-label font-semibold ' +
                             (isToday
                               ? 'text-content-secondary'
-                              : 'text-content-muted')
+                              : 'text-module-finance-strong/80')
                           }
                         >
                           {d.label}
@@ -518,7 +521,7 @@ export function HomeFinanceCard() {
             {/* Top 3 kategori pengeluaran */}
             {topCats.length > 0 && (
               <div className="mt-4">
-                <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
+                <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-module-finance-strong/80">
                   Top 3 kategori pengeluaran
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -531,7 +534,7 @@ export function HomeFinanceCard() {
                       >
                         <Icon
                           aria-hidden="true"
-                          className="h-3.5 w-3.5 shrink-0 text-content-muted"
+                          className="h-3.5 w-3.5 shrink-0 text-module-finance-strong/80"
                         />
                         <span className="truncate">
                           {catMeta(cat).label} · {formatIDRShort(amt)}
@@ -545,7 +548,7 @@ export function HomeFinanceCard() {
 
             {/* Transaksi hari ini — maks. 3 baris, sisanya di tab Keuangan */}
             <div className="mt-4">
-              <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
+              <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-module-finance-strong/80">
                 Transaksi hari ini
               </p>
               <div className="mt-0.5">
@@ -578,7 +581,7 @@ export function HomeFinanceCard() {
                         <span className="block min-w-0 line-clamp-2 break-words leading-snug text-note font-semibold text-content-primary">
                           {t.note || catMeta(t.cat).label}
                         </span>
-                        <span className="mt-0.5 block break-words text-eyebrow font-medium leading-snug text-content-muted">
+                        <span className="mt-0.5 block break-words text-eyebrow font-medium leading-snug text-module-finance-strong/80">
                           {catMeta(t.cat).label} ·{' '}
                           {income ? 'Masuk' : 'Keluar'}
                         </span>
