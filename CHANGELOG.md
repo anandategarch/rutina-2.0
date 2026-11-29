@@ -5,6 +5,25 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [7.1] — "Muted Earth-Tone": penyempurnaan palet v7 (bukan redesign)
+
+Refinement terarah atas fondasi Calm Editorial Utility v7.0: palet warna
+lebih konsisten, dewasa, hangat, premium — identitas enam domain
+menyatu, dokumentasi selaras runtime, kontras naik ke AA penuh. Struktur,
+komponen, fitur, dan alur TIDAK berubah.
+
+| Keputusan | Rincian |
+|---|---|
+| **Domain muted earth-tone** | Enam modul dimatangkan dari permen terang ke earth-tone muted — Kebiasaan **sage `#42765D`** (was emerald `#059669`) · Bugar **terracotta `#A94F2D`** (was orange `#EA580C`) · Keuangan **teal `#2E6F68`** (was `#0D9488`) · Jurnal **plum `#695681`** (was violet `#8B5CF6`) · Statistik **slate mineral `#4E687C`** (was fuchsia `#C026D3`) · Profil **cocoa `#785A36`** (was `#A16207`) — base/strong/soft light + dark tonal; fg putih di base AA 5.3–6.6:1, fg ink dark ≥ 7:1. Nama token `--module-*` dipertahankan (nol konsumen putus). |
+| **Status semantic** | warning `#B45309 → #985814` (4.9:1 di tan-soft) · danger `#B91C1C → #B9433A` (dengan destructive=`#B9433A` fg putih 5.4:1) · **token baru `--info` `#3D6F8B`** (dark `#A9C7D8`) — makna status konsisten lintas halaman; warna domain tidak menggantikan status. |
+| **Chart palette terkoordinasi** | `--chart-1..5` neon (emerald/amber/teal/violet/pink) → **muted sage `#42765D` / amber `#B9852F` / teal `#2E6F68` / plum `#695681` / dusty rose `#A56C7C`** (+dark varian); `--chart-stroke-N` = satu warna per seri (semua ≥ 3:1 non-teks); `--chart-out-strong` `#DC2626 → #B9433A` = danger; neutral `#D7D1C6`. Warna sama untuk variabel sama. |
+| **Kategori kebiasaan** | Candy (emerald/lime/orange/pink/violet) → earth-tone sejajar chart & domain; label pemilih kelompok disesuaikan (Sage/Amber/Terrakota/Mawar/Plum/Mint). |
+| **Aksesibilitas diperbaiki** | `text-rust` di peach 3.1 → **4.7:1** (rust primitive `#EA580C → #A94F2D`) · tile hub Asupan `text-tan-deep` 4.3 → **4.9:1** (`#B45309 → #985814`) · mood "Baik" `text-pistachio` (~1.5:1) → **text-success** · ikon transaksi keluar `text-clay` → `text-content-danger` (satu semantik dengan nominal) · titik "terlewat" heatmap Kebiasaan `bg-clay` (2.2:1, salah makna) → `bg-content-danger` (5.4:1). |
+| **Primitive harmoni** | rust/sky/lavender/matcha/tan-deep/terracotta ikut muted (nama dipertahankan); matcha = aksen pertumbuhan sage `#42765D`; pistachio/gold/clay/bronze tetap untuk aksen permukaan gelap & dekoratif. |
+| **Keuangan** | DONUT_COLORS struk komposisi (gold/pistachio/clay/eucalyptus/bronze/mauve/slate) → chart palette muted terkoordinasi; "Lainnya" = neutral. |
+| **Dokumentasi bersih** | Komentar lama v4–v6 (Sunrise Clay, Bento Sunrise, Rose Clay, Dusty Mauve, Eucalyptus, "matcha penuh", radius 24px) diperbarui mencerminkan implementasi v7.1: serif.ts, layout.tsx, rutina-module, rutina-button, journal-ui, store, chart-kit, rutina-bento, celebration, plant-garden/glyph, context-rail, motion tokens, 7 layar. MASTER.md v7.1 (tabel modul light+dark + status + chart) & tokens.css sinkron runtime (nama runtime `--module-finance/--module-stats` + strong/fg). |
+| **Higiene** | `version` 7.1.0, cache SW `rutina-2.0-v7.1`. Gerbang tiap tahap: `verify` (typecheck 0 · eslint 0 · 156 test) + build + browser QA 7 tab terang/gelap. |
+
 ## [7.0] — "Calm Editorial Utility / Personal Life OS": kulit tenang pengganti claymorphism
 
 Thesis desain disetujui MASTER PROMPT §3 (dokumen audit

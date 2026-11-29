@@ -12,7 +12,7 @@
  * melempar error karena kegagalan cache.
  */
 
-const VERSION = 'rutina-2.0-v7.0'
+const VERSION = 'rutina-2.0-v7.1'
 const SHELL_CACHE = VERSION + '-shell'
 const STATIC_CACHE = VERSION + '-static'
 

@@ -1,7 +1,8 @@
-# RUTINA — MASTER Design System (v7.0 "Calm Editorial Utility")
+# RUTINA — MASTER Design System (v7.1 "Calm Editorial Utility — Muted Earth-Tone")
 
 > Sumber kebenaran visual global. Thesis desain disetujui **MASTER PROMPT
-> §3** ("Calm Editorial Utility / Personal Life OS"), dikerjakan dengan
+> §3** ("Calm Editorial Utility / Personal Life OS"), disempurnakan v7.1
+> dengan palet **muted earth-tone** enam domain, dikerjakan dengan
 > disiplin craft **pbakaus/impeccable** dan warisan audit skill **UI UX
 > Pro Max** (kontras AA, chart kit rutina-3.0). Runtime satu sumber
 > kebenaran: `src/app/globals.css` — file ini + `tokens.css` adalah
@@ -37,42 +38,63 @@
 | secondary / accent-hover | `#F2EDE5` (sand) | fg `#292524` |
 | sunken | `#EFEBE2` | panel analitik & konteks |
 | border | `#ECE6DB` warm neutral | strong ink 20% |
-| **primary (aksi)** | `#D97706` amber-600 | **satu-satunya warna aksi (restrained)**; fg INK `#231F1A` — 6.2:1 AA (putih di atas amber-600 hanya 2.7:1 — TERLARANG) |
+| **primary (aksi)** | `#D97706` amber-600 | **satu-satunya warna aksi global (restrained)**; fg INK `#231F1A` — 6.2:1 AA (putih di atas amber-600 hanya 2.7:1 — TERLARANG); warna modul TIDAK menjadi CTA global |
 | primary-hover | `#EA8E0F` | 6.6:1 |
 | ring | `#D97706` | fokus 2px |
-| destructive | `#DC2626` | fg putih |
+| destructive | `#B9433A` | fg putih (5.4:1) — sejajar status danger |
 | success | `#047857` | teks AA di atas terang |
-| warning | `#B45309` | |
+| warning | `#985814` | teks AA 5.3:1 di atas terang |
+| danger | `#B9433A` | status semantic — keluar/pengeluaran/aksi risiko |
+| info | `#3D6F8B` | informasi & bantuan; makna konsisten seluruh halaman |
 | hero | `#251E15` espresso-ink (flat) | teks `#F5F2E8`, aksen `#FCD34D`; identik di kedua tema — jangkar, bukan blok saturasi |
 | editorial | `#F2EDE5` (sand) | kutipan & kartu suasana; deep `#EBE3D2` |
 | sidebar | `#251E15` espresso-ink | teks `#F5F2E8`, pil aktif `#FDE68A`; anchor kedua tema |
 
-### Modul (per domain — dipertahankan; soft tint diredam v7)
-| Modul | base | strong | soft |
-|---|---|---|---|
-| kebiasaan (habits) | `#059669` emerald | `#047857` | `#D7ECDF` |
-| bugar (fitness) | `#EA580C` orange | `#C2410C` | `#F5E7D6` |
-| keuangan (finance) | `#0D9488` teal | `#0F766E` | `#D3E9E4` |
-| jurnal (journal) | `#8B5CF6` violet | `#6D28D9` | `#E7E3F2` |
-| statistik (stats) | `#C026D3` fuchsia | `#86198F` | `#EFE2F2` |
-| profil | `#A16207` cocoa | `#713F12` | `#F5EFE0` |
+### Modul (v7.1 muted earth-tone — base/strong/soft; fg di atas base = `#FFFFFF`, AA ≥ 4.5:1)
+| Modul | base | strong | soft | Kontras fg |
+|---|---|---|---|---|
+| kebiasaan (habits) — sage | `#42765D` | `#315B47` | `#E6EFE8` | 5.3:1 |
+| bugar (fitness) — terracotta | `#A94F2D` | `#873D26` | `#F5E7DE` | 5.5:1 |
+| keuangan (finance) — teal | `#2E6F68` | `#245853` | `#E2EEEC` | 5.9:1 |
+| jurnal (journal) — plum | `#695681` | `#514064` | `#EEE9F2` | 6.6:1 |
+| statistik (stats) — slate mineral | `#4E687C` | `#3B5264` | `#E7EDF1` | 5.8:1 |
+| profil — cocoa | `#785A36` | `#5D442A` | `#F1EAE0` | 6.3:1 |
+
+### Modul — dark mode (tonal; fg ink di atas base, ≥ 7:1)
+| Modul | base | strong | soft | fg di base |
+|---|---|---|---|---|
+| kebiasaan | `#8AB99D` | `#B8D8C4` | `#203128` | `#17231B` |
+| bugar | `#D69A7C` | `#F0BDA3` | `#35251E` | `#241812` |
+| keuangan | `#82B8B2` | `#B3D8D3` | `#1D3330` | `#14211F` |
+| jurnal | `#B7A6CE` | `#D6C8E4` | `#2D2538` | `#211A29` |
+| statistik | `#9DB2C1` | `#CAD7E0` | `#23303A` | `#18222A` |
+| profil | `#C1A67D` | `#DFCBA8` | `#34291E` | `#241B12` |
 
 Peran warna modul: identitas konteks & status — BUKAN blok layar penuh.
 Maksimal satu-dua permukaan bertint per layar; sisanya kartu putih.
+Dark mode tidak memakai warna modul terang sebagai latar besar —
+permukaan gelap bertint dengan fg sesuai.
 
 ### Gelap (.dark) — tonal, bukan inversi
 bg `#14110C` · surface `#1E1A13` / `#292418` · sunken `#110E09` · teks `#F5F1E6` / `#A9A396` ·
 border putih 11% · primary `#F59E0B` (fg `#231F1A`, hover `#FBBF24`) · ring `#FBBF24` ·
-hero espresso-ink (identik terang) · modul memakai varian terang per base.
+danger `#F29A91` · info `#A9C7D8` · hero espresso-ink (identik terang) ·
+modul memakai varian tonal per tabel dark di atas.
 
-### Kategori kebiasaan (candy)
-kebiasaan `#10B981` · kerja `#84CC16` · kesehatan `#F97316` · pribadi `#EC4899` · belajar `#8B5CF6`
+### Kategori kebiasaan (earth-tone terkoordinasi v7.1 — sejajar chart)
+terang: kebiasaan `#42765D` sage · kerja `#B9852F` amber · kesehatan `#A94F2D` terracotta ·
+pribadi `#A56C7C` dusty rose · belajar `#695681` plum
+gelap: `#8AB99D` · `#E1B86A` · `#D69A7C` · `#D1A0AF` · `#B7A6CE`
 
-### Grafik (chart kit — disiplin seri)
-- `--chart-1..5` fill emerald/amber/teal/violet/pink + `--chart-stroke-1..5` (≥3:1 di terang)
-- `--chart-out(-strong)` merah — SEMANTIK pengeluaran/negatif (referensi chart kit rutina-3.0)
-- `--chart-neutral(-strong)` — seri pembanding/baseline
-- Warna domain modul HANYA untuk identitas seri domain; status tetap success/warning/danger
+### Grafik (chart palette v7.1 — terkoordinasi muted)
+- Terang: sage `#42765D` · amber `#B9852F` · teal `#2E6F68` · plum `#695681` · dusty rose `#A56C7C`
+  · neutral `#D7D1C6` (strong `#78716C`) · **negative/pengeluaran `#B9433A`** (= danger)
+- Gelap: sage `#8AB99D` · amber `#E1B86A` · teal `#82B8B2` · plum `#B7A6CE` · dusty rose `#D1A0AF`
+  · neutral `#514A40` (strong `#A9A396`) · negative `#F29A91`
+- Disiplin: warna SAMA untuk variabel sama; semua ≥ 3:1 non-teks di permukaannya;
+  pengeluaran tidak pernah disamarkan warna netral; angka tetap tampil di samping visual;
+  warna bukan satu-satunya penanda (label/legend ikut). `--chart-stroke-N` = varian garis.
+- Warna domain modul HANYA untuk identitas seri domain; status tetap success/warning/danger/info
 
 ## 3. Tipografi (pasangan dipertahankan — MASTER PROMPT §3 Typography)
 
@@ -140,7 +162,7 @@ dark mode & light mode diuji terpisah.
 
 ## 7. Pemeriksaan pra-rilis
 
-- [ ] Kontras AA teks di kedua tema (ink `#231F1A` di atas amber-600 = 6.2:1; TANPA teks putih di atas amber terang)
+- [ ] Kontras AA teks di kedua tema (ink `#231F1A` di atas amber-600 = 6.2:1; TANPA teks putih di atas amber terang; fg putih di base modul ≥ 5.3:1)
 - [ ] Screenshot 390px & 1440px terang **dan gelap** (desktop: sidebar espresso + rail)
 - [ ] Tanpa gradasi berlebihan / bayangan bersaing / nested card / kicker di atas heading
 - [ ] Tab keyboard melewati nav, FAB, sheet; escape menutup sheet teratas

@@ -1,12 +1,13 @@
 /* =========================================================
-   Rutina v7.0 "Calm Editorial Utility" — CSS Design Tokens
-   Sumber kebenaran: design-system/rutina/MASTER.md (v7)
+   Rutina v7.1 "Calm Editorial Utility — Muted Earth-Tone" — CSS Design Tokens
+   Sumber kebenaran: design-system/rutina/MASTER.md (v7.1)
    Implementasi runtime: src/app/globals.css (tiga lapis)
-   Catatan: file ini adalah ekspor referensi; globals.css
-   tetap satu-satunya sumber kebenaran runtime Tailwind.
-   Rekonsiliasi v7.0 — sinkron penuh dari runtime (sebelumnya
-   ekspor tertinggal v5.0 yang menyebut Plus Jakarta Sans &
-   radius 24px yang sudah dipensiunkan).
+   Catatan: file ini adalah ekspor referensi yang HARUS sinkron
+   dengan runtime; globals.css tetap satu-satunya sumber kebenaran
+   Tailwind. Nama token mencerminkan runtime (--module-finance,
+   --module-stats — bukan alias Indonesia).
+   Rekonsiliasi v7.1 — palet muted earth-tone enam domain, status
+   semantic lengkap (+info), chart palette terkoordinasi.
    ========================================================= */
 
 /* === SEMANTIC — LIGHT === */
@@ -15,8 +16,6 @@
   --color-on-primary: #231f1a; /* ink — putih di atas amber-600 TERLARANG (2.7:1) */
   --color-secondary: #f2ede5;
   --color-on-secondary: #292524;
-  --color-accent: #059669;
-  --color-on-accent: #ffffff;
   --color-background: #faf7f1; /* warm ivory — calm editorial */
   --color-foreground: #292524;
   --color-card: #ffffff;
@@ -24,11 +23,13 @@
   --color-muted: #f6f2e7;
   --color-muted-foreground: #79716b;
   --color-sunken: #efebe2;
-  --color-destructive: #dc2626;
-  --color-on-destructive: #ffffff;
+  --color-destructive: #b9433a; /* = status danger v7.1 */
+  --color-on-destructive: #ffffff; /* 5.4:1 */
   --color-ring: #d97706;
   --color-success: #047857;
-  --color-warning: #b45309;
+  --color-warning: #985814;
+  --color-danger: #b9433a;
+  --color-info: #3d6f8b;
   --color-border: #ece6db; /* warm neutral hairline */
   --color-border-strong: rgb(41 32 16 / 20%);
   /* Hero — permukaan espresso-ink tenang (flat, tanpa gradasi),
@@ -43,35 +44,55 @@
   --color-sidebar-content: #f5f2e8;
   --color-sidebar-active: #fde68a;
 
-  /* Modul (soft tint diredam v7) */
-  --module-kebiasaan: #059669;
-  --module-kebiasaan-soft: #d7ecdf;
-  --module-bugar: #ea580c;
-  --module-bugar-soft: #f5e7d6;
-  --module-keuangan: #0d9488;
-  --module-keuangan-soft: #d3e9e4;
-  --module-jurnal: #8b5cf6;
-  --module-jurnal-soft: #e7e3f2;
-  --module-statistik: #c026d3;
-  --module-statistik-soft: #efe2f2;
-  --module-profil: #a16207;
-  --module-profil-soft: #f5efe0;
+  /* Modul — v7.1 muted earth-tone (base / strong / soft / fg) */
+  --module-kebiasaan: #42765d;
+  --module-kebiasaan-strong: #315b47;
+  --module-kebiasaan-soft: #e6efe8;
+  --module-kebiasaan-fg: #ffffff;
+  --module-bugar: #a94f2d;
+  --module-bugar-strong: #873d26;
+  --module-bugar-soft: #f5e7de;
+  --module-bugar-fg: #ffffff;
+  --module-finance: #2e6f68;
+  --module-finance-strong: #245853;
+  --module-finance-soft: #e2eeec;
+  --module-finance-fg: #ffffff;
+  --module-journal: #695681;
+  --module-journal-strong: #514064;
+  --module-journal-soft: #eee9f2;
+  --module-journal-fg: #ffffff;
+  --module-stats: #4e687c;
+  --module-stats-strong: #3b5264;
+  --module-stats-soft: #e7edf1;
+  --module-stats-fg: #ffffff;
+  --module-profil: #785a36;
+  --module-profil-strong: #5d442a;
+  --module-profil-soft: #f1eae0;
+  --module-profil-fg: #ffffff;
 
-  /* Grafik (chart kit — disiplin seri, referensi rutina-3.0) */
-  --chart-1: #34d399;
-  --chart-2: #fbbf24;
-  --chart-3: #2dd4bf;
-  --chart-4: #a78bfa;
-  --chart-5: #f472b6;
-  --chart-stroke-1: #047857;
-  --chart-stroke-2: #b45309;
-  --chart-stroke-3: #0f766e;
-  --chart-stroke-4: #6d28d9;
-  --chart-stroke-5: #be185d;
-  --chart-out: #ef8a7a;
-  --chart-out-strong: #dc2626;
-  --chart-neutral: #d6d1c4;
+  /* Grafik — chart palette v7.1 terkoordinasi muted (fill & stroke
+     satu warna per seri; semua ≥ 3:1 non-teks di permukaan terang) */
+  --chart-1: #42765d; /* sage */
+  --chart-2: #b9852f; /* amber */
+  --chart-3: #2e6f68; /* teal */
+  --chart-4: #695681; /* plum */
+  --chart-5: #a56c7c; /* dusty rose */
+  --chart-stroke-1: #42765d;
+  --chart-stroke-2: #b9852f;
+  --chart-stroke-3: #2e6f68;
+  --chart-stroke-4: #695681;
+  --chart-stroke-5: #a56c7c;
+  --chart-out: #df9f95;
+  --chart-out-strong: #b9433a; /* = danger — pengeluaran tak disamarkan */
+  --chart-neutral: #d7d1c6;
   --chart-neutral-strong: #78716c;
+
+  /* Kategori kebiasaan — earth-tone terkoordinasi (sejajar chart) */
+  --habit-cat-kebiasaan: #42765d;
+  --habit-cat-kerja: #b9852f;
+  --habit-cat-kesehatan: #a94f2d;
+  --habit-cat-pribadi: #a56c7c;
+  --habit-cat-belajar: #695681;
 
   /* Bentuk & elevasi (radius skala v6.3 dipertahankan; bayangan
      netral satu sumber v7 — glow amber & inset clay dihapus) */
@@ -94,20 +115,72 @@
   --color-on-primary: #231f1a;
   --color-secondary: #292418;
   --color-on-secondary: #f5f1e6;
-  --color-accent: #6ee7b7;
   --color-background: #14110c;
   --color-foreground: #f5f1e6;
   --color-card: #1e1a13;
   --color-card-foreground: #f5f1e6;
   --color-muted: #292418;
   --color-muted-foreground: #a9a396;
-  --color-destructive: #f87171;
+  --color-destructive: #f29a91;
   --color-on-destructive: #450a0a;
   --color-ring: #fbbf24;
+  --color-success: #6ee7b7;
+  --color-warning: #fcd34d;
+  --color-danger: #f29a91;
+  --color-info: #a9c7d8;
   --color-border: rgb(245 241 230 / 11%);
   --color-sidebar: #191410;
   --shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 8px 24px rgb(0 0 0 / 30%);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 14px 32px rgb(0 0 0 / 40%);
+
+  /* Modul gelap — tonal (fg ink ≥ 7:1 di atas base) */
+  --module-kebiasaan: #8ab99d;
+  --module-kebiasaan-strong: #b8d8c4;
+  --module-kebiasaan-soft: #203128;
+  --module-kebiasaan-fg: #17231b;
+  --module-bugar: #d69a7c;
+  --module-bugar-strong: #f0bda3;
+  --module-bugar-soft: #35251e;
+  --module-bugar-fg: #241812;
+  --module-finance: #82b8b2;
+  --module-finance-strong: #b3d8d3;
+  --module-finance-soft: #1d3330;
+  --module-finance-fg: #14211f;
+  --module-journal: #b7a6ce;
+  --module-journal-strong: #d6c8e4;
+  --module-journal-soft: #2d2538;
+  --module-journal-fg: #211a29;
+  --module-stats: #9db2c1;
+  --module-stats-strong: #cad7e0;
+  --module-stats-soft: #23303a;
+  --module-stats-fg: #18222a;
+  --module-profil: #c1a67d;
+  --module-profil-strong: #dfcba8;
+  --module-profil-soft: #34291e;
+  --module-profil-fg: #241b12;
+
+  /* Grafik gelap — varian terang-muted (fill & garis sama) */
+  --chart-1: #8ab99d;
+  --chart-2: #e1b86a;
+  --chart-3: #82b8b2;
+  --chart-4: #b7a6ce;
+  --chart-5: #d1a0af;
+  --chart-stroke-1: var(--chart-1);
+  --chart-stroke-2: var(--chart-2);
+  --chart-stroke-3: var(--chart-3);
+  --chart-stroke-4: var(--chart-4);
+  --chart-stroke-5: var(--chart-5);
+  --chart-out: #f29a91;
+  --chart-out-strong: #f8b3a5;
+  --chart-neutral: #514a40;
+  --chart-neutral-strong: #a9a396;
+
+  /* Kategori kebiasaan gelap */
+  --habit-cat-kebiasaan: #8ab99d;
+  --habit-cat-kerja: #e1b86a;
+  --habit-cat-kesehatan: #d69a7c;
+  --habit-cat-pribadi: #d1a0af;
+  --habit-cat-belajar: #b7a6ce;
 }
 
 /* === TIPOGRAFI (pasangan dipertahankan — MASTER PROMPT §3) === */
