@@ -24,7 +24,7 @@ import {
   useRutina,
   type FolderKey,
 } from './store'
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { useFocusTrap } from './use-focus-trap'
 import { useEscapeLayer } from './overlay-escape'
 
@@ -61,7 +61,7 @@ interface Draft {
 /**
  * JournalCanvas — mode MENULIS layar penuh: kertas parchment hangat
  * (surface-primary) tanpa elemen dasbor, tipografi editorial (judul serif
- * Playfair, UI operasional Geist), metadata ringkas (suasana hati +
+ * Nunito (editorialFont), UI operasional DM Sans), metadata ringkas (suasana hati +
  * kategori), autosave ber-debounce dengan indikator tiga keadaan yang
  * tenang di pojok bilah bawah ("Menyimpan…" / "Tersimpan +waktu" /
  * "Offline — tersimpan di perangkat"), dan bilah format mungil
@@ -425,7 +425,7 @@ function CanvasPanel() {
                Fokus keyboard tetap terlihat: cincin tipis warna border
                kuat (bukan sekadar kursor) — aksesibilitas tanpa merusak
                estetika kertas menulis. */
-            className={`w-full rounded-md bg-transparent text-kpi font-semibold tracking-tight text-content-primary outline-none placeholder:text-content-muted/60 focus-visible:ring-1 focus-visible:ring-border-strong sm:text-3xl ${playfair.className}`}
+            className={`w-full rounded-md bg-transparent text-kpi font-semibold tracking-tight text-content-primary outline-none placeholder:text-content-muted/60 focus-visible:ring-1 focus-visible:ring-border-strong sm:text-3xl ${editorialFont.className}`}
           />
 
           {/* Metadata — suasana hati + kategori; MERUNDUK saat mode menulis
@@ -538,7 +538,7 @@ function CanvasPanel() {
           aria-label="Miringkan teks terpilih"
           title="Miring"
           onClick={() => wrapSelection('_')}
-          className={`interactive flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-content-secondary transition-colors hover:bg-surface-secondary hover:text-content-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${playfair.className}`}
+          className={`interactive flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-content-secondary transition-colors hover:bg-surface-secondary hover:text-content-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${editorialFont.className}`}
         >
           <Italic className="h-4 w-4" strokeWidth={2.4} />
         </button>

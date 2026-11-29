@@ -98,7 +98,7 @@ import { TrainingCalendar } from '../fitness/training-calendar'
 import { ExerciseDetailSheet } from '../fitness/exercise-detail-sheet'
 import { SmoothScrollArea } from '../smooth-scroll-area'
 import { WordReveal } from '../word-reveal'
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import { MotionCard } from '../rutina-motion-card'
 import { MuscleBalanceCard } from '../fitness/muscle-balance-card'
 import { PaceTrack } from '../visualizations/fitness/pace-track'
@@ -1826,7 +1826,7 @@ export default function BugarScreen() {
           className="mt-1.5 text-balance text-fluid-page font-bold leading-none"
         />
         <p
-          className={`${playfair.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-bugar-strong`}
+          className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-bugar-strong`}
         >
           Bukan tentang lebih keras.
         </p>

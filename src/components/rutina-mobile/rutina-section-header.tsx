@@ -8,7 +8,7 @@ import { WordReveal } from './word-reveal'
 /**
  * RutinaSectionHeader — judul standar setiap bagian layar.
  * Tipografi System v1: judul seksi memakai Geist Sans 16px semibold
- * normal case (token --text-section-lg) — Playfair hanya untuk aksen
+ * normal case (token --text-section-lg) — Nunito hanya untuk display & aksen
  * editorial di tingkat halaman, bukan judul seksi operasional.
  * `accent` mewarnai titik & eyebrow dengan warna domain layar (token
  * module-accent kontekstual) — identitas modul tanpa mengubah judul.

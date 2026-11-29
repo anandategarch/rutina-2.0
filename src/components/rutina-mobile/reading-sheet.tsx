@@ -22,7 +22,7 @@ import { fade, sheetSpring } from '@/lib/motion/transitions'
 import { CONTENT_W } from './layout-widths'
 import { MOOD_DOT, useJournalUi } from './journal-ui'
 import { FOLDER_SHORT, noteDateLabel, useRutina } from './store'
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { useFocusTrap } from './use-focus-trap'
 import { useEscapeLayer } from './overlay-escape'
 import { motionTokens } from '@/lib/motion/tokens'
@@ -148,7 +148,7 @@ export function ReadingSheet() {
                   ease: motionTokens.easing.entrance,
                   delay: motionTokens.delay.relaxed,
                 }}
-                className={`${playfair.className} mt-2 text-2xl font-semibold leading-snug tracking-tight text-content-primary`}
+                className={`${editorialFont.className} mt-2 text-2xl font-semibold leading-snug tracking-tight text-content-primary`}
               >
                 {note.title === '' ? (
                   <span className="italic text-content-muted">

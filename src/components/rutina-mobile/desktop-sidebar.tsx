@@ -24,7 +24,7 @@ import {
 import { dailyQuote, todayISO, useRutina, type Screen } from './store'
 import { retrySync, useSyncStatus } from './sync-engine'
 import { useQuickHub } from './quick-action-hub'
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 
 /* Navigasi desktop — v3.1 Calm Editorial (adaptasi Figma Make, 100% sama):
    bilah sisi forest green dengan wordmark serif cream, tagline
@@ -114,7 +114,7 @@ export function DesktopSidebar() {
           <Sprout className="h-5 w-5 text-forest" strokeWidth={2.2} />
         </span>
         <span className="min-w-0">
-          <p className={`${playfair.className} text-xl font-bold leading-none tracking-tight text-cream-text`}>
+          <p className={`${editorialFont.className} text-xl font-bold leading-none tracking-tight text-cream-text`}>
             rutina<span className="text-sage">.</span>
           </p>
           <p className="mt-1.5 text-[9px] font-semibold uppercase leading-none tracking-[0.18em] text-cream-text/45">
@@ -207,7 +207,7 @@ export function DesktopSidebar() {
         <figure className="rounded-2xl border border-cream-text/12 bg-forest-deep p-4">
           <Sprout className="h-4 w-4 text-sage" strokeWidth={2.2} aria-hidden="true" />
           <blockquote
-            className={`${playfair.className} mt-2.5 text-[13px] italic leading-relaxed text-cream-text/85`}
+            className={`${editorialFont.className} mt-2.5 text-[13px] italic leading-relaxed text-cream-text/85`}
           >
             &ldquo;{quote.text}&rdquo;
           </blockquote>

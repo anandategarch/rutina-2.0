@@ -23,7 +23,7 @@ import { motionTokens } from '@/lib/motion/tokens'
 import { useFirstVisit } from '@/lib/motion/first-visit'
 
 import { DayDetailSheet } from './day-detail-sheet'
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { Counter } from './counter'
 import { formatIDRShort } from './finance/utils'
 import { longDateLabel, todayISO, useRutina } from './store'
@@ -616,7 +616,7 @@ export function WeeklyRecapCard({
 
       {/* Penutup naratif — kalimat pertumbuhan, bukan angka. */}
       <p
-        className={`${playfair.className} mt-4 text-balance text-note italic leading-relaxed text-content-secondary`}
+        className={`${editorialFont.className} mt-4 text-balance text-note italic leading-relaxed text-content-secondary`}
       >
         {recap.delta > 0
           ? 'Pekan ini kamu tumbuh lebih jauh dari pekan lalu — teruskan iramanya.'

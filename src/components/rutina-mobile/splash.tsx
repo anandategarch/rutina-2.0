@@ -6,7 +6,7 @@ import { createScope, createTimeline, stagger } from 'animejs'
 
 import { motionTokens } from '@/lib/motion/tokens'
 
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 /**
  * Layar pembuka — marka “r tunas” digambar garis demi garis (anime.js
  * timeline): goresan huruf r ditarik dari pangkal batang melewati bahu,
@@ -150,11 +150,11 @@ export function Splash({ onDone }: { onDone: () => void }) {
         </g>
       </svg>
 
-      {/* Wordmark — momen editorial serif (Playfair) pada ukuran KPI
+      {/* Wordmark — momen editorial display (Nunito Black) pada ukuran KPI
           terbesar aplikasi: marka “rutina.” adalah momen brand terbesar. */}
       <h1
         ref={titleRef}
-        className={`${playfair.className} mt-7 text-kpi-hero font-semibold tracking-tight`}
+        className={`${editorialFont.className} mt-7 text-kpi-hero font-black tracking-tight`}
         aria-label="rutina"
       >
         {'rutina.'.split('').map((c, i) => (
@@ -180,7 +180,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
       {/* v2.49 (audit): hormati safe-area — tanpa ini teks duduk di zona
           home-indicator perangkat berponi selama 2,6 dtk splash. */}
       <p className="absolute bottom-[calc(2rem+env(safe-area-inset-bottom))] text-chart-label font-bold uppercase tracking-[0.28em] text-primary-foreground/50">
-        Earth Tone Edition
+        Warm Clay Edition
       </p>
     </m.div>
   )

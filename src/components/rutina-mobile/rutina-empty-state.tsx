@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 
 /**
  * RutinaEmptyState — tampilan standar ketika belum ada data.
@@ -44,7 +44,7 @@ export function RutinaEmptyState({
       <p
         className={cn(
           'font-semibold text-content-primary text-lead',
-          playfair.className,
+          editorialFont.className,
         )}
       >
         {title}

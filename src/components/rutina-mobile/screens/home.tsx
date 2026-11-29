@@ -36,7 +36,7 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
 import { Counter } from '../counter'
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import { TaskRow } from '../task-row'
 import { MissionTrail } from '../mission-trail'
 import { GardenTree } from '../garden-tree'
@@ -103,7 +103,7 @@ function getClientDateBadge(): string {
     .toUpperCase()
 }
 
-/** Sapaan Playfair — v3.1 mock Make: satu sapaan tenang "Selamat
+/** Sapaan editorial Nunito — v4.0 Warm Clay: satu sapaan hangat "Selamat
  *  datang kembali." (mock menambahkan nama pengguna; Rutina belum
  *  menyimpan nama sehingga sapaan generik — bentuk & rasa tetap sama). */
 function getClientGreeting(): string {
@@ -781,7 +781,7 @@ export default function HomeScreen() {
             text={greeting}
             visitKey="home-greeting"
             hold={!shellRevealed}
-            className={`${playfair.className} mt-2.5 text-balance text-fluid-editorial font-semibold leading-tight tracking-tight text-content-primary`}
+            className={`${editorialFont.className} mt-2.5 text-balance text-fluid-editorial font-semibold leading-tight tracking-tight text-content-primary`}
           />
         </m.header>
       </div>
@@ -899,7 +899,7 @@ export default function HomeScreen() {
                     The Daily Edition · Rutina
                   </p>
                   <h2
-                    className={`${playfair.className} mt-2.5 text-balance text-fluid-title font-semibold leading-[1.08] tracking-tight text-content-primary`}
+                    className={`${editorialFont.className} mt-2.5 text-balance text-fluid-title font-semibold leading-[1.08] tracking-tight text-content-primary`}
                   >
                     Hidup bukan perlombaan.{' '}
                     <em className="text-sage-deep">Nikmati ritmenya.</em>
@@ -941,7 +941,7 @@ export default function HomeScreen() {
                   Hari ini, kamu
                 </p>
                 <h3
-                  className={`${playfair.className} mt-1 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
+                  className={`${editorialFont.className} mt-1 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
                 >
                   Sudah melangkah sejauh ini.
                 </h3>
@@ -1622,7 +1622,7 @@ export default function HomeScreen() {
                 A moment for yourself
               </p>
               <h3
-                className={`${playfair.className} mt-1 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
+                className={`${editorialFont.className} mt-1 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
               >
                 Bagaimana perasaanmu?
               </h3>
@@ -1704,7 +1704,7 @@ export default function HomeScreen() {
               Dear me,
             </p>
             <p
-              className={`${playfair.className} mt-0.5 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
+              className={`${editorialFont.className} mt-0.5 text-lg font-semibold leading-snug tracking-tight text-content-primary`}
             >
               Hari ini layak dicatat.
             </p>
@@ -1836,7 +1836,7 @@ export default function HomeScreen() {
                 transition={motionTokens.preset.cardReveal}
               >
                 <p
-                  className={`${playfair.className} mt-4 text-balance text-lead italic leading-relaxed text-content-inverse`}
+                  className={`${editorialFont.className} mt-4 text-balance text-lead italic leading-relaxed text-content-inverse`}
                 >
                   &ldquo;{quote.text}&rdquo;
                 </p>

@@ -120,7 +120,7 @@ import { RutinaSectionHeader } from '../rutina-section-header'
 import { RutinaBentoGrid, RutinaBentoItem } from '../rutina-bento'
 import { SmoothScrollArea } from '../smooth-scroll-area'
 import { WordReveal } from '../word-reveal'
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import { MotionCard } from '../rutina-motion-card'
 
 /* ===== Konstanta gerak =====
@@ -3056,7 +3056,7 @@ export default function KeuanganScreen() {
           className="mt-1.5 text-balance text-fluid-editorial font-bold leading-tight tracking-tight"
         />
         <p
-          className={`${playfair.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-finance-strong`}
+          className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-finance-strong`}
         >
           Uang terarah. Pikiran lapang.
         </p>

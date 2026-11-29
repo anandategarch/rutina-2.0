@@ -75,7 +75,7 @@ import { WordReveal } from '../word-reveal'
 import { MotionCard } from '../rutina-motion-card'
 import { slideInRow, staggerRows } from '@/lib/motion/variants'
 import { barFill } from '@/lib/motion/transitions'
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import { motionTokens } from '@/lib/motion/tokens'
 import { useFirstVisit } from '@/lib/motion/first-visit'
 import { SyncStatusCard } from '../sync-status-card'
@@ -690,10 +690,10 @@ export default function ProfileScreen() {
           text="Profil"
           visitKey="profil-title"
           suffix={<span className="text-module-accent">.</span>}
-          className={`${playfair.className} mt-1.5 text-balance text-fluid-editorial font-semibold leading-none tracking-tight text-content-primary`}
+          className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial font-semibold leading-none tracking-tight text-content-primary`}
         />
         <p
-          className={`${playfair.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-profil-strong`}
+          className={`${editorialFont.className} mt-1.5 text-lg font-semibold italic leading-snug tracking-tight text-module-profil-strong`}
         >
           Bukan versi sempurna — versi yang paling kamu.
         </p>
@@ -956,7 +956,7 @@ export default function ProfileScreen() {
           ) : identityText !== '' ? (
             <figure className="relative mx-auto mt-3 max-w-[520px] px-2 text-center">
               <blockquote
-                className={`${playfair.className} text-lead font-medium italic leading-relaxed text-hero-content`}
+                className={`${editorialFont.className} text-lead font-medium italic leading-relaxed text-hero-content`}
               >
                 &ldquo;{identityText}&rdquo;
               </blockquote>
@@ -967,7 +967,7 @@ export default function ProfileScreen() {
           ) : (
             <div className="mt-3 text-center">
               <p
-                className={`${playfair.className} mx-auto max-w-[520px] text-section-lg font-medium italic leading-relaxed text-hero-content-muted`}
+                className={`${editorialFont.className} mx-auto max-w-[520px] text-section-lg font-medium italic leading-relaxed text-hero-content-muted`}
               >
                 Siapa yang ingin kamu jadi lewat kebiasaan ini?
               </p>

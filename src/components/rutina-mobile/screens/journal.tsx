@@ -11,7 +11,7 @@ import { journalCard, journalList } from '@/lib/motion/variants'
 import { useFirstVisit } from '@/lib/motion/first-visit'
 import { motionTokens } from '@/lib/motion/tokens'
 
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import { MOOD_DOT, countWords, isDraftNote, liveMoodCounts, noteFirstLine, useJournalUi } from '../journal-ui'
 import {
   FOLDERS,
@@ -1266,7 +1266,7 @@ function NoteCard({
       <div className="pointer-events-none relative z-10">
         <div className="flex items-start justify-between gap-1">
           <h3
-            className={`${playfair.className} line-clamp-2 min-w-0 flex-1 text-section font-semibold leading-snug text-content-primary`}
+            className={`${editorialFont.className} line-clamp-2 min-w-0 flex-1 text-section font-semibold leading-snug text-content-primary`}
           >
             {note.title !== '' ? (
               note.title

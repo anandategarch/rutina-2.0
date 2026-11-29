@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { motionTokens } from '@/lib/motion/tokens'
 
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { CssLab } from './css-lab'
 import { RutinaCard } from './rutina-card'
 import { HABIT_CATS, HABIT_CAT_COLORS } from './store'
@@ -130,7 +130,7 @@ function BoardSection({
         </span>
         <div>
           <h2
-            className={`${playfair.className} text-[20px] font-semibold leading-tight tracking-tight`}
+            className={`${editorialFont.className} text-[20px] font-semibold leading-tight tracking-tight`}
           >
             {title}
           </h2>
@@ -276,7 +276,7 @@ export function DesignBoard({
                   Spesifikasi visual · v2.0
                 </p>
                 <h1
-                  className={`${playfair.className} mt-1 text-[26px] font-semibold leading-none tracking-tight text-content-primary`}
+                  className={`${editorialFont.className} mt-1 text-[26px] font-semibold leading-none tracking-tight text-content-primary`}
                 >
                   Papan Sistem Desain
                 </h1>
@@ -373,25 +373,25 @@ export function DesignBoard({
             <BoardSection
               index="03"
               title="Tipografi"
-              desc="Playfair Display untuk suara editorial; Geist untuk teks fungsional. Skala fluid berbasis container (cqi)."
+              desc="Nunito untuk display & suara editorial; DM Sans untuk teks operasional. Skala fluid berbasis container (cqi)."
             >
               <div className="space-y-3">
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Display · Playfair · text-fluid-hero
+                    Display · Nunito · text-fluid-hero
                   </p>
                   <p
-                    className={`${playfair.className} text-fluid-hero mt-1 font-semibold text-content-primary`}
+                    className={`${editorialFont.className} text-fluid-hero mt-1 font-semibold text-content-primary`}
                   >
                     Rutina.
                   </p>
                 </RutinaCard>
                 <RutinaCard radius="lg">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-muted">
-                    Judul · Playfair · text-fluid-title
+                    Judul · Nunito · text-fluid-title
                   </p>
                   <p
-                    className={`${playfair.className} text-fluid-title mt-1 font-semibold text-content-primary`}
+                    className={`${editorialFont.className} text-fluid-title mt-1 font-semibold text-content-primary`}
                   >
                     Jurnal &amp; Refleksi
                   </p>

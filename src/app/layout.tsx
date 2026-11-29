@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist_Mono } from "next/font/google";
+import { editorialFont } from "@/components/rutina-mobile/serif";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/* Tipografi v4.0 "Warm Clay Play" (pedoman skill UI UX Pro Max,
+   typography.csv #71 "Claymorphism Mobile"):
+   · DM Sans  — body operasional (geometris, bersih) → --font-dm-sans
+   · Nunito   — display/judul (terminal bulat) → --font-nunito, diimpor
+                dari serif.ts sebagai instance bersama (editorialFont)
+   · Geist Mono — angka teknis → --font-geist-mono */
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -17,17 +25,18 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Rutina — Kebiasaan, Jurnal & Petualangan XP",
   description:
-    "Rutina 2.0: aplikasi kebiasaan utuh dengan dasbor bento, misi berhadiah XP, jurnal editorial, dan statistik gamified — dalam palet earth tone yang hangat.",
+    "Rutina 2.0: aplikasi kebiasaan utuh dengan dasbor bento, misi berhadiah XP, jurnal hangat, dan statistik gamified — dalam palet clay hangat yang ceria.",
   keywords: [
     "Rutina",
     "aplikasi mobile",
     "habit tracker",
     "kebiasaan",
     "jurnal",
-    "earth tone",
-    "matcha green",
+    "claymorphism",
+    "warm clay",
+    "amber",
     "bento grid",
-    "tipografi editorial",
+    "tipografi bulat",
     "mood tracker",
     "statistik kebiasaan",
     "XP",
@@ -51,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rutina — Kebiasaan, Jurnal & Petualangan XP",
     description:
-      "Rutinitas harian, jurnal masonry, dan statistik mingguan dalam palet earth tone yang hangat.",
+      "Rutinitas harian, jurnal hangat, dan statistik mingguan dalam palet clay hangat yang ceria.",
     siteName: "Rutina",
     type: "website",
   },
@@ -65,8 +74,8 @@ export const viewport: Viewport = {
      (interactive-widget) — panduan modern web. */
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F3EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#231F1E" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFBEB" },
+    { media: "(prefers-color-scheme: dark)", color: "#1A120B" },
   ],
 };
 
@@ -78,7 +87,7 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${dmSans.variable} ${editorialFont.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"

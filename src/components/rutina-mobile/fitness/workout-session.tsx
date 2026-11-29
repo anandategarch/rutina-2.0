@@ -30,7 +30,7 @@ import { Progress } from '@/components/ui/progress'
 import { motionTokens } from '@/lib/motion/tokens'
 import { fade, sheetSpring } from '@/lib/motion/transitions'
 import { CONTENT_W } from '../layout-widths'
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import { useFocusTrap } from '../use-focus-trap'
 import { useEscapeLayer } from '../overlay-escape'
 import { useAnimePop } from '../anime-kit'
@@ -945,7 +945,7 @@ function SessionView({
                 dari {ex.targetSets}
               </p>
               <h2
-                className={`${playfair.className} mt-1.5 text-balance text-kpi-lg font-semibold leading-[1.05] tracking-tight text-hero-content`}
+                className={`${editorialFont.className} mt-1.5 text-balance text-kpi-lg font-semibold leading-[1.05] tracking-tight text-hero-content`}
               >
                 {ex.name}
               </h2>

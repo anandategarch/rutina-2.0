@@ -7,7 +7,7 @@ import { Bell, CheckCircle2, Sparkles } from 'lucide-react'
 
 import { motionTokens } from '@/lib/motion/tokens'
 
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import {
   habitsOn,
   isDoneOn,
@@ -130,7 +130,7 @@ export function DesktopTopbar() {
                   Pengingat harian
                 </p>
                 <p
-                  className={`${playfair.className} mt-1 text-section-lg font-bold leading-snug text-content-primary`}
+                  className={`${editorialFont.className} mt-1 text-section-lg font-bold leading-snug text-content-primary`}
                 >
                   {allDone
                     ? 'Hari ini sudah lengkap.'

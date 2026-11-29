@@ -42,7 +42,7 @@ import { cn } from '@/lib/utils'
 
 import { useCheckInSheet } from './checkin-sheet'
 import { formatIDR } from './finance/utils'
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { useFocusTrap } from './use-focus-trap'
 import { useEscapeLayer } from './overlay-escape'
 import {
@@ -485,7 +485,7 @@ export function QuickActionHub() {
                   apa?" + tombol tutup lingkaran di kanan atas. */}
               <div className="flex items-start justify-between gap-3 px-5 pb-1 pt-4 sm:px-6 sm:pt-5">
                 <h2
-                  className={`${playfair.className} text-2xl font-bold leading-tight tracking-tight text-content-primary`}
+                  className={`${editorialFont.className} text-2xl font-bold leading-tight tracking-tight text-content-primary`}
                 >
                   Mau mencatat apa?
                 </h2>

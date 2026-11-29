@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { motionTokens } from '@/lib/motion/tokens'
 
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { RutinaEmptyState } from './rutina-empty-state'
 import { CONTENT_W } from './layout-widths'
 import { useFocusTrap } from './use-focus-trap'
@@ -580,7 +580,7 @@ export function CssLab({ open, onClose }: { open: boolean; onClose: () => void }
                     Lab efek · CSS murni
                   </p>
                   <h1
-                    className={`${playfair.className} mt-1 text-[26px] font-semibold leading-none tracking-tight text-content-primary`}
+                    className={`${editorialFont.className} mt-1 text-[26px] font-semibold leading-none tracking-tight text-content-primary`}
                   >
                     CSS Lab
                   </h1>

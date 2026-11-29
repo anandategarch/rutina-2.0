@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { playfair } from './serif'
+import { editorialFont } from './serif'
 import { formatIDR } from './finance/utils'
 import { useFirstVisit } from '@/lib/motion/first-visit'
 import { motionTokens } from '@/lib/motion/tokens'
@@ -208,7 +208,7 @@ export function DailyHighlightCard({
             Sorotan Hari Ini
           </p>
           <h2
-            className={`${playfair.className} mt-1 text-balance text-base font-semibold leading-snug tracking-tight text-content-primary`}
+            className={`${editorialFont.className} mt-1 text-balance text-base font-semibold leading-snug tracking-tight text-content-primary`}
           >
             {hl.title}
           </h2>

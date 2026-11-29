@@ -69,7 +69,7 @@ import { RutinaSectionHeader } from '../rutina-section-header'
 import { SmoothScrollArea } from '../smooth-scroll-area'
 import { WordReveal } from '../word-reveal'
 import { MotionCard } from '../rutina-motion-card'
-import { playfair } from '../serif'
+import { editorialFont } from '../serif'
 import {
   HABIT_CATS,
   HABIT_CAT_COLORS,
@@ -1484,7 +1484,7 @@ export default function KebiasaanScreen() {
       >
         <div className="flex flex-col gap-4 @[34rem]:flex-row @[34rem]:items-end @[34rem]:justify-between @[34rem]:gap-7">
           <div className="min-w-0">
-            {/* Eyebrow & judul editorial — Playfair Display sebagai aksen
+            {/* Eyebrow & judul editorial — Nunito sebagai aksen
                 botanical (Tipografi System v1: satu-satunya serif di luar
                 sapaan Beranda; nama kebiasaan & kontrol tetap Geist Sans
                 demi kecepatan). */}
@@ -1499,7 +1499,7 @@ export default function KebiasaanScreen() {
               as="h1"
               text={gardenHeadline}
               visitKey="kebiasaan-title"
-              className={`${playfair.className} mt-1.5 text-balance text-fluid-editorial font-semibold leading-tight tracking-tight text-content-primary`}
+              className={`${editorialFont.className} mt-1.5 text-balance text-fluid-editorial font-semibold leading-tight tracking-tight text-content-primary`}
             />
             <p className="mt-2 text-body font-medium tabular-nums text-content-muted">
               {activeHabits.length} kebiasaan aktif · {tendedCount} dirawat
