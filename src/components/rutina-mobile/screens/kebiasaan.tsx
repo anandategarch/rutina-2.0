@@ -65,6 +65,7 @@ import { HabitComparisonMatrix } from '../habit-comparison-matrix'
 import { PlantGlyph } from '../plant-glyph'
 import { RutinaEmptyState } from '../rutina-empty-state'
 import { RutinaMetric } from '../rutina-metric'
+import { MiniBars } from '../chart-kit'
 import { RutinaSectionHeader } from '../rutina-section-header'
 import { SmoothScrollArea } from '../smooth-scroll-area'
 import { WordReveal } from '../word-reveal'
@@ -1212,6 +1213,22 @@ export default function KebiasaanScreen() {
       }).length,
     [activeHabits, completions, today],
   )
+  /* v6.2 (angka jadi grafik): jumlah kebiasaan "dirawat" (pct ≥ ambang)
+     per pekan — 4 pekan terakhir, urut lama→kini (pekan berjalan terakhir,
+     disorot di MiniBars); deret di bawah angka besar hero. Konsisten 100%
+     dengan tendedCount: ambang & fungsi sama, hanya diperluas 4 pekan. */
+  const tendedTrail = useMemo(() => {
+    /* trail[0] = 3 pekan lalu … trail[3] = pekan berjalan.
+       habitWeeklyRates mengembalikan [kini, ..., terlama]. */
+    const trail = [0, 0, 0, 0]
+    for (const h of activeHabits) {
+      const rates = habitWeeklyRates(h, completions, today, 4)
+      rates.forEach((r, i) => {
+        if ((r?.pct ?? 0) >= TENDED_WEEK_PCT) trail[3 - i] += 1
+      })
+    }
+    return trail
+  }, [activeHabits, completions, today])
   /* Headline editorial taman (audit: "Terus tumbuh.") — kontekstual
      mengikuti keadaan kebun pekan ini. */
   /* v3.1 mock Make: headline taman statis editorial; keadaan kebun
@@ -1543,6 +1560,26 @@ export default function KebiasaanScreen() {
             </span>
           )}
         </div>
+
+        {/* v6.2 (angka jadi grafik): jejak perawatan 4 pekan — jumlah
+            kebiasaan "dirawat" per pekan (pct ≥ 80%), pekan berjalan
+            disorot; bar penuh penuh lebar di bawah kepala taman. Hanya
+            saat ada kebiasaan aktif & ada jejak. */}
+        {activeHabits.length > 0 && tendedTrail.some((v) => v > 0) && (
+          <MiniBars
+            data={tendedTrail.map((v, i) => ({
+              value: v,
+              label: i === 3 ? 'Pekan ini' : `P${i + 1}`,
+            }))}
+            highlightIndex={3}
+            height={36}
+            labelEvery={1}
+            label={`Kebiasaan dirawat per pekan, 4 pekan terakhir: ${tendedTrail
+              .map((v, i) => `${i === 3 ? 'pekan ini' : `${3 - i} pekan lalu`} ${v}`)
+              .join(', ')}`}
+            className="mt-4"
+          />
+        )}
       </m.header>
 
       {hasNoHabits ? (

@@ -5,6 +5,28 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [6.2] — "Angka jadi Grafik": seluruh angka informasi ditemani visual
+
+Gelombang visualisasi data menyeluruh dipandu katalog chart skill UI UX
+Pro Max (`charts.csv`): sparkline untuk metrik inline ("compact trend
+indication"), bar untuk komparasi antar-hari/pekan/bulan, gauge untuk KPI
+tunggal (L9 "Single KPI per gauge"), stack bar untuk komposisi. Prinsip
+a11y dipertahankan: angka persis tetap dibawa label/caption; setiap grafik
+punya `role="img"` + aria-label rangkuman Bahasa Indonesia; tanpa
+warna-sebagai-satu-satunya-pengkode (petak/arah/label pendamping).
+
+| Perubahan | Rincian |
+|---|---|
+| **Fondasi** | `RutinaMetric.spark` — prop deret tren yang menggambar Sparkline chart-kit (28px) di bawah caption; dipakai trio "Bugar & Tubuh" Statistik (sesi/menit/kardio, 30 hari). |
+| **Beranda** | Rekap Pekan: 4 chip streak/latihan/XP/kas naik kelas jadi kisi mini-stat ber-sparkline harian (kas semantik hijau/merah clay). Hero: "Jejak misi 14 hari" MiniBars kepatuhan sadar-jadwal (bar hari ini disorot). Insight "Saldo bersih": sparkline arus kas 7 hari. Kartu Keuangan: trio Keluar/Masuk/Saldo masing-masing ber-sparkline 7 hari. |
+| **Bugar** | `weekDaily` deret harian Senin–Minggu dari workouts (satu sumber dengan agregat): rel hero sesi/tonase ber-sparkline, hari aktif ber-petak 7 hari (data biner), baris mode lari/badminton/barbel ber-sparkline, "≈N kkal" ber-MiniBars (hari ini disorot). Skor kesiapan "N/100" jadi ProgressRing 56px — semantik siap ≥70 hijau / cukup ≥45 amber / rendah merah. |
+| **Statistik** | Hero "Konsistensi 30 hari": sparkline kepatuhan harian (stroke hero-accent di kanvas gelap). |
+| **Keuangan** | Pemicu Arus Kas: sparkline net per ember periode — hidup tanpa membuka lipatan. Vault hero: MiniBars jumlah transaksi 6 bulan (bulan berjalan disorot, hero-accent). Kartu Jatah: sparkline belanja harian 14 hari (kategori teranggarkan). |
+| **Kebiasaan** | Hero taman: MiniBars "kebiasaan dirawat" 4 pekan (pct ≥ 80%, konsisten dengan tendedCount — ambang & fungsi sama). |
+| **Jurnal** | Pemicu Aktivitas Menulis: petak 14 hari (tinggi = jumlah catatan relatif hari teramai; hari ini disorot) — terlihat tanpa membuka lipatan. |
+| **Profil** | Pemicu Data & Penyimpanan: StackBar komposisi kebiasaan/catatan/transaksi (3 warna seri chart). |
+| **Higiene** | Semua deret dihitung dari store yang sama dengan agregatnya (dayCompliance, workouts, txs, byDate, habitWeeklyRates) — tidak ada angka grafik yang bersumber beda dari angka teks. State kosong jujur: grafik hanya digambar bila deretnya hidup. `version` 6.2.0, cache SW `rutina-2.0-v6.2`. |
+
 ## [6.1] — Font self-host `next/font/local`: pulihkan build Vercel
 
 Build produksi Vercel gagal intermiten sejak v6.0 dengan

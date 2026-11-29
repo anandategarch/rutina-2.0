@@ -170,6 +170,17 @@ function WritingActivityCard({
     return n
   }, [byDate, today])
 
+  /* v6.2 (angka jadi grafik): petak menulis 14 hari — jumlah catatan
+     per hari (deret pendamping pemicu aktivitas; intensitas petak =
+     relatif ke hari ter ramai). Sumber byDate yang sama dengan streak. */
+  const writeTrail14 = useMemo(() => {
+    const out: number[] = []
+    for (let i = 13; i >= 0; i--) {
+      out.push(byDate.get(addDaysISO(today, -i)) ?? 0)
+    }
+    return out
+  }, [byDate, today])
+
   /* Volume kata per pekan (review v2.44) — 4 pekan Senin–Minggu,
      pekan berjalan sampai hari ini; kata dihitung dari isi catatan
      ber-tanggal pasti (impor lama tanpa tanggal tidak dikira-kira). */
@@ -276,6 +287,40 @@ function WritingActivityCard({
               <span className="mt-0.5 block truncate text-meta font-medium text-content-muted">
                 {summaryLine}
               </span>
+              {/* v6.2 (angka jadi grafik): petak menulis 14 hari —
+                  intensitas = jumlah catatan relatif hari teramai;
+                  terlihat tanpa membuka lipatan (kalender & sapuan
+                  kata ada di dalam). Hari kosong tetap terbaca
+                  sebagai petak rambut. */}
+              {writeTrail14.some((v) => v > 0) && (
+                <span
+                  className="mt-1.5 flex items-end gap-[3px]"
+                  role="img"
+                  aria-label={`Catatan per hari, 14 hari terakhir: ${writeTrail14
+                    .map((v, i) => `${i === 13 ? 'hari ini' : `${13 - i} hari lalu`} ${v}`)
+                    .join(', ')}`}
+                >
+                  {writeTrail14.map((v, i) => {
+                    const max = Math.max(...writeTrail14, 1)
+                    const h = v === 0 ? 3 : Math.max(4, Math.round((v / max) * 14))
+                    return (
+                      <span
+                        key={i}
+                        aria-hidden="true"
+                        className={
+                          'w-[5px] shrink-0 rounded-full ' +
+                          (i === 13
+                            ? 'bg-module-accent-strong'
+                            : v > 0
+                              ? 'bg-module-accent-strong/60'
+                              : 'bg-content-muted/20')
+                        }
+                        style={{ height: h }}
+                      />
+                    )
+                  })}
+                </span>
+              )}
             </span>
             <ChevronDown
               aria-hidden="true"

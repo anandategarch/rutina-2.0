@@ -67,6 +67,7 @@ import { Switch } from '@/components/ui/switch'
 
 import { MOOD_TONE } from '../journal-ui'
 import { useCheckInSheet } from '../checkin-sheet'
+import { StackBar } from '../chart-kit'
 import { RutinaButton } from '../rutina-button'
 import { RutinaDialog } from '../rutina-dialog'
 import { RutinaSectionHeader } from '../rutina-section-header'
@@ -1221,6 +1222,35 @@ export default function ProfileScreen() {
                   <span className="mt-0.5 block text-meta font-medium tabular-nums text-content-muted">
                     {`${habits.length} kebiasaan · ${notes.length} catatan · ${txs.length} transaksi — milikmu sepenuhnya`}
                   </span>
+                  {/* v6.2 (angka jadi grafik): komposisi data milikmu —
+                      proporsi kebiasaan/katatan/transaksi dalam strip
+                      semantik tiga warna (aksen taman/teal/violet clay);
+                      angka persis tetap di baris meta di atas. */}
+                  {habits.length + notes.length + txs.length > 0 && (
+                    <span className="mt-1.5 block max-w-56">
+                      <StackBar
+                        height={6}
+                        segments={[
+                          {
+                            value: habits.length,
+                            color: 'var(--chart-stroke-2)',
+                            label: 'kebiasaan',
+                          },
+                          {
+                            value: notes.length,
+                            color: 'var(--chart-stroke-3)',
+                            label: 'catatan',
+                          },
+                          {
+                            value: txs.length,
+                            color: 'var(--chart-stroke-5)',
+                            label: 'transaksi',
+                          },
+                        ]}
+                        label={`Komposisi data: ${habits.length} kebiasaan, ${notes.length} catatan, ${txs.length} transaksi`}
+                      />
+                    </span>
+                  )}
                 </span>
                 <ChevronDown
                   aria-hidden="true"
