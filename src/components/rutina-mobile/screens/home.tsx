@@ -828,155 +828,24 @@ export default function HomeScreen() {
         }}
       >
         <RutinaBentoGrid>
-          <RutinaBentoItem span="hero">
-            <section aria-label="Edisi harian" className="h-full">
+          {/* 1 — Briefing harian v7 (MASTER PROMPT §4A): hero motivasi
+              generik ("Hidup bukan perlombaan" + lencana Inggris +
+              ilustrasi) dipensiunkan; diganti SATU kartu briefing berguna
+              — keadaan hari terbaca seketika: cincin progres, misi
+              selesai/sisa, streak & pekan, jejak 14 hari, Level/XP, dan
+              SATU aksi utama menuju agenda. Semua metrik & sumber store
+              dipertahankan persis (dayCompliance, weekMission, xp). */}
+          <RutinaBentoItem span="full">
+            <section aria-label="Briefing hari ini" className="h-full">
               <MotionCard
-                visitKey="home-hero"
-                className="relative h-full overflow-hidden rounded-[var(--layout-hero-radius)] bg-editorial-surface p-6 pb-[7.5rem] shadow-soft @[34rem]:p-7"
+                visitKey="home-briefing"
+                className="h-full rounded-[var(--layout-hero-radius)] border border-border-default bg-surface-primary p-5 shadow-card @[34rem]:p-6"
               >
-                {/* Ilustrasi flat — orang menyiram tanaman (mock Make);
-                    v3.2 (audit paritas mobile/desktop): kini TAMPIL di
-                    ponsel juga — kartu mendapat pita bawah 7,5rem agar
-                    ilustrasi punya ruangnya sendiri di bawah teks, seperti
-                    komposisi mock (teks kiri, seni kanan-bawah). Sebelumnya
-                    `hidden` di bawah @[34rem] membuat hero ponsel kehilangan
-                    seni + lencana — terlihat "beda" vs desktop. */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 220 170"
-                  className="pointer-events-none absolute bottom-0 right-4 h-24 w-32 text-forest opacity-90 @[34rem]:h-40 @[34rem]:w-52 @[44rem]:h-48 @[44rem]:w-64"
-                  fill="none"
-                >
-                  {/* matahari */}
-                  <circle cx="182" cy="30" r="16" className="fill-tan/70" />
-                  {/* busur tanah */}
-                  <path
-                    d="M18 152 C 60 138, 150 138, 204 150"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    opacity="0.5"
-                  />
-                  {/* tanaman bertumbuh */}
-                  <path
-                    d="M96 150 C 96 128, 95 112, 96 96"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M96 122 C 82 118, 74 108, 72 94 C 86 96, 95 106, 96 122 Z"
-                    className="fill-sage-deep/80"
-                  />
-                  <path
-                    d="M96 108 C 110 104, 118 94, 120 80 C 106 82, 97 92, 96 108 Z"
-                    className="fill-sage-deep"
-                  />
-                  <path
-                    d="M96 92 C 88 88, 84 80, 83 70 C 92 72, 97 80, 96 92 Z"
-                    className="fill-sage"
-                  />
-                  {/* orang merawat (siluet flat) */}
-                  <circle cx="46" cy="84" r="11" className="fill-current" />
-                  <path
-                    d="M40 96 C 34 108, 34 126, 38 148 L 54 148 C 56 130, 58 114, 64 102 C 68 94, 60 90, 54 96 Z"
-                    className="fill-current"
-                  />
-                  {/* lengan + penyiram */}
-                  <path
-                    d="M62 106 C 72 110, 80 114, 88 116"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M86 108 L 104 112 L 100 126 L 84 120 Z"
-                    className="fill-current"
-                  />
-                  <path
-                    d="M102 114 L 116 104"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                  {/* tetesan air */}
-                  <path
-                    d="M112 108 C 114 112, 114 114, 112 116 C 110 114, 110 112, 112 108 Z"
-                    className="fill-sky-deep/60"
-                  />
-                  <path
-                    d="M120 102 C 122 106, 122 108, 120 110 C 118 108, 118 106, 120 102 Z"
-                    className="fill-sky-deep/60"
-                  />
-                </svg>
-
-                {/* Lencana putih miring — pesan tenang mock. v3.2: di ponsel
-                    lencana turun ke pita ilustrasi sisi KIRI (seni tetap di
-                    kanan — keduanya tidak pernah bersinggungan, tombol CTA
-                    di atasnya bebas tabrakan); di kontainer lega ia kembali
-                    ke posisi mock asli (pojok kanan-atas). */}
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-3 left-6 rotate-[6deg] rounded-full bg-cream-card px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-forest-ink shadow-soft @[34rem]:bottom-auto @[34rem]:left-auto @[34rem]:right-5 @[34rem]:top-5"
-                >
-                  Grow at your own pace
-                </span>
-
-                <div className="relative z-[1] max-w-[34rem]">
-                  {/* v6.3: kicker "The Daily Edition · Rutina" dipensiunkan —
-                      ban eyebrow di atas heading impeccable; judul bicara
-                      sendiri, suara editorial hidup di em italic. */}
-                  <h2
-                    className={`${editorialFont.className} text-balance text-fluid-title leading-[1.08] tracking-tight text-content-primary`}
-                  >
-                    Hidup bukan perlombaan.{' '}
-                    <em className="text-sage-deep">Nikmati ritmenya.</em>
-                  </h2>
-                  <p className="mt-3 max-w-[26rem] text-body font-medium leading-relaxed text-content-secondary">
-                    Setiap hari adalah edisi barumu — rawat kebiasaan kecil,
-                    catat ceritamu, dan biarkan pertumbuhan datang dari
-                    kesabaran, bukan terburu-buru.
-                  </p>
-                  <m.button
-                    type="button"
-                    whileTap={{ scale: 0.97 }}
-                    transition={motionTokens.spring.snappy}
-                    onClick={() =>
-                      document
-                        .getElementById('agenda-hari-ini')
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                    }
-                    className="interactive mt-5 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-action-primary px-5 text-meta font-bold text-action-primary-fg shadow-soft hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  >
-                    Mulai langkah kecil
-                    <span aria-hidden="true">→</span>
-                  </m.button>
-                </div>
-              </MotionCard>
-            </section>
-          </RutinaBentoItem>
-
-          {/* Kartu progres sage (mock "Hari ini, kamu / Sudah melangkah
-              sejauh ini.") — menampung seluruh metrik hero lama: cincin
-              persen, N-dari-M kebiasaan, streak, misi pekan, Level/XP. */}
-          <RutinaBentoItem span="feature">
-            <section aria-label="Progres hari ini" className="h-full">
-              <MotionCard
-                visitKey="home-progress"
-                className="flex h-full flex-col rounded-2xl bg-module-kebiasaan-soft p-5 shadow-soft"
-              >
-                {/* v6.3: kicker "Hari ini, kamu" dipensiunkan (ban eyebrow
-                    di atas heading impeccable) — judul bicara sendiri. */}
-                <h3
-                  className={`${editorialFont.className} text-lg font-semibold leading-snug tracking-tight text-content-primary`}
-                >
-                  Sudah melangkah sejauh ini.
-                </h3>
-
-                {/* Cincin progres + N-dari-M (mock: ring 50%, "2 dari 4
-                    kebiasaan →"). */}
-                <div className="mt-4 flex items-center gap-4">
-                  <div className="relative h-[74px] w-[74px] shrink-0">
+                {/* Cincin progres + identitas briefing — jawaban pertama:
+                    "bagaimana hariku?". Angka persis tetap di teks (ring
+                    pendamping, bukan satu-satunya pembawa nilai). */}
+                <div className="flex items-center gap-4">
+                  <div className="relative h-[84px] w-[84px] shrink-0">
                     <svg viewBox="0 0 84 84" className="h-full w-full -rotate-90">
                       <circle
                         cx="42"
@@ -984,7 +853,7 @@ export default function HomeScreen() {
                         r="35"
                         fill="none"
                         strokeWidth="8"
-                        className="stroke-forest-ink/12"
+                        className="stroke-forest-ink/10"
                       />
                       <m.circle
                         cx="42"
@@ -1003,12 +872,17 @@ export default function HomeScreen() {
                         transition={{ ...barFill, duration: motionTokens.duration.dramatic }}
                       />
                     </svg>
-                    <span className="absolute inset-0 flex items-center justify-center text-kpi-sm font-bold tabular-nums text-content-primary">
+                    <span className="absolute inset-0 flex items-center justify-center text-kpi font-bold tabular-nums text-content-primary">
                       <Counter to={pct} immediate={!playEntrance} />
-                      <span className="ml-0.5 text-note font-bold text-sage-ink/70">%</span>
+                      <span className="ml-0.5 text-note font-bold text-content-muted">%</span>
                     </span>
                   </div>
                   <div className="min-w-0">
+                    <h2
+                      className={`${editorialFont.className} text-balance text-fluid-title leading-[1.08] tracking-tight text-content-primary`}
+                    >
+                      Briefing hari ini.
+                    </h2>
                     <button
                       type="button"
                       onClick={() =>
@@ -1016,7 +890,7 @@ export default function HomeScreen() {
                           .getElementById('agenda-hari-ini')
                           ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                       }
-                      className="text-left text-body font-bold text-content-primary underline decoration-sage-deep/40 underline-offset-4 transition-colors hover:decoration-sage-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="mt-1.5 text-left text-body font-bold text-content-primary underline decoration-sage-deep/40 underline-offset-4 transition-colors hover:decoration-sage-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       <span className="tabular-nums">
                         {schedDoneToday} dari {scheduledToday}
@@ -1028,7 +902,7 @@ export default function HomeScreen() {
                         'mt-1 text-note font-medium ' +
                         (scheduledToday > 0 && missionRemaining === 0
                           ? 'text-success'
-                          : 'text-sage-ink/70')
+                          : 'text-content-muted')
                       }
                     >
                       {scheduledToday === 0
@@ -1049,8 +923,24 @@ export default function HomeScreen() {
                   </div>
                 </div>
 
-                {/* Rel metrik sekunder — streak & misi pekan (hero lama). */}
-                <div className="mt-auto grid grid-cols-2 gap-2.5 border-t border-forest-ink/10 pt-3.5 text-meta font-semibold text-content-secondary">
+                {/* SATU aksi utama (MASTER PROMPT §4A) — menuju agenda. */}
+                <m.button
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  transition={motionTokens.spring.snappy}
+                  onClick={() =>
+                    document
+                      .getElementById('agenda-hari-ini')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="interactive mt-4 inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-action-primary px-5 text-meta font-bold text-action-primary-fg shadow-soft hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  Lanjut agenda hari ini
+                  <span aria-hidden="true">→</span>
+                </m.button>
+
+                {/* Rel metrik sekunder — streak & misi pekan. */}
+                <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-border-default pt-3.5 text-meta font-semibold text-content-secondary">
                   <span className="flex items-center gap-1.5">
                     <m.span
                       aria-hidden="true"
@@ -1077,7 +967,7 @@ export default function HomeScreen() {
                 {/* Jejak misi 14 hari (v6.2 angka jadi grafik — skill
                     charts.csv: bar untuk komparasi antar-hari; bar hari
                     ini disorot). Misi = kepatuhan sadar-jadwal per hari
-                    (dayCompliance), sumber yang sama dengan hero; hanya
+                    (dayCompliance), sumber yang sama dengan cincin; hanya
                     digambar bila ada jejak sama sekali. */}
                 {missionTrail14.some((v) => v > 0) && (
                   <MiniBars
@@ -1098,8 +988,8 @@ export default function HomeScreen() {
                   />
                 )}
 
-                {/* Strip Level + XP (hero lama) — tetap satu baris tenang. */}
-                <div className="mt-3 border-t border-forest-ink/10 pt-3">
+                {/* Strip Level + XP — tetap satu baris tenang. */}
+                <div className="mt-3 border-t border-border-default pt-3">
                   <div className="flex items-center justify-between gap-2.5">
                     <span className="flex items-center gap-1.5 text-meta font-semibold text-content-secondary">
                       <Zap aria-hidden="true" className="h-3.5 w-3.5 text-sage-ink" strokeWidth={2.2} />
