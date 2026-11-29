@@ -1001,16 +1001,11 @@ export default function StatsScreen() {
            padding tetap seperti aslinya. */
         contentClassName="px-4 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] text-content-primary"
       >
-        {/* Kepala halaman — v6: Nunito ExtraBold text-fluid-editorial;
+        {/* Kepala halaman — Nunito Bold text-fluid-editorial (v7 calm);
             disiplin angka tabular di seluruh layar. */}
         <header>
-          <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
-            />
-            Observatorium data
-          </p>
+          {/* v7: kicker "Observatorium data" dipensiunkan (impeccable:
+              kicker-above-heading); judul & subserif membawa identitas. */}
           <WordReveal
             as="h1"
             text="Statistik"

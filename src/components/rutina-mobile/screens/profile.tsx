@@ -679,13 +679,9 @@ export default function ProfileScreen() {
         Kembali
       </m.button>
 
-      {/* Header editorial — eyebrow memakai aksen Cocoa Gold (identitas
-          kamar preferensi). */}
+      {/* Header editorial (v7: kicker "Akun & preferensi" dipensiunkan —
+          ban kicker-above-heading impeccable; judul membawa identitas). */}
       <header className="mt-2">
-        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em] text-module-accent-strong">
-          <Leaf className="h-3.5 w-3.5 text-module-accent-strong" />
-          Akun &amp; preferensi
-        </p>
         <WordReveal
           as="h1"
           text="Profil"
