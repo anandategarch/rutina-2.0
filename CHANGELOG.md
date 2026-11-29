@@ -5,6 +5,24 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [6.1] — Font self-host `next/font/local`: pulihkan build Vercel
+
+Build produksi Vercel gagal intermiten sejak v6.0 dengan
+`Error while looking up import map: next/font/google queries have exactly
+one entry` (jejak `nunito_*.module.css`). Akar masalah **bukan** kode
+aplikasi, melainkan bug upstream **vercel/next.js#99114**: Google Fonts
+kadang (±1–2% respons css2) mengembalikan URL font **tanpa ekstensi**
+(`/l/font?kit=…&skey=…`) yang tidak bisa diparse replacer font Turbopack
+di Next 16.1.3 — perbaikannya masih PR terbuka, belum dirilis. Build
+lokal selamat karena respons "baik" (URL `/s/…/*.woff2`) adalah mayoritas;
+Vercel kena respons "buruk".
+
+| Perubahan | Rincian |
+|---|---|
+| **Nunito, DM Sans, Geist Mono → self-host** | `serif.ts` & `layout.tsx` bermigrasi `next/font/google` → **`next/font/local`** dengan berkas woff2 di `src/fonts/` (5 berkas, subset latin — paritas `subsets:['latin']`). Build jadi **deterministik**: tanpa jaringan ke Google Fonts saat build, tanpa flake, tanpa rate-limit. Variabel CSS (`--font-nunito`, `--font-dm-sans`, `--font-geist-mono`) TIDAK berubah — globals.css & seluruh konsumen tak tersentuh. |
+| **Font variabel, bukan per-weight** | Google menyajikan Nunito & DM Sans sebagai font VARIABEL — satu berkas per gaya menjangkau seluruh rentang weight (Nunito 200–1000, DM Sans 100–1000, Geist Mono 100–900). Deklarasi rentang membuat tiap weight dirender sebagai instance asli font variabel. Bonus: **preload 17 → 5 berkas** (~440 KB → ~180 KB). |
+| **Skrip `scripts/fetch-fonts.py`** | Dokumentasi hidup asal-usul berkas: ambil css2 (UA Chrome), pilih blok latin, validasi magic bytes `wOF2`, otomatis ulangi bila kena respons flaky `/l/font`. `adjustFontFallback: 'Arial'` dipertahankan untuk fallback bermetrik. |
+
 ## [6.0] — Redesain Total: "Sunrise Clay" (pedoman skill UI UX Pro Max penuh)
 
 Gelombang redesain TOTAL kedua beruntun — v5 "Bento Sunrise" diberi jiwa

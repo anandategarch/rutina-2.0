@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import {
   bodyFont,
   editorialFont,
@@ -14,10 +14,21 @@ import { Toaster } from "@/components/ui/sonner";
    · Nunito 600–900 — DISPLAY (editorialFont → --font-nunito);
      heading selalu ≥700, identitas 800.
    · DM Sans 400–700 — BODY (bodyFont → --font-dm-sans).
-   · Geist Mono — angka teknis → --font-geist-mono */
-const geistMono = Geist_Mono({
+   · Geist Mono — angka teknis → --font-geist-mono.
+   Semua font SELF-HOST via next/font/local (berkas di src/fonts/, hasil
+   scripts/fetch-fonts.py) — memutus ketergantungan jaringan ke Google
+   Fonts saat build & menghindari flake replacer Turbopack
+   (vercel/next.js#99114, "queries have exactly one entry"). */
+const geistMono = localFont({
+  src: [
+    {
+      path: "../fonts/geist-mono-var-normal.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
