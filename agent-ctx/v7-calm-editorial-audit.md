@@ -111,3 +111,24 @@ struktur presentasi saja). `bun test` 156 pass adalah gerbang tiap tahap.
 
 Setiap tahap: `bun run verify` + `bun run build` + inspeksi browser
 (mobile 390 & desktop 1440, terang & gelap) → commit → push.
+
+## 5. Status akhir — SEMUA TAHAP SELESAI (v7.0.0)
+
+| Tahap | Commit | Isi |
+|---|---|---|
+| 1 | `94a729c` | Audit + baseline (matriks gap §3) |
+| 2 | `11e08fa` | Fondasi Calm Editorial Utility (token, komponen, MASTER.md/tokens.css v7, branding) |
+| 3 | `454403d` | Shell & navigasi (halo FAB, bayangan hub) |
+| 4 | `a6e24dc` | Beranda — Briefing hari ini (§4A) |
+| 5 | `6ec5aff` | Kebiasaan + Bugar (kicker, hero putih) |
+| 6 | `bee24ab` | Keuangan + Jurnal (kicker, "Halaman hidupmu.") |
+| 7 | `58911ad` | Statistik + Profil (kicker) |
+| 8 | `b26cb7c` | Forms & overlays (13 CTA) + QA akhir |
+
+Gerbang akhir: `tsc` 0 · `eslint` 0 · 156 test pass · build hijau ·
+browser 7 tab terang + dark mode + desktop 1440 terang/gelap tanpa
+error console; interaksi nav/hub/sheet-transaksi/kembali terverifikasi.
+
+Sisa opsional (tidak menghalangi rilis v7): normalisasi tombol pil
+minor di empty-state inline per layar; penerapan briefing grammar pada
+desktop ContextRail; audit lanjutan copy Inggris di teks sekunder.
