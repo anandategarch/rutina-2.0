@@ -1305,12 +1305,11 @@ function NoteCard({
       /* Tanpa whileTap pada article: Motion menyuntikkan tabindex pada
          elemen non-interaktif — umpan balik ketuk hidup di tombol buka. */
       /* v2.61: baris kertas — tanpa bingkai/bayangan sendiri (permukaan
-         & pembatas hairline datang dari daftar); sematan ditandai sorot
-         emas tipis di sisi kiri baris (subtil, bukan blok). */
-      className={
-        'relative px-3.5 py-3.5 transition-colors duration-200 hover:bg-surface-sunken/40 ' +
-        (note.pinned ? 'shadow-[inset_3px_0_0_0_var(--palette-gold)]' : '')
-      }
+         & pembatas hairline datang dari daftar). v6.3 (impeccable,
+         ban side-stripe): sematan tak lagi garis emas 3px di sisi kiri
+         (strip satu sisi) — kini pil "Disematkan" di baris chip, satu
+         bahasa dengan pil Draf. */
+      className="relative px-3.5 py-3.5 transition-colors duration-200 hover:bg-surface-sunken/40 "
     >
       {/* A11Y: tombol "baca catatan" absolut inset-0 (z-0) di bawah konten;
           tombol aksi relative z-10 — dua kontrol bersaudara tanpa tombol
@@ -1379,6 +1378,12 @@ function NoteCard({
           <span className="rounded-full bg-secondary px-2 py-0.5 text-chart-label font-semibold uppercase tracking-[0.1em] text-content-secondary">
             {FOLDER_SHORT[note.folder]}
           </span>
+          {note.pinned && (
+            <span className="flex items-center gap-1 rounded-full bg-gold/25 px-2 py-0.5 text-chart-label font-semibold uppercase tracking-[0.1em] text-warning">
+              <Pin className="h-3 w-3" aria-hidden="true" />
+              Disematkan
+            </span>
+          )}
           {draft && (
             <span className="flex items-center gap-1 rounded-full bg-module-accent-soft px-2 py-0.5 text-chart-label font-semibold uppercase tracking-[0.1em] text-module-accent-strong">
               <PenLine className="h-3 w-3" aria-hidden="true" />

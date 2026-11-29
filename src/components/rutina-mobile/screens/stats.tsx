@@ -1592,7 +1592,7 @@ export default function StatsScreen() {
                     <button
                       type="button"
                       aria-label={`Laporan bulanan ${monthLabel(viewYm)}${monthReport.hasActivity ? `, konsistensi ${monthReport.pct} persen` : ''} — buka untuk detail`}
-                      className="interactive group flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface-primary p-3.5 text-left shadow-soft transition-colors hover:bg-surface-sunken/60"
+                      className="interactive group flex w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-secondary/70 p-3.5 text-left transition-colors hover:bg-surface-sunken/60"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-content-secondary">
                         <CalendarDays aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />

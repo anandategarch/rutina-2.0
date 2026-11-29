@@ -1357,7 +1357,7 @@ export default function ProfileScreen() {
                 setExportOpen(false)
                 downloadJsonBackup()
               }}
-              className="interactive flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface-primary px-4 py-3 text-left hover:bg-surface-sunken"
+              className="interactive flex w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-secondary/70 px-4 py-3 text-left hover:bg-surface-sunken"
             >
               <span
                 aria-hidden="true"
@@ -1380,7 +1380,7 @@ export default function ProfileScreen() {
                 setExportOpen(false)
                 downloadCsv()
               }}
-              className="interactive flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface-primary px-4 py-3 text-left hover:bg-surface-sunken"
+              className="interactive flex w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-secondary/70 px-4 py-3 text-left hover:bg-surface-sunken"
             >
               <span
                 aria-hidden="true"
