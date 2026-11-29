@@ -81,6 +81,7 @@ import {
   type Wallet as FinWallet,
 } from '../store'
 import { FinChart } from '../finance/fin-chart'
+import { MiniBars, Sparkline } from '../chart-kit'
 import { BudgetRunway } from '../visualizations/finance/budget-runway'
 import { ChartSrSummary } from '../visualizations/shared/chart-frame'
 import { useSvgId } from '../visualizations/shared/svg-id'
@@ -1390,6 +1391,7 @@ function SaldoCard({
   saldo,
   txCount,
   walletCount,
+  txMonths,
   delta,
   deltaSuffix,
   spark,
@@ -1401,6 +1403,9 @@ function SaldoCard({
   txCount: number
   /** Jumlah dompet aktif — data nyata (mengganti nama pemegang karangan). */
   walletCount: number
+  /** v6.2 (angka jadi grafik): jumlah transaksi per bulan — 6 bulan
+   *  terakhir (bulan berjalan terakhir); kosong = tanpa MiniBars. */
+  txMonths?: { label: string; count: number }[]
   /** Perubahan net arus kas vs periode sebelumnya — null bila tak berlaku. */
   delta: number | null
   deltaSuffix: string | null
@@ -1688,7 +1693,10 @@ function SaldoCard({
 
       {/* Transaksi bulan ini + jumlah dompet — data NYATA (v2.45 audit:
           "ANANDA" adalah nama pemegang karangan — tidak ada isian nama
-          di mana pun; pengganti yang jujur & tetap informatif). */}
+          di mana pun; pengganti yang jujur & tetap informatif).
+          v6.2 (angka jadi grafik): MiniBars jumlah transaksi 6 bulan —
+          bar terakhir (bulan berjalan) disorot; angka bulan ini tetap
+          terbaca di kepala. Warna mengikuti permukaan hero gelap. */}
       <div className="relative z-10 mt-4 flex items-end justify-between gap-3">
         <div>
           <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-hero-content-muted">
@@ -1707,6 +1715,19 @@ function SaldoCard({
           </p>
         </div>
       </div>
+      {txMonths && txMonths.some((tm) => tm.count > 0) && (
+        <MiniBars
+          data={txMonths.map((tm) => ({ value: tm.count, label: tm.label }))}
+          highlightIndex={txMonths.length - 1}
+          height={34}
+          labelEvery={2}
+          color="var(--hero-accent)"
+          label={`Jumlah transaksi per bulan: ${txMonths
+            .map((tm) => `${tm.label} ${tm.count}`)
+            .join(', ')}`}
+          className="relative z-10 mt-3"
+        />
+      )}
     </m.div>
   )
 }
@@ -2771,6 +2792,26 @@ export default function KeuanganScreen() {
     () => txs.filter((t) => t.ts.startsWith(currentMonthKey())).length,
     [txs],
   )
+  /* v6.2 (angka jadi grafik): jumlah transaksi per bulan — 6 bulan
+     terakhir termasuk bulan berjalan (bar terakhir disorot); label
+     singkat “Mei”, “Jun”, … (id-ID). */
+  const txMonths = useMemo(() => {
+    const MONTHS_ID = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+    ]
+    const now = new Date()
+    const out: { label: string; count: number }[] = []
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+      out.push({
+        label: MONTHS_ID[d.getMonth()],
+        count: txs.filter((t) => t.ts.startsWith(key)).length,
+      })
+    }
+    return out
+  }, [txs])
   /* v2.45 (audit K2): SATU definisi "dapat-dianggarkan" — kategori
      bawaan + kategori buatan keluar; dipakai budgetRows, temuan, dan
      chip "tambah kategori" (dulu kategori kustom bisa diberi anggaran
@@ -3110,6 +3151,7 @@ export default function KeuanganScreen() {
             saldo={saldo}
             txCount={txCount}
             walletCount={wallets.length}
+            txMonths={txMonths}
             delta={periodDelta}
             deltaSuffix={PREV_SUFFIX[period]}
             spark={saldoSpark}
@@ -3194,6 +3236,29 @@ export default function KeuanganScreen() {
                       net > 0 ? '+' : net < 0 ? '−' : ''
                     }${formatIDRShort(Math.abs(net))}`}
                   </span>
+                  {/* v6.2 (angka jadi grafik): tren net per ember periode
+                      (7 hari / 12 bulan / bulan) — terlihat TANPA membuka
+                      lipatan (audit: FinChart tersembunyi di balik Collapsible);
+                      semantik hijau/merah clay mengikuti arah net periode. */}
+                  {series.length >= 2 &&
+                    series.some((p) => p.masuk !== p.keluar) && (
+                      <Sparkline
+                        data={series.map((p) => p.masuk - p.keluar)}
+                        height={22}
+                        strokeWidth={1.75}
+                        area={false}
+                        showDot={false}
+                        color={
+                          net >= 0
+                            ? 'var(--chart-stroke-1)'
+                            : 'var(--chart-out-strong)'
+                        }
+                        label={`Arus kas bersih per ${
+                          period === 'minggu' ? 'hari' : 'bulan'
+                        }, periode ${period === 'semua' ? 'semua waktu' : period}`}
+                        className="mt-1.5 max-w-56"
+                      />
+                    )}
                 </span>
                 <ChevronDown
                   aria-hidden="true"

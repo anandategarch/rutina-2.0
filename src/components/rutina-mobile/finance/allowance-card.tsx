@@ -5,7 +5,8 @@ import * as m from 'motion/react-m'
 import { CalendarClock, Gauge, Target, TrendingUp } from 'lucide-react'
 
 import { Counter } from '../counter'
-import { todayISO, useRutina } from '../store'
+import { Sparkline } from '../chart-kit'
+import { addDaysISO, todayISO, useRutina } from '../store'
 import { useFirstVisit } from '@/lib/motion/first-visit'
 import { motionTokens } from '@/lib/motion/tokens'
 import { barFill } from '@/lib/motion/transitions'
@@ -51,6 +52,23 @@ export function AllowanceCard() {
     () => allowanceInfo(budgets, txs, todayISO(), budgetableCatIds(customCats)),
     [budgets, txs, customCats],
   )
+
+  /* v6.2 (angka jadi grafik): deret pengeluaran harian 14 hari —
+     kategori teranggarkan saja (disiplin yang sama dengan info.spent);
+     bahan sparkline mini di bawah tiga statistik pendamping. */
+  const spendDaily14 = useMemo(() => {
+    const budgetable = budgetableCatIds(customCats)
+    const today = todayISO()
+    const dayIdx = new Map<string, number>()
+    for (let i = 0; i < 14; i++) dayIdx.set(addDaysISO(today, -i), 13 - i)
+    const out = new Array(14).fill(0)
+    for (const t of txs) {
+      if (t.type !== 'keluar' || !budgetable.has(t.cat)) continue
+      const i = dayIdx.get(t.ts)
+      if (i != null) out[i] += t.amount
+    }
+    return out
+  }, [txs, customCats])
 
   /* v2.29 Vault: angka jatah didudukkan ke kpi-sm — TIDAK lagi bersaing
      dengan saldo (kpi-lg) sebagai hero kedua; hitung-ulang dibuka
@@ -164,6 +182,21 @@ export function AllowanceCard() {
           </span>
         </span>
       </div>
+
+      {/* v6.2 (angka jadi grafik): tren belanja harian 14 hari —
+          merah clay (semantik keluar), hanya bila ada belanja tercatat. */}
+      {spendDaily14.some((v) => v > 0) && (
+        <Sparkline
+          data={spendDaily14}
+          height={24}
+          strokeWidth={1.75}
+          area={false}
+          showDot={false}
+          color="var(--chart-out-strong)"
+          label="Pengeluaran kategori teranggarkan per hari, 14 hari terakhir"
+          className="mt-3"
+        />
+      )}
 
       {/* v2.60 (audit Tahap 2): pintu diperjelas — kartu ini PANDUAN
           HARIAN (jatah aman/hari); laju vs waktu yang rinci hidup di
