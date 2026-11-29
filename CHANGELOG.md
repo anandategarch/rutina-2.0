@@ -5,6 +5,27 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [6.3] — Tata bahasa kartu rutina-3.0 + lantai craft Impeccable
+
+Gelombang kartu memadukan dua referensi: **rutina-3.0** (SectionCard — satu
+komponen kartu, radius 18px, shadow-clay netral satu sumber elevasi, judul
+tone) dan **impeccable** (pbakaus/impeccable — craft floor & 62 aturan
+detektor "AI slop"). Semua tab dipindai; setiap ban yang berlaku dibereskan
+bertahap (tahap 1 fondasi → tahap 5 layar → 6 versi).
+
+| Aturan Impeccable | Perbaikan |
+|---|---|
+| **Elevasi sekali** (`gpt-thin-border-wide-shadow`) | Halo amber 32–36px pada bayangan kartu tidur dipangkas ke ≤24–28px — hairline 1px + halo lebar ("ghost card") tak lagi berpasangan; value selaras shadow-clay rutina-3.0 (blur maks 24px). |
+| **Radius kartu 12–16px** (`over-round`) | Skala radius v6.0 24px dipensiunkan: kartu inti 18px (SectionCard rutina-3.0), turunan 16/14/12, sheet 28 → 24, radius hero semua layout 20px (writing-room tetap 16). |
+| **Ban side-stripe** (`border-accent-on-rounded`) | `paper-surface` kehilangan garis margin 2px (kini sapuan tint lebih luas); varian `ledger` jadi `ledger-surface` kabut atas; seleksi baris ledger keuangan & perpustakaan pakai tint + ring penuh (bukan strip inset 2px); catatan disematkan kini pil "Disematkan" (bukan garis emas 3px kiri). |
+| **Ban kicker di atas heading** (`kicker-above-heading`) | `RutinaSectionHeader` kehilangan prop `eyebrow`/`accent` (identik rutina-3.0 yang nol eyebrow); 9 titik pakai dihapus: Daily Edition, Hari ini kamu, A moment for yourself, Saran Coach, Sorotan Hari Ini, Detail harian, Suasana & pemulihan, Saran latihan, Detail kebiasaan, Bedah kategori/dompet. |
+| **Ban nested-cards** | Kartu-di-dalam-kartu diratakan jadi pita tint FLAT: peringatan anggaran, arsip & penghitung agenda (Beranda), trigger Coach & Matriks + strip statistik + garden-bed + panel heatmap (`bare`) + tile tanaman (zona kebun Kebiasaan), sub-panel sheet kebiasaan, trigger Laporan Bulanan (Statistik), tombol ekspor (dialog Profil). |
+| **Gray-on-color** (`craft-floor`) | Teks sekunder di permukaan tint di-tint dari hue domain, bukan abu-abu: tile sage & jurnal Beranda, kartu finance Beranda (11 titik), Rekap Pekan (6 titik), trigger zona kebun. |
+| **Content fits cards** | Tile jurnal Beranda: basis 190px — tombol turun ke baris kedua di ponsel sempit, judul tidak tergencet. |
+
+Higiene: `version` 6.3.0, cache SW `rutina-2.0-v6.3`. Lint bersih, `tsc` 0,
+build hijau; enam tahap diverifikasi per layar di browser.
+
 ## [6.2] — "Angka jadi Grafik": seluruh angka informasi ditemani visual
 
 Gelombang visualisasi data menyeluruh dipandu katalog chart skill UI UX
