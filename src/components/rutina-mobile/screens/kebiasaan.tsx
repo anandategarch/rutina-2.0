@@ -1981,7 +1981,7 @@ export default function KebiasaanScreen() {
                       <button
                         type="button"
                         aria-label={`Saran penyesuaian pekan — ${coachGroups.length} grup saran coach. Buka untuk detail`}
-                        className="interactive group flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface-primary p-3.5 text-left shadow-soft transition-colors hover:bg-surface-sunken/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="interactive group flex w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-secondary/70 p-3.5 text-left transition-colors hover:bg-surface-sunken/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <span
                           aria-hidden="true"
@@ -1997,7 +1997,7 @@ export default function KebiasaanScreen() {
                           <span className="block text-body font-semibold text-content-primary">
                             Saran penyesuaian pekan
                           </span>
-                          <span className="mt-0.5 block text-meta font-medium text-content-muted">
+                          <span className="mt-0.5 block text-meta font-medium text-sage-ink/70">
                             {coachGroups.length === 1
                               ? 'satu nada saran coach'
                               : `${coachGroups.length} nada saran coach`}{' '}
@@ -2006,7 +2006,7 @@ export default function KebiasaanScreen() {
                         </span>
                         <ChevronDown
                           aria-hidden="true"
-                          className="h-4 w-4 shrink-0 text-content-muted transition-transform duration-300 group-data-[state=open]:rotate-180"
+                          className="h-4 w-4 shrink-0 text-sage-ink/70 transition-transform duration-300 group-data-[state=open]:rotate-180"
                         />
                       </button>
                     </CollapsibleTrigger>
@@ -2074,7 +2074,10 @@ export default function KebiasaanScreen() {
                 animate="show"
                 className="mt-4"
               >
-                <div className="grid grid-cols-3 rounded-2xl border border-module-accent/20 bg-module-accent-soft/40 py-3 [&>*+*]:border-l [&>*+*]:border-module-accent/15">
+                {/* v6.3 (impeccable, ban nested-cards): strip statistik
+                    di dalam zona kebun — tint saja, tanpa hairline
+                    ganda; pemisah sel tetap. */}
+                <div className="grid grid-cols-3 rounded-2xl bg-module-accent-soft/40 py-3 [&>*+*]:border-l [&>*+*]:border-module-accent/15">
                   <div className="min-w-0 px-3">
                     <RutinaMetric
                       popOn={maxStreak}
@@ -2188,6 +2191,7 @@ export default function KebiasaanScreen() {
                   <Heatmap
                     mode="kepatuhan"
                     allowModeToggle
+                    bare
                     visitKey="kebiasaan-heatmap"
                   />
                 </div>
@@ -2212,7 +2216,7 @@ export default function KebiasaanScreen() {
                   <button
                     type="button"
                     aria-label="Lihat perbandingan 4 pekan — matriks konsistensi semua kebiasaan aktif"
-                    className="interactive group flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface-primary p-3.5 text-left transition-colors hover:bg-surface-sunken/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="interactive group flex w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-secondary/70 p-3.5 text-left transition-colors hover:bg-surface-sunken/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <span
                       aria-hidden="true"
@@ -2228,14 +2232,14 @@ export default function KebiasaanScreen() {
                       <span className="block text-body font-semibold text-content-primary">
                         Perbandingan 4 Pekan
                       </span>
-                      <span className="mt-0.5 block text-meta font-medium text-content-muted">
+                      <span className="mt-0.5 block text-meta font-medium text-sage-ink/70">
                         kebiasaan × pekan — yang paling konsisten atau perlu
                         perhatian
                       </span>
                     </span>
                     <ChevronDown
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-content-muted transition-transform duration-300 group-data-[state=open]:rotate-180"
+                      className="h-4 w-4 shrink-0 text-sage-ink/70 transition-transform duration-300 group-data-[state=open]:rotate-180"
                     />
                   </button>
                 </CollapsibleTrigger>

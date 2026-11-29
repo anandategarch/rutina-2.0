@@ -1038,7 +1038,9 @@
       transparent
     ),
     var(--surface-primary);
-  border: 1px solid var(--border-default);
+  /* v6.3 (impeccable, ban nested-cards): bedeng di dalam zona kebun
+     tanpa hairline sendiri — permukaan wash + radius, bukan kartu
+     berbingkai di dalam kartu berbingkai. */
   border-radius: var(--radius-xl);
 }
 

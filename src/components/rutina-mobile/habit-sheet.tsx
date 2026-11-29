@@ -768,7 +768,7 @@ export function HabitSheet() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={fade}
-                    className="space-y-2 rounded-xl border border-border bg-surface-primary px-3.5 py-3"
+                    className="space-y-2 rounded-xl bg-surface-secondary/70 px-3.5 py-3"
                   >
                     <div className="flex items-center gap-3">
                       <Button
@@ -937,7 +937,7 @@ export function HabitSheet() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={fade}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-surface-primary px-3.5 py-2.5"
+                    className="flex items-center gap-3 rounded-xl bg-surface-secondary/70 px-3.5 py-2.5"
                   >
                     <Input
                       type="time"
@@ -999,7 +999,7 @@ export function HabitSheet() {
                       onClick={() => setPickTriggerOpen((v) => !v)}
                       aria-expanded={pickTriggerOpen}
                       aria-controls="habit-trigger-picker"
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface-primary px-3.5 py-2.5 text-left transition-colors hover:bg-surface-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-secondary/70 px-3.5 py-2.5 text-left transition-colors hover:bg-surface-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-success">
                         <Link2
@@ -1178,7 +1178,7 @@ export function HabitSheet() {
                         return (
                           <div
                             key={iso}
-                            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-primary px-3 py-1.5"
+                            className="flex items-center justify-between gap-3 rounded-xl bg-surface-secondary/70 px-3 py-1.5"
                           >
                             <span className="min-w-0 truncate text-meta font-semibold text-content-primary">
                               {shortDateLabel(iso)}

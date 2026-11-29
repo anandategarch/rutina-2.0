@@ -72,6 +72,7 @@ export default function Heatmap({
   mode: modeProp = 'jumlah',
   allowModeToggle = false,
   visitKey,
+  bare = false,
 }: {
   mode?: HeatmapMode
   allowModeToggle?: boolean
@@ -80,6 +81,10 @@ export default function Heatmap({
    *  antar-tab menampilkan heatmap instan. Tanpa kunci, perilaku lama
    *  (selalu diantar) dipertahankan untuk pemakaian yang belum digerbangi. */
   visitKey?: string
+  /** v6.3 (impeccable, ban nested-cards): tanpa cangkang kartu — untuk
+   *  pemakaian DI DALAM kartu/zona lain (zona kebun Kebiasaan); cangkang
+   *  hairline tetap untuk pemakaian top-level (Statistik). */
+  bare?: boolean
 }) {
   const completions = useRutina((s) => s.completions)
   const habits = useRutina((s) => s.habits)
@@ -216,7 +221,11 @@ export default function Heatmap({
         inView || !play ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }
       }
       transition={motionTokens.preset.data}
-      className="rounded-2xl border border-border bg-surface-primary p-5 shadow-soft"
+      className={
+        bare
+          ? 'rounded-2xl bg-surface-primary p-5'
+          : 'rounded-2xl border border-border bg-surface-primary p-5 shadow-soft'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-secondary">

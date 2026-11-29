@@ -191,7 +191,7 @@ function PlantCard({
   const glyphRef = usePlantGrowth<HTMLDivElement>(null, stage)
 
   const cls =
-    'w-[156px] shrink-0 snap-start rounded-xl border border-border bg-surface-primary p-3 shadow-soft transition-transform duration-300 hover:-translate-y-0.5' +
+    'w-[156px] shrink-0 snap-start rounded-xl bg-surface-secondary/70 p-3 transition-transform duration-300 hover:-translate-y-0.5' +
     (bed ? ' @[52rem]:w-[168px]' : '')
   const inner = (
     <>
