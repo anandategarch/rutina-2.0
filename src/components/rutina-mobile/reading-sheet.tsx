@@ -195,7 +195,7 @@ export function ReadingSheet() {
               <Button
                 type="button"
                 onClick={() => openCanvas(note)}
-                className="h-11 flex-[1.3] rounded-full bg-primary font-semibold text-primary-foreground shadow-soft hover:bg-action-hover"
+                className="h-11 flex-[1.3] rounded-lg bg-primary font-semibold text-primary-foreground shadow-soft hover:bg-action-hover"
               >
                 <PenLine className="h-4 w-4" />
                 Sunting

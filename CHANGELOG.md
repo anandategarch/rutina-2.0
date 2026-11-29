@@ -27,6 +27,10 @@ runtime).
 | **Tipografi calmer** | Heading Nunito 800 → **700** (`text-fluid-hero/title/editorial`); **body 14 → 15px** (MASTER PROMPT: body 15–16px). Pasangan Nunito+DM Sans+Geist Mono dipertahankan. |
 | **Motion tenang** | Spring overshoot `cubic-bezier(0.34,1.56,…)` di `interactive` & `animate-pop` → ease-out 160ms / 0.25s tanpa bounce; hover bento-lift −3px → −2px/200ms. |
 | **Branding** | Splash & papan desain "Bento Sunrise Edition" → **"Personal Life OS"**; manifest (nama, deskripsi, `background_color`/`theme_color` `#FAF7F1`), `themeColor` viewport, metadata SEO diubah dari bahasa bento-clay. |
+| **Beranda** | Hero motivasi generik ("Hidup bukan perlombaan" + lencana Inggris + ilustrasi) diganti **Briefing hari ini** (MASTER PROMPT §4A): cincin progres + N-dari-M + status misi + streak & pekan + jejak 14 hari + Level/XP dengan SATU aksi utama "Lanjut agenda hari ini". |
+| **Kicker di atas heading dihapus 6 layar** (impeccable `kicker-above-heading`): Taman Kebiasaanmu (nomor pekan pindah ke meta), Gerak & Kekuatan, Vault & Ledger, tanggal Jurnal (headline "Pages of your life." → **"Halaman hidupmu."** — copy Indonesia alami), Observatorium Data, Akun & Preferensi. |
+| **Bugar** | Hero mingguan blok oranye saturasi → kartu putih tenang; panel nested espresso/blur → wash flat; progres gradasi → flat aksen modul. |
+| **Forms & overlays** | 13 CTA sheet/dialog/form (`rounded-full` → `rounded-lg`): tambah transaksi, tujuan tabungan ×3, sesi latihan, compose, baca, hub kebiasaan, aksi rekap & row, profil, highlight harian, for-today, kanvas jurnal. FAB/checkbox/bar/badge tetap. |
 | **Higiene** | `version` 7.0.0, cache SW `rutina-2.0-v7.0`. Gerbang tiap tahap: `verify` + build + browser 7 tab terang/gelap. |
 
 ## [6.3] — Tata bahasa kartu rutina-3.0 + lantai craft Impeccable

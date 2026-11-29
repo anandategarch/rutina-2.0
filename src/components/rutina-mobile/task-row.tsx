@@ -838,7 +838,7 @@ function TaskRowFull({
                   <Button
                     type="button"
                     onClick={onToggle}
-                    className="h-9 flex-1 rounded-full bg-primary text-note font-semibold text-primary-foreground hover:bg-action-hover"
+                    className="h-9 flex-1 rounded-lg bg-primary text-note font-semibold text-primary-foreground hover:bg-action-hover"
                   >
                     Tandai Selesai
                   </Button>

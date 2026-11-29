@@ -159,7 +159,7 @@ export function ForTodaySection({
                         toggleHabit(h.id, today)
                         toast.success(`"${h.title}" tercatat untuk hari ini.`)
                       }}
-                      className="h-9 shrink-0 cursor-pointer rounded-full bg-primary px-3.5 text-eyebrow font-semibold text-primary-foreground transition-all hover:bg-action-hover active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="h-9 shrink-0 cursor-pointer rounded-lg bg-primary px-3.5 text-eyebrow font-semibold text-primary-foreground transition-all hover:bg-action-hover active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Selesaikan
                     </button>

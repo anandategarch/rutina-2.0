@@ -1240,7 +1240,7 @@ export function HabitSheet() {
               <Button
                 type="button"
                 onClick={submit}
-                className="h-11 flex-1 rounded-full bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
+                className="h-11 flex-1 rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
               >
                 {mode === 'edit' ? (
                   <>

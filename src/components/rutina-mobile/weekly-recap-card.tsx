@@ -571,7 +571,7 @@ export function WeeklyRecapCard({
                       setSelectedDay(null)
                       onNavigateToAgenda?.()
                     }}
-                    className="interactive flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-primary px-3.5 text-eyebrow font-bold text-primary-foreground shadow-soft transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="interactive flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 text-eyebrow font-bold text-primary-foreground shadow-soft transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     Buka di Agenda
                   </button>

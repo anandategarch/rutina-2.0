@@ -392,7 +392,7 @@ function CanvasPanel() {
           type="button"
           onClick={handleClose}
           whileTap={{ scale: 0.95 }}
-          className="interactive h-10 shrink-0 cursor-pointer rounded-full bg-primary px-5 text-body font-bold text-primary-foreground shadow-soft transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="interactive h-10 shrink-0 cursor-pointer rounded-lg bg-primary px-5 text-body font-bold text-primary-foreground shadow-soft transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Selesai
         </m.button>

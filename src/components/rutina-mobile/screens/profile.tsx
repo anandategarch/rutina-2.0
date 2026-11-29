@@ -1651,7 +1651,7 @@ export default function ProfileScreen() {
           <div className="mt-5 flex justify-center">
             <Button
               type="button"
-              className="h-9 rounded-full bg-primary px-6 text-note font-bold text-primary-foreground hover:bg-action-hover"
+              className="h-9 rounded-lg bg-primary px-6 text-note font-bold text-primary-foreground hover:bg-action-hover"
               onClick={() => {
                 setAboutOpen(false)
                 toast('Terima kasih sudah memakai Rutina!')

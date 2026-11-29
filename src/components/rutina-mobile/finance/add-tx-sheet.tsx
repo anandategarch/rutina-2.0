@@ -594,7 +594,7 @@ export function AddTxSheet() {
               type="button"
               onClick={submit}
               disabled={!amount}
-              className="mt-2.5 h-12 w-full rounded-full bg-primary text-body font-semibold text-primary-foreground shadow-soft hover:bg-action-hover disabled:opacity-45"
+              className="mt-2.5 h-12 w-full rounded-lg bg-primary text-body font-semibold text-primary-foreground shadow-soft hover:bg-action-hover disabled:opacity-45"
             >
               {editing ? 'Simpan Perubahan' : 'Simpan Transaksi'}
             </Button>

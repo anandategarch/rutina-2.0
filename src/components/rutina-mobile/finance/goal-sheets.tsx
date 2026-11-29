@@ -311,7 +311,7 @@ export function ContributeGoalSheet() {
                 <Button
                   type="button"
                   onClick={submit}
-                  className="h-11 flex-1 rounded-full bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
+                  className="h-11 flex-1 rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
                 >
                   Tabung {formatIDRShort(amount)}
                 </Button>
@@ -488,7 +488,7 @@ export function NewGoalDialog() {
         <Button
           type="button"
           onClick={submit}
-          className="h-11 flex-1 rounded-full bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
+          className="h-11 flex-1 rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
         >
           Buat Tujuan
         </Button>
@@ -605,7 +605,7 @@ export function EditGoalDialog() {
         <Button
           type="button"
           onClick={submit}
-          className="h-11 flex-1 rounded-full bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
+          className="h-11 flex-1 rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-action-hover"
         >
           Simpan
         </Button>

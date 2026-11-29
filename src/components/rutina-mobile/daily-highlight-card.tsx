@@ -353,7 +353,7 @@ export function DailyHighlightCard({
           onClick={runCta}
           whileTap={{ scale: 0.96 }}
           transition={motionTokens.spring.snappy}
-          className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary px-4 text-meta font-bold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-meta font-bold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {ctaLabel[hl.cta]}
         </m.button>
