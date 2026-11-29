@@ -1316,35 +1316,23 @@ export interface ScreenTheme {
   bg: string
   /** Warna kanvas utama — mode gelap. */
   bgDark: string
-  /** Tiga cahaya ambien (kiri-atas · kanan-bawah · tengah) — mode terang. */
-  glow: readonly [string, string, string]
-  /** Tiga cahaya ambien — mode gelap. */
-  glowDark: readonly [string, string, string]
 }
 
-/* Kanvas v5.0 "Bento Sunrise" — kertas hangat di terang, espresso tonal
-   di gelap. Cahaya ambien: kabut amber fajar + hint emerald. */
-const CANVAS_LIGHT = '#F4F1EA'
+/* Kanvas v6.0 "Sunrise Clay" — amber-50 fajar #FFFBEB di terang
+   (colors.csv #94, identik --background), espresso tonal di gelap.
+   Cahaya ambien tiga blob (glow) DIHAPUS dari skema — sejak v3.2 kanvas
+   flat seragam; medan tersisa kini paper-grid titik halus. */
+const CANVAS_LIGHT = '#FFFBEB'
 const CANVAS_DARK = '#14110C'
-const GLOW_LIGHT: readonly [string, string, string] = [
-  'rgba(253,230,138,0.4)',
-  'rgba(16,185,129,0.05)',
-  'rgba(244,241,234,0.55)',
-]
-const GLOW_DARK: readonly [string, string, string] = [
-  'rgba(251,191,36,0.05)',
-  'rgba(16,185,129,0.04)',
-  'rgba(24,18,10,0.5)',
-]
 
 export const SCREEN_THEME: Record<Screen, ScreenTheme> = {
-  beranda: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
-  bugar: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
-  keuangan: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
-  kebiasaan: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
-  statistik: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
-  jurnal: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
-  profil: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK, glow: GLOW_LIGHT, glowDark: GLOW_DARK },
+  beranda: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
+  bugar: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
+  keuangan: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
+  kebiasaan: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
+  statistik: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
+  jurnal: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
+  profil: { bg: CANVAS_LIGHT, bgDark: CANVAS_DARK },
 }
 
 /* ===== Store ===== */

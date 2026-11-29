@@ -1811,8 +1811,8 @@ export default function BugarScreen() {
       className="overscroll-contain"
       contentClassName="px-4 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] text-content-primary"
     >
-      {/* Header studio performa — judul operasional Geist Sans tegas
-          (bukan serif editorial); Tipografi System v1. */}
+      {/* Header studio performa — judul halaman standar v6: Nunito
+          ExtraBold text-fluid-editorial (seragam di semua tab). */}
       <header>
         <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
           <Dumbbell className="h-3.5 w-3.5" />

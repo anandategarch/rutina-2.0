@@ -10,7 +10,7 @@ import { useAnimePop } from './anime-kit'
 
 /**
  * RutinaMetric — angka statistik standar (saldo, kalori, XP, progres).
- * Skala: angka KPI 20–36px, Geist, tabular-nums agar stabil berubah nilai.
+ * Skala: angka KPI 20–36px, DM Sans, tabular-nums agar stabil berubah nilai.
  * `icon` menampilkan chip ikon bulat di sisi kiri — beri iconClassName
  * bertint domain (mis. bg-module-accent/15 text-module-accent-strong)
  * supaya metrik ikut identitas modulnya.

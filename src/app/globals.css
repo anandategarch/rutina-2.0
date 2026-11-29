@@ -609,8 +609,9 @@
        section     15  judul seksi — normal case, semibold
        section-lg  16  judul seksi utama blok (dengan eyebrow+deskripsi)
      Aturan pakai:
-     · Plus Jakarta Sans untuk SEMUA konten (display & operasional) —
-       hierarki dibangun lewat ukuran + weight, bukan keluarga berbeda.
+     · Nunito untuk display & judul (weight ≥700), DM Sans untuk body —
+       pasangan kanonik Habit Tracker (v6); hierarki dibangun lewat
+       ukuran + weight.
      · Eyebrow adalah satu-satunya pemakai uppercase yang wajar; judul
        seksi & kartu normal case agar tidak terasa dashboard administratif.
      · Angka penting memakai tabular-nums — bukan serif/dekoratif. */

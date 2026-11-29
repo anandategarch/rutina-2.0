@@ -978,8 +978,8 @@ export default function StatsScreen() {
            padding tetap seperti aslinya. */
         contentClassName="px-4 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] text-content-primary"
       >
-        {/* Kepala halaman — Tipografi System v1: judul operasional Geist
-            Sans weight 700; disiplin angka tabular di seluruh layar. */}
+        {/* Kepala halaman — v6: Nunito ExtraBold text-fluid-editorial;
+            disiplin angka tabular di seluruh layar. */}
         <header>
           <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
             <span

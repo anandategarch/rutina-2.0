@@ -9,6 +9,27 @@ offline-first.
 > sejak v2.35 mengikuti `version` di package.json (2.49.0) — tidak ada lagi
 > tiga penomoran berbeda. Riwayat lengkap ada di CHANGELOG.md.
 
+## v6.0 — Redesain Total "Sunrise Clay" (pedoman skill UI UX Pro Max penuh)
+
+Gelombang redesain total kedua beruntun: v5 "Bento Sunrise" diberi jiwa
+**claymorphism** — vonis eksplisit skill untuk produk Habit Tracker
+(ui-reasoning.csv #95: *Claymorphism + Vibrant & Block-based, Playful +
+Rounded + Friendly*). Tipografi kembali ke **pasangan kanonik skill**
+(typography.csv #95 "Claymorphism Mobile"): **Nunito 800 display membulat +
+DM Sans 500 body** — heading tak pernah di bawah weight 700, weight digembok
+di dalam utilitas `text-fluid-editorial` (30→36px) yang kini dipakai KE-tujuh
+tab (Jurnal naik kelas dari h1 sr-only menjadi kepala editorial penuh dengan
+subserif; Beranda mendapat subserif "Sekecil apa pun langkahmu, tetap
+berarti."). Warna mengadopsi palette Habit Tracker **persis** (colors.csv
+#94): kanvas amber-50 `#FFFBEB`, border amber-100 `#FAEEE1`, kartu putih,
+CTA amber `#D97706` bertinta ink. Kartu berjiwa clay: bayangan multi-layer
+dengan glow amber dari bawah (`--shadow-card` 3 lapis) + token `--shadow-clay`
+(highlight inset + glow) untuk varian elevated, hover-lift bento −3px, soft
+press 200ms spring. Label kini w700 di 110+ titik; ritme seksi selaras 8pt;
+bilah Jurnal melebur ke ruang tulis lewat kanvas blur. Sumber kebenaran:
+`design-system/rutina/MASTER.md` v6.0. Fungsionalitas 100% dipertahankan.
+Rincian lengkap: CHANGELOG [6.0].
+
 ## v5.0 — Redesain Total "Bento Sunrise" (fondasi skill UI UX Pro Max)
 
 Identitas visual baru sepenuhnya: dari v4.0 "Warm Clay Play" (claymorphism

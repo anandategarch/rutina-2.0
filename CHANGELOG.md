@@ -5,6 +5,30 @@ versi mengikuti gelombang pengembangan internal (bukan semver).
 Sejak v2.35, `version` di package.json mengikuti nomor gelombang internal
 (2.35.0) agar tidak ada lagi tiga penomoran yang berbeda.
 
+## [6.0] — Redesain Total: "Sunrise Clay" (pedoman skill UI UX Pro Max penuh)
+
+Gelombang redesain TOTAL kedua beruntun — v5 "Bento Sunrise" diberi jiwa
+**CLAYMORPHISM**, vonis eksplisit skill untuk produk Habit Tracker
+(ui-reasoning.csv #95: *Claymorphism + Vibrant & Block-based; Playful +
+Rounded + Friendly; multi-layer shadows + spring bounce + soft press 200ms*).
+Seluruh tab (Beranda, Kebiasaan, Bugar, Keuangan, Jurnal, Statistik, Profil)
+kini berbagi satu bahasa tipografi, kartu, dan grafik. **Fungsionalitas 100%
+dipertahankan** — perubahan terjadi di lapisan token, komponen inti, dan
+kepala layar.
+
+| Perubahan | Rincian |
+|---|---|
+| **Tipografi — pasangan kanonik Habit Tracker** | Plus Jakarta Sans sekeluarga v5 → **Nunito (display 800) + DM Sans (body 500)** — typography.csv #95 "Claymorphism Mobile" (ujung membulat wajib untuk heading). `editorialFont` kini instance Nunito (`--font-nunito` → `--font-display`); DM Sans (`--font-dm-sans` → `--font-sans`); Geist Mono tetap untuk angka teknis. Weight digembok DI DALAM utilitas fluid — heading tak pernah di bawah 700 (typography.csv #95). |
+| **H1 seragam di 7 tab** | Semua judul halaman = `text-fluid-editorial` Nunito ExtraBold 30→36px; Bugar & Statistik bermigrasi dari `text-fluid-page` (utilitas dihapus, 0 konsumen); **Jurnal naik kelas** dari h1 sr-only + section header 16px menjadi kepala editorial penuh (tanggal eyebrow + judul display WordReveal + subserif "Tinta untuk hari-harimu."); Beranda dapat subserif "Sekecil apa pun langkahmu, tetap berarti." — ketujuh tab kini memakai pola kepala identik (eyebrow w700 uppercase + judul display + subserif italic aksen domain). |
+| **Label w700** | Eyebrow w600 → **w700 di 110+ titik** (typography.csv #66: labels w700 uppercase tracking +1) — pil nav Profil, bilah Jurnal, semua seksi. |
+| **Warna — palette Habit Tracker persis** | Kanvas `#F4F1EA` → **`#FFFBEB` amber-50** dan border ink-10% → **`#FAEEE1` amber-100** — nilai literal colors.csv #94 (sebelumnya adaptasi); kartu putih, CTA `#D97706` (fg ink), aksen `#059669` tak berubah. Manifest PWA, `themeColor`, dan kanvas `SCREEN_THEME` ikut amber-50. |
+| **Bayangan clay multi-layer** | `--shadow-card` +3 lapis dengan **glow amber dari bawah** (`0 12px 32px rgb(217 119 6 / 8%)` — kartu "diterangi fajar"); token baru `--shadow-clay` (highlight inset putih + glow amber) untuk varian `elevated`; gelap tetap hitam murni + inset 7%. Varian RutinaCard: `default` naik ke shadow-card hangat, `elevated` ke shadow-clay. |
+| **Motion clay** | Hover-lift bento −2px → **−3px** (motion.csv band kartu 200–300ms); MotionCard hover y −4; soft press 200ms spring bounce dipertahankan (`interactive`). |
+| **Ritme layout 8pt** | Jarak antar-seksi diselaraskan grid 8pt: daybook 28→32px, performance/vault/observatory/writing-room 20→24px. |
+| **Jurnal melebur ke ruang tulis** | Bilah pencarian/filter sticky: lempengan putih solid → **kanvas blur** (`bg-background/85 + backdrop-blur-md`, motif rutina-3.0). |
+| **Higiene grafik & kode** | Medan `glow/glowDark` mati dihapus dari `SCREEN_THEME`; komentar usang (Geist Sans/Plus Jakarta/krem) diselaraskan di 8 berkas; strip statistik Kebiasaan naik ke radius inti 24px; pil nav Profil w700. |
+| **Dokumen desain** | `design-system/rutina/MASTER.md` v6.0 (identitas, warna, tipografi, elevasi), cache SW `rutina-2.0-v6`, `version` 6.0.0. |
+
 ## [5.0] — Redesain Total: "Bento Sunrise" (fondasi skill UI UX Pro Max)
 
 Redesain visual TOTAL aplikasi — identitas berpindah dari v4.0 "Warm Clay Play"

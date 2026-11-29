@@ -150,7 +150,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
         </g>
       </svg>
 
-      {/* Wordmark — momen editorial display (Plus Jakarta Sans ExtraBold)
+      {/* Wordmark — momen editorial display (Nunito ExtraBold)
           pada ukuran KPI terbesar aplikasi: marka “rutina.” adalah momen
           brand terbesar. */}
       <h1

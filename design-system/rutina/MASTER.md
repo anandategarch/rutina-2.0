@@ -1,36 +1,41 @@
-# RUTINA — MASTER Design System (v5.0 "Bento Sunrise")
+# RUTINA — MASTER Design System (v6.0 "Sunrise Clay")
 
 > Sumber kebenaran visual global. Dihasilkan mengikuti workflow skill
 > **UI UX Pro Max** (nextlevelbuilder/ui-ux-pro-max-skill) — Step 2
 > `--design-system` + verifikasi domain (colors.csv, styles.csv,
-> typography.csv, motion.csv). File per-halaman di `pages/` (jika ada)
-> menimpa MASTER.
+> typography.csv, motion.csv, ui-reasoning.csv). File per-halaman di
+> `pages/` (jika ada) menimpa MASTER.
 
 ## 1. Identitas
 
 - **Produk**: Rutina 2.0 — habit tracker + fitness + finance + jurnal (PWA Indonesia)
-- **Arah gaya**: **Bento Box Grid + Micro-interactions + Flat discipline** — studio bento
-  modern yang hangat (styles.csv #39 Bento Box Grid; styles.csv #16 Micro-interactions;
-  alt terverifikasi: Soft UI Evolution untuk permukaan wellness)
-- **Dials**: variance 6/10 (ceria terstruktur, bukan kabut), motion 5/10 (lift tenang,
-  tanpa bounce berlebihan), density 5/10
-- **Anti-pattern yang ditolak**: muted colors + low energy; dashboard administratif;
-  glassmorphism; gradient text; kontras di bawah AA; putih di atas amber-600
-- **Warisan v4**: warna domain modul (permen per layar) & kategori kebiasaan dipertahankan
-  — yang berubah adalah BAHASA DESAIN (kanvas, kartu, bayangan, tipografi), bukan identitas domain
+- **Arah gaya v6**: **Claymorphism + Vibrant & Block-based + Bento Box Grid** —
+  vonis skill untuk produk Habit Tracker (ui-reasoning.csv #95): "Playful +
+  Rounded + Friendly"; bento tetap tulang punggung komposisi (styles.csv #39),
+  kini berjiwa clay (styles.csv #82: bayangan multi-layer, spring bounce,
+  soft press 200ms)
+- **Dials**: variance 7/10 (vibrant blocks ceria), motion 6/10 (spring bounce
+  clay pada tekan/lepas), density 5/10
+- **Anti-pattern yang ditolak**: muted colors + low energy; dashboard
+  administratif; glassmorphism; gradient text; kontras di bawah AA; putih di
+  atas amber-600
+- **Warisan v5**: bento grid 12-kolom container-aware, layout grammar 5
+  ruang kerja, disiplin chart kit — yang berubah v6 adalah KULIT (kanvas
+  amber-50, bayangan clay hangat, pasangan font Nunito+DM Sans), bukan
+  kerangkanya
 
 ## 2. Warna (colors.csv #94 — Habit Tracker palette, adaptasi hangat)
 
 ### Terang (default)
 | Peran | Nilai | Catatan |
 |---|---|---|
-| background | `#F4F1EA` | kertas hangat + tekstur titik (`paper-grid` 22px, 6%) |
+| background | `#FFFBEB` | amber-50 fajar (colors.csv #94 PERSIS) + tekstur titik (`paper-grid` 22px, 6%) |
 | foreground / ink | `#292524` | batu hangat |
 | card | `#FFFFFF` | kartu bento melayang; fg `#292524` |
 | muted | `#F6F2E7` (linen) | fg `#79716B` |
 | secondary / accent-hover | `#F5F0E4` (mist) | fg `#292524` |
 | sunken | `#ECE7DB` | panel analitik & konteks |
-| border | ink 10% (`rgb(41 32 16 / 10%)`) | strong 20% |
+| border | `#FAEEE1` amber-100 (colors.csv #94 PERSIS) | strong ink 20% |
 | **primary (aksi)** | `#D97706` amber-600 | **fg INK `#231F1A`** — 6.2:1 AA (putih di atas amber-600 hanya 2.7:1 — TERLARANG) |
 | primary-hover | `#EA8E0F` | "memanas" terang — 6.6:1 |
 | ring | `#D97706` | fokus 2px |
@@ -65,26 +70,35 @@ kebiasaan `#10B981` · kerja `#84CC16` · kesehatan `#F97316` · pribadi `#EC489
 - `--chart-neutral(-strong)` — seri pembanding/baseline
 - Warna domain modul HANYA untuk identitas seri domain; status tetap success/warning/danger
 
-## 3. Tipografi (typography.csv #13 — "Friendly SaaS")
+## 3. Tipografi (typography.csv #95 — "Claymorphism Mobile", profil Habit Tracker)
 
-- **Plus Jakarta Sans SEKELUARGA** (400/500/600/700/800 + italic) — display DAN body;
-  satu instance bersama `editorialFont` → `--font-jakarta` → `--font-sans` & `--font-display`.
+- **Nunito (display) + DM Sans (body)** — pasangan kanonik skill untuk
+  Habit Tracker: Nunito 600–900 + italic → `editorialFont` → `--font-nunito`
+  → `--font-display`; DM Sans 400–700 → `--font-dm-sans` → `--font-sans`.
+- Heading TIDAK PERNAH di bawah weight 700; identitas halaman = Nunito 800
+  via utilitas `text-fluid-editorial` (30→36px, weight digembok di utilitas).
 - Skala px dipertahankan (v1): chart-label 10 · eyebrow 11 · meta 12 · note 13 · body 14 ·
   section 15/16 · lead 18 · kpi-sm 22 · kpi 28 · kpi-lg 32 · kpi-hero 40.
 - Display tracking `-0.02em`; body 400/500; judul seksi semibold 600 normal case;
-  eyebrow uppercase 11px tracking 0.14em.
+  eyebrow uppercase 11px **w700** tracking 0.14–0.16em (typography.csv #66:
+  labels w700 uppercase ls +1).
 - Angka KPI: `tabular-nums`, weight 600–700; angka teknis Geist Mono.
 - Body 14px dipertahankan sadar (densitas data tinggi; deviasi terdokumentasi v4).
 
-## 4. Bentuk & elevasi (styles.csv #39 Bento Box Grid)
+## 4. Bentuk & elevasi (styles.csv #39 + #82 — clay-bento)
 
 - Radius: sm 10 · md 14 · lg 18 · xl 22 · **2xl 24 (inti bento)** · sheet 28.
-- Bayangan berlapis lembut **TANPA inset clay**: `--shadow-card`
-  `0 1px 2px 6% + 0 4px 16px 7%`; `--shadow-lift` untuk hover; gelap = hitam murni.
-- **Hover-lift bento**: kelas opt-in `bento-tile` — hover translateY(-2px) + lift +
-  border menebal (240ms `[0.22,1,0.36,1]`), hanya pointer presisi; sentuh = tekan 0.98.
-- Tekan: scale 0.98, lepas mengeluang `cubic-bezier(0.34,1.56,0.64,1)` 200ms (`interactive`).
-- Border: hairline ink hangat 10% (bukan amber-900 v4); tekstur kanvas `paper-grid`.
+- Bayangan clay multi-layer (styles.csv #82, tanpa inset keras):
+  `--shadow-card` = hairline + `0 4px 16px` + **glow amber dari bawah
+  `0 12px 32px rgb(217 119 6 / 8%)`** — kartu "diterangi fajar";
+  `--shadow-clay` = highlight inset putih + glow amber (varian elevated);
+  gelap = hitam murni + inset 7%.
+- **Hover-lift bento**: kelas opt-in `bento-tile` — hover translateY(-3px) + lift +
+  border menebal (240ms `[0.22,1,0.36,1]`), hanya pointer presisi; sentuh = tekan 0.98;
+  MotionCard hover y −4 (motion.csv band kartu).
+- Tekan: scale 0.98, lepas mengeluang spring `cubic-bezier(0.34,1.56,0.64,1)` 200ms
+  (`interactive` — soft press 200ms ui-reasoning.csv #95).
+- Border: hairline `#FAEEE1` (colors.csv #94); tekstur kanvas `paper-grid`.
 - Kisi bento: gap inti 16px (`--layout-grid-gap`), 18px untuk ruang lapang ≥42rem kontainer.
 
 ## 5. Motion (motion.csv)

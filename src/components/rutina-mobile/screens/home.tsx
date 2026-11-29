@@ -103,7 +103,7 @@ function getClientDateBadge(): string {
     .toUpperCase()
 }
 
-/** Sapaan editorial Plus Jakarta Sans — v5.0 Bento Sunrise: satu sapaan hangat "Selamat
+/** Sapaan editorial Nunito — v6.0 Sunrise Clay: satu sapaan hangat "Selamat
  *  datang kembali." (mock menambahkan nama pengguna; Rutina belum
  *  menyimpan nama sehingga sapaan generik — bentuk & rasa tetap sama). */
 function getClientGreeting(): string {
