@@ -1847,10 +1847,9 @@ export default function BugarScreen() {
       {/* Header studio performa — judul halaman standar v6: Nunito
           ExtraBold text-fluid-editorial (seragam di semua tab). */}
       <header>
-        <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.16em] text-module-accent-strong">
-          <Dumbbell className="h-3.5 w-3.5" />
-          Gerak &amp; kekuatan
-        </p>
+        {/* v7: kicker "Gerak & kekuatan" dipensiunkan (impeccable:
+            kicker-above-heading); identitas domain hidup di titik judul &
+            aksen modul. */}
         <WordReveal
           as="h1"
           text="Bugar"
@@ -1913,9 +1912,9 @@ export default function BugarScreen() {
             <RutinaBentoGrid>
               <RutinaBentoItem span="hero">
           {/* Hero ringkasan pekan — angka dari histori nyata; latar strong
-              bertint eucalyptus (Color System v2: strong sebagai latar solid
-              agar teks putih lolos AA 6,4:1; base dipertahankan untuk ikon/
-              aksen), teks module-accent-fg ikut terbalik di mode gelap. */}
+              kartu PUTIH tenang v7 (calm editorial — blok saturasi penuh
+              dipensiunkan; identitas oranye hidup di aksen progres,
+              petak sesi & sparkline). */}
           {/* v2.87: hero kini MotionCard — masuk saat terlihat + hover
               halus (motion.dev); entrance m.section lama dipensiunkan
               agar tidak ada gerak ganda. */}
@@ -1923,7 +1922,7 @@ export default function BugarScreen() {
             as="section"
             visitKey="bugar-hero"
             aria-label="Ringkasan latihan pekan ini"
-            className="rounded-2xl bg-module-accent-strong p-5 text-module-accent-fg shadow-leaf @[24rem]:p-6"
+            className="rounded-2xl border border-border-default bg-surface-primary p-5 text-content-primary shadow-card @[24rem]:p-6"
           >
         <div className="relative z-10">
           {/* v2.46 Performance Studio (audit Warm Editorial P2.0): hero
@@ -1932,7 +1931,7 @@ export default function BugarScreen() {
               menumpuk dengan menit tetap paling atas. */}
           <div className="flex flex-col gap-5 @[40rem]:flex-row @[40rem]:gap-7">
             <div className="min-w-0 flex-1">
-          <p className="text-note font-medium text-module-accent-fg/80">
+          <p className="text-note font-medium text-content-muted">
             Aktivitas minggu ini
           </p>
           {/* SATU komposisi hero (audit Tahap 2): metrik utama paling
@@ -1947,11 +1946,11 @@ export default function BugarScreen() {
                 <Counter to={Math.round(week.minutes)} immediate={!playEntrance} />
               )}
             </span>
-            <span className="ml-1.5 text-lead font-semibold text-module-accent-fg/85">
+            <span className="ml-1.5 text-lead font-semibold text-content-secondary">
               mnt
             </span>
           </p>
-          <p className="mt-1 text-meta font-medium text-module-accent-fg/85">
+          <p className="mt-1 text-meta font-medium text-content-muted">
             menit bergerak pekan ini
             {week.minutes >= 60 &&
               ` · ≈ ${(week.minutes / 60).toFixed(1).replace('.', ',')} jam`}
@@ -1961,7 +1960,7 @@ export default function BugarScreen() {
               sesi vs sasaran ikut tampil di baris kecilnya. */}
           {fitTargets.minutes > 0 && (
             <div className="mt-3">
-              <div className="flex items-baseline justify-between gap-2 text-eyebrow font-semibold text-module-accent-fg/85">
+              <div className="flex items-baseline justify-between gap-2 text-eyebrow font-semibold text-content-secondary">
                 <span className="tabular-nums">
                   {week.minutes} / {fitTargets.minutes} menit sasaran
                   {fitTargets.sessions > 0 &&
@@ -1971,7 +1970,7 @@ export default function BugarScreen() {
                   {Math.min(100, Math.round((week.minutes / fitTargets.minutes) * 100))}%
                 </span>
               </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-espresso/35">
+              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-forest-ink/10">
                 <m.div
                   initial={playEntrance ? { scaleX: 0 } : false}
                   animate={{
@@ -1981,7 +1980,7 @@ export default function BugarScreen() {
                     ),
                   }}
                   transition={barFill}
-                  className="h-full origin-left rounded-full bg-gradient-to-r from-module-accent-fg/70 to-pistachio"
+                  className="h-full origin-left rounded-full bg-module-accent" /* v7: flat, tanpa gradasi */
                   style={{ width: '100%' }}
                 />
               </div>
@@ -1996,8 +1995,8 @@ export default function BugarScreen() {
                       className={
                         'h-1.5 flex-1 rounded-full ' +
                         (i < weekSessions
-                          ? 'bg-module-accent-fg'
-                          : 'bg-espresso/30')
+                          ? 'bg-module-accent-strong'
+                          : 'bg-forest-ink/15')
                       }
                     />
                   ))}
@@ -2020,16 +2019,16 @@ export default function BugarScreen() {
                 ...motionTokens.preset.chipReveal,
                 delay: motionTokens.delay.sweep,
               }}
-              className="grid grid-cols-3 gap-3 @[40rem]:w-44 @[40rem]:grid-cols-1 @[40rem]:gap-4 @[40rem]:border-l @[40rem]:border-module-accent-fg/25 @[40rem]:pl-7"
+              className="grid grid-cols-3 gap-3 @[40rem]:w-44 @[40rem]:grid-cols-1 @[40rem]:gap-4 @[40rem]:border-l @[40rem]:border-border-default @[40rem]:pl-7"
             >
               <div className="min-w-0">
                 <p className="flex items-baseline">
                   <span className="text-kpi-sm font-semibold leading-none tracking-tight tabular-nums">
                     {weekSessions}
                   </span>
-                  <span className="ml-0.5 text-note font-medium text-module-accent-fg/85">sesi</span>
+                  <span className="ml-0.5 text-note font-medium text-content-muted">sesi</span>
                 </p>
-                <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
+                <p className="mt-1 text-eyebrow font-medium leading-snug text-content-muted">
                   total sesi
                 </p>
                 {weekDaily.sesi.some((v) => v > 0) && (
@@ -2052,10 +2051,10 @@ export default function BugarScreen() {
                       : Math.round(week.tonase).toLocaleString('id-ID')}
                   </span>
                   {week.tonase < 1000 && (
-                    <span className="ml-0.5 text-note font-medium text-module-accent-fg/85">kg</span>
+                    <span className="ml-0.5 text-note font-medium text-content-muted">kg</span>
                   )}
                 </p>
-                <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
+                <p className="mt-1 text-eyebrow font-medium leading-snug text-content-muted">
                   tonase barbel
                 </p>
                 {weekDaily.tonase.some((v) => v > 0) && (
@@ -2075,9 +2074,9 @@ export default function BugarScreen() {
                   <span className="text-kpi-sm font-semibold leading-none tracking-tight tabular-nums">
                     {week.activeDays}
                   </span>
-                  <span className="ml-0.5 text-note font-medium text-module-accent-fg/85">hari</span>
+                  <span className="ml-0.5 text-note font-medium text-content-muted">hari</span>
                 </p>
-                <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
+                <p className="mt-1 text-eyebrow font-medium leading-snug text-content-muted">
                   hari aktif
                 </p>
                 {/* Petak 7 hari — satu petak per hari pekan ini; terisi
@@ -2096,8 +2095,8 @@ export default function BugarScreen() {
                         className={
                           'h-1.5 flex-1 rounded-full ' +
                           (v > 0
-                            ? 'bg-module-accent-fg'
-                            : 'bg-module-accent-fg/20')
+                            ? 'bg-module-accent-strong'
+                            : 'bg-forest-ink/15')
                         }
                       />
                     ))}
@@ -2118,16 +2117,16 @@ export default function BugarScreen() {
               ...motionTokens.preset.chipReveal,
               delay: motionTokens.delay.sweep,
             }}
-            className="mt-4 grid grid-cols-3 gap-3 border-t border-module-accent-fg/25 pt-4"
+            className="mt-4 grid grid-cols-3 gap-3 border-t border-border-default pt-4"
           >
             <div className="min-w-0">
               <p className="flex items-baseline">
                 <span className="text-kpi-sm font-semibold leading-none tracking-tight tabular-nums">
                   {week.runKm > 0 ? week.runKm.toFixed(1).replace('.', ',') : 0}
                 </span>
-                <span className="ml-0.5 text-note font-medium text-module-accent-fg/85">km</span>
+                <span className="ml-0.5 text-note font-medium text-content-muted">km</span>
               </p>
-              <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
+              <p className="mt-1 text-eyebrow font-medium leading-snug text-content-muted">
                 lari &amp; jalan{week.runSessions > 0 ? ` · ${week.runSessions}×` : ''}
               </p>
               {weekDaily.km.some((v) => v > 0) && (
@@ -2149,9 +2148,9 @@ export default function BugarScreen() {
                     ? week.badmintonHours.toFixed(1).replace('.', ',')
                     : 0}
                 </span>
-                <span className="ml-0.5 text-note font-medium text-module-accent-fg/85">jam</span>
+                <span className="ml-0.5 text-note font-medium text-content-muted">jam</span>
               </p>
-              <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
+              <p className="mt-1 text-eyebrow font-medium leading-snug text-content-muted">
                 badminton{week.badmintonSessions > 0 ? ` · ${week.badmintonSessions}×` : ''}
               </p>
               {weekDaily.jam.some((v) => v > 0) && (
@@ -2171,9 +2170,9 @@ export default function BugarScreen() {
                 <span className="text-kpi-sm font-semibold leading-none tracking-tight tabular-nums">
                   {week.strengthSessions}
                 </span>
-                <span className="ml-0.5 text-note font-medium text-module-accent-fg/85">sesi</span>
+                <span className="ml-0.5 text-note font-medium text-content-muted">sesi</span>
               </p>
-              <p className="mt-1 text-eyebrow font-medium leading-snug text-module-accent-fg/80">
+              <p className="mt-1 text-eyebrow font-medium leading-snug text-content-muted">
                 latihan barbel
               </p>
               {weekDaily.beban.some((v) => v > 0) && (
@@ -2197,7 +2196,7 @@ export default function BugarScreen() {
             week.badmintonHours === 0 &&
             week.strengthSessions === 0 &&
             week.activeDays === 0 && (
-              <p className="mt-3.5 rounded-2xl bg-espresso/25 px-3.5 py-3 text-meta font-medium leading-relaxed text-module-accent-fg/90 backdrop-blur-sm">
+              <p className="mt-3.5 rounded-2xl bg-surface-sunken px-3.5 py-3 text-meta font-medium leading-relaxed text-content-secondary">
                 Belum ada aktivitas pekan ini — catat lari, jalan, badminton,
                 atau barbel lewat pintasan di bawah. Cukup ingatan dan angka
                 dari jam tanganmu.
@@ -2205,12 +2204,12 @@ export default function BugarScreen() {
             )}
 
           {topPr && (
-            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-espresso/35 px-3.5 py-2.5 backdrop-blur-sm">
-              <Trophy className="h-4 w-4 shrink-0 text-pistachio" />
+            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-module-bugar-soft px-3.5 py-2.5">
+              <Trophy className="h-4 w-4 shrink-0 text-module-bugar-strong" />
               <p className="min-w-0 flex-1 break-words text-meta font-semibold leading-snug">
                 Rekor e1RM: {topPr.name} ≈ {topPr.best.toFixed(1).replace('.', ',')} kg
               </p>
-              <span className="shrink-0 text-eyebrow font-semibold tabular-nums text-module-accent-fg/85">
+              <span className="shrink-0 text-eyebrow font-semibold tabular-nums text-module-bugar-strong">
                 {prs.length} gerakan
               </span>
             </div>
@@ -2221,7 +2220,7 @@ export default function BugarScreen() {
               telah naik ke rel metrik hero (v2.46). */}
           {weekKcal > 0 && (
             <div className="mt-2.5">
-              <p className="text-eyebrow font-medium leading-relaxed text-module-accent-fg/80">
+              <p className="text-eyebrow font-medium leading-relaxed text-content-muted">
                 {`≈ ${weekKcal.toLocaleString('id-ID')} kkal terbakar pekan ini${
                   weight == null ? ' (asumsi 60 kg — timbang dirimu di tab Tubuh)' : ''
                 }`}

@@ -1500,17 +1500,10 @@ export default function KebiasaanScreen() {
       >
         <div className="flex flex-col gap-4 @[34rem]:flex-row @[34rem]:items-end @[34rem]:justify-between @[34rem]:gap-7">
           <div className="min-w-0">
-            {/* Eyebrow & judul editorial — Nunito display sebagai identitas
-                halaman (v6: text-fluid-editorial seragam di semua tab;
-                nama kebiasaan & kontrol tetap DM Sans/Mono
-                demi kecepatan). */}
-            <p className="flex items-center gap-1.5 text-eyebrow font-bold uppercase tracking-[0.14em] text-module-accent-strong">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-module-accent"
-              />
-              Taman kebiasaanmu · Pekan {isoWeekOf(today)}
-            </p>
+            {/* Judul editorial — Nunito display sebagai identitas halaman
+                (v7: kicker "Taman kebiasaanmu · Pekan N" dipensiunkan —
+                ban kicker-above-heading impeccable; nomor pekan pindah ke
+                baris meta di bawah judul sebagai metadata fungsional). */}
             <WordReveal
               as="h1"
               text={gardenHeadline}
@@ -1522,7 +1515,7 @@ export default function KebiasaanScreen() {
               pekan ini
             </p>
             <p className="mt-0.5 text-note font-medium text-content-muted">
-              {longDateLabel(today)} ·{' '}
+              Pekan {isoWeekOf(today)} · {longDateLabel(today)} ·{' '}
               {scheduledToday.length === 0
                 ? 'tidak ada jadwal hari ini'
                 : pendingToday.length > 0
