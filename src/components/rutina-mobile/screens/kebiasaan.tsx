@@ -553,8 +553,8 @@ function LibraryRow({
       className={
         'flex min-h-11 items-center gap-2.5 py-1.5 pl-1 pr-1.5 transition-[background-color,box-shadow] duration-150 ' +
         (selected
-          ? 'bg-module-accent-soft/60 [box-shadow:inset_2px_0_0_var(--module-accent)]'
-          : '[box-shadow:inset_2px_0_0_transparent] hover:bg-surface-sunken/60')
+          ? 'bg-module-accent-soft/60 ring-1 ring-inset ring-module-accent/35'
+          : 'hover:bg-surface-sunken/60')
       }
     >
       {/* Status hari ini — NON-INTERAKTIF (audit v2.37): Perpustakaan

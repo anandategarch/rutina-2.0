@@ -229,9 +229,8 @@ export function FinDrillSheet() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-eyebrow font-bold uppercase tracking-[0.14em] text-content-muted">
-                    {isCat ? 'Bedah kategori' : 'Bedah dompet'}
-                  </p>
+                  {/* v6.3: kicker "Bedah kategori/dompet" dipensiunkan (ban
+                      eyebrow di atas heading impeccable) — judul bicara. */}
                   <h2 className="line-clamp-1 break-words text-lead font-semibold tracking-tight text-content-primary">
                     {title}
                   </h2>
