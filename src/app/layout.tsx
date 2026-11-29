@@ -8,12 +8,11 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
-/* Tipografi v6.0 "Sunrise Clay" (pedoman skill UI UX Pro Max,
-   typography.csv #95 "Claymorphism Mobile (Nunito + DM Sans)" —
-   profil Habit Tracker):
-   · Nunito 600–900 — DISPLAY (editorialFont → --font-nunito);
-     heading selalu ≥700, identitas 800.
-   · DM Sans 400–700 — BODY (bodyFont → --font-dm-sans).
+/* Tipografi v7 "Calm Editorial Utility" (pasangan dipertahankan):
+   · Nunito 200–1000 — DISPLAY (editorialFont → --font-nunito);
+     heading utama weight 700 (calm editorial — 800 era clay
+     dipensiunkan).
+   · DM Sans 100–1000 — BODY (bodyFont → --font-dm-sans); body 15px.
    · Geist Mono — angka teknis → --font-geist-mono.
    Semua font SELF-HOST via next/font/local (berkas di src/fonts/, hasil
    scripts/fetch-fonts.py) — memutus ketergantungan jaringan ke Google

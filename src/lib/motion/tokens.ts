@@ -17,10 +17,13 @@
  * (progressArc, rowEnter, letter). Karakter tiap ruang tetap berbeda;
  * yang disamakan adalah SUMBER angkanya, bukan rasanya.
  *
- * v4.0 "Warm Clay Play" (redesain UI UX Pro Max): angka diretune ke
- * pedoman motion.csv — mikro 150ms, cepat 200ms, entrance besar 500ms,
- * spring playful dilebihkan memantul (khas clay bounce). Nama token
- * TIDAK berubah agar seluruh konsumen tetap hidup.
+ * v4.0 (redesain UI UX Pro Max): angka diretune ke pedoman motion.csv —
+ * mikro 150ms, cepat 200ms, entrance besar 500ms. Nama token TIDAK
+ * berubah agar seluruh konsumen tetap hidup. v7 "Calm Editorial
+ * Utility": kurva interaksi tenang ease-out 150–200ms tanpa overshoot
+ * (`interactive` & `animate-pop` CSS); spring.playful (damping 16)
+ * khusus momen perayaan — bukan interaksi umum; easing.bounce tanpa
+ * konsumen (diam).
  *
  * LAPISAN CSS PRESS (di luar Motion, disengaja): umpan balik tekan murah
  * di komponen dasar memakai kelas CSS `active:scale-*` + `duration-150`
@@ -71,8 +74,8 @@ export const motionTokens = {
     smooth: [0.4, 0, 0.2, 1] as const,
     /** Entrance tegas — elemen "mendarat" dengan pasti. */
     entrance: [0.16, 1, 0.3, 1] as const,
-    /** Bounce clay (v4.0) — lepasan mengeluang khas claymorphism
-     *  (styles.csv claymorphism: cubic-bezier(0.34,1.56,0.64,1)). */
+    /** Bounce (legacy, tanpa konsumen) — dipertahankan demi API.
+     *  Interaksi v7 memakai smooth/entrance/ease-out. */
     bounce: [0.34, 1.56, 0.64, 1] as const,
     /** Jatuh konfeti — akselerasi menuju lantai lalu memudar. */
     confettiFall: [0.4, 0.05, 0.8, 0.6] as const,

@@ -104,9 +104,9 @@ function getClientDateBadge(): string {
     .toUpperCase()
 }
 
-/** Sapaan editorial Nunito — v6.0 Sunrise Clay: satu sapaan hangat "Selamat
- *  datang kembali." (mock menambahkan nama pengguna; Rutina belum
- *  menyimpan nama sehingga sapaan generik — bentuk & rasa tetap sama). */
+/** Sapaan editorial Nunito — satu sapaan hangat "Selamat datang kembali.
+ *  (mock menambahkan nama pengguna; Rutina belum menyimpan nama sehingga
+ *  sapaan generik — bentuk & rasa tetap sama). */
 function getClientGreeting(): string {
   return 'Selamat datang kembali.'
 }

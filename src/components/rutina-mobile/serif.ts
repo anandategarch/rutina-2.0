@@ -1,17 +1,20 @@
 import localFont from 'next/font/local'
 
 /**
- * Font identitas Rutina v6 — "Sunrise Clay" (SELF-HOSTED).
+ * Font identitas Rutina v7 — "Calm Editorial Utility" (SELF-HOSTED).
  *
- * Pasangan KANONIK skill UI UX Pro Max untuk produk Habit Tracker
- * (typography.csv #95 "Claymorphism Mobile (Nunito + DM Sans)"):
+ * Pasangan tipografi v7 (dipertahankan dari v6):
  *
  *   · Nunito    → DISPLAY (editorialFont) — ujung huruf membulat,
- *                 hangat & ceria ("Playful + Rounded + Friendly" —
- *                 ui-reasoning.csv #95). Heading TIDAK PERNAH di bawah
- *                 weight 700; identitas memakai 800 (ExtraBold).
- *   · DM Sans   → BODY (bodyFont) — geometris tenang 500, keterbacaan
- *                 tinggi untuk teks operasional & angka tabular.
+ *                 hangat & tenang. Heading utama weight 700 (Nunito
+ *                 Bold — calm editorial; identitas 800 ExtraBold era
+ *                 clay dipensiunkan).
+ *   · DM Sans   → BODY (bodyFont) — geometris tenang, keterbacaan
+ *                 tinggi untuk teks operasional & angka tabular
+ *                 (body 15px).
+ *   · Geist Mono → ANGKA TEKNIS (dipasang RootLayout →
+ *                 --font-geist-mono): KPI, kode, dan angka finansial
+ *                 bila konteksnya membutuhkan mono.
  *
  * Nama export `editorialFont` dipertahankan (pewaris v3–v5) agar seluruh
  * konsumen tetap hidup tanpa perubahan; kini ia adalah instance Nunito.

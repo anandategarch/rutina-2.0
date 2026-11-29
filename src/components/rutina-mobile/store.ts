@@ -273,14 +273,15 @@ export interface HabitGroup {
   color: string
 }
 
-/** Palet warna kelompok — token CSS earth-tone yang aman mode gelap. */
+/** Palet warna kelompok — token CSS muted earth-tone v7.1 yang aman
+ *  mode gelap (sejajar chart & domain palette). */
 export const HABIT_GROUP_COLORS = [
-  { token: 'var(--habit-cat-kebiasaan)', label: 'Matcha' },
-  { token: 'var(--habit-cat-kerja)', label: 'Slate' },
-  { token: 'var(--habit-cat-kesehatan)', label: 'Eucalyptus' },
-  { token: 'var(--habit-cat-pribadi)', label: 'Rose Clay' },
-  { token: 'var(--habit-cat-belajar)', label: 'Gold' },
-  { token: 'var(--palette-pistachio)', label: 'Pistachio' },
+  { token: 'var(--habit-cat-kebiasaan)', label: 'Sage' },
+  { token: 'var(--habit-cat-kerja)', label: 'Amber' },
+  { token: 'var(--habit-cat-kesehatan)', label: 'Terrakota' },
+  { token: 'var(--habit-cat-pribadi)', label: 'Mawar' },
+  { token: 'var(--habit-cat-belajar)', label: 'Plum' },
+  { token: 'var(--palette-pistachio)', label: 'Mint' },
 ] as const
 
 /** completions[tanggalISO][habitId] — sumber tunggal histori. Nilai:
@@ -1318,10 +1319,10 @@ export interface ScreenTheme {
   bgDark: string
 }
 
-/* Kanvas v6.0 "Sunrise Clay" — amber-50 fajar #FFFBEB di terang
-   (colors.csv #94, identik --background), espresso tonal di gelap.
+/* Kanvas v7 "Calm Editorial Utility" — warm ivory #FAF7F1 di terang
+   (identik --background), espresso tonal #14110C di gelap.
    Cahaya ambien tiga blob (glow) DIHAPUS dari skema — sejak v3.2 kanvas
-   flat seragam; medan tersisa kini paper-grid titik halus. */
+   flat seragam; tekstur titik kanvas juga dipensiunkan sejak v7. */
 const CANVAS_LIGHT = '#FAF7F1'
 const CANVAS_DARK = '#14110C'
 

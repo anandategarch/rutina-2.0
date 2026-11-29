@@ -38,9 +38,23 @@
    · Motion tenang: ease-out 160–200ms, tanpa spring overshoot;
      tekan tetap scale 0.98.
 
-   Sumber keputusan — MASTER PROMPT "Calm Editorial Utility / Personal
-   Life OS" + disiplin craft pbakaus/impeccable + warisan skill UI UX
-   Pro Max (kontras AA, chart kit rutina-3.0, dark mode tonal).
+   v7.1 "REFINEMENT — PALET MUTED EARTH-TONE": penyempurnaan warna
+   (bukan redesign) di atas fondasi v7.0:
+   · Palet global & hero TIDAK berubah — sudah sesuai spesifikasi.
+   · Enam domain modul dimatangkan jadi MUTED EARTH-TONE: Kebiasaan
+     sage · Bugar terracotta · Keuangan teal · Jurnal plum ·
+     Statistik slate mineral · Profil cocoa — identitas hangat,
+     dewasa, tidak berebut perhatian (fg putih AA ≥ 4,5:1 di base).
+   · Status semantic baru: warning #985814, danger #B9433A, + token
+     --info #3D6F8B; makna konsisten lintas halaman.
+   · Chart palette terkoordinasi muted (sage/amber/teal/plum/rose +
+     neutral, negative = danger) — warna sama untuk variabel sama.
+   · Primitive lama (rust/sky/lavender/matcha/tan-deep) ikut harmoni
+     muted; nama dipertahankan agar konsumen tetap hidup.
+
+   Sumber keputusan — MASTER PROMPT v7.1 + disiplin craft
+   pbakaus/impeccable + warisan skill UI UX Pro Max (kontras AA,
+   chart kit rutina-3.0, dark mode tonal).
    ===================================================================== */
 
 /* ---------- Lapisan 1 · Primitive tokens (nilai brand) ---------- */
@@ -70,28 +84,34 @@
   --palette-sage-pale: #f3ecdc;
   --palette-sage-deep: #d97706;
   --palette-sage-ink: #92400e;
-  /* Amber — pil streak & aksen brand */
+  /* Amber — pil streak & aksen brand. tan-deep v7.1 = #985814 (sejajar
+     warning) — teks aksen amber di tile hub kini AA 4.9:1 (dulu #B45309
+     4.3:1 di atas tan-soft). */
   --palette-tan: #f59e0b;
   --palette-tan-soft: #f5eedf;
-  --palette-tan-deep: #b45309;
-  /* Orange — domain Bugar */
+  --palette-tan-deep: #985814;
+  /* Terracotta muted — domain Bugar (aksen ilustrasi & teks tint).
+     v7.1: #EA580C → #A94F2D — text-rust di atas peach naik 3.1 → 4.7:1
+     (AA) dan sejajar identitas domain. */
   --palette-peach: #ffedd5;
   --palette-peach-deep: #fed7aa;
-  --palette-rust: #ea580c;
-  --palette-rust-cream: #fdba74;
-  /* Teal — domain Keuangan & air */
-  --palette-sky: #ccfbf1;
-  --palette-sky-deep: #0f766e;
-  /* Violet — domain Jurnal */
-  --palette-lavender: #ede9fe;
-  --palette-lavender-deep: #6d28d9;
+  --palette-rust: #a94f2d;
+  --palette-rust-cream: #d69a7c;
+  /* Teal muted — domain Keuangan & air (v7.1: #0F766E → #2E6F68). */
+  --palette-sky: #e2eeec;
+  --palette-sky-deep: #2e6f68;
+  /* Plum muted — domain Jurnal (v7.1: violet #6D28D9 → plum #514064). */
+  --palette-lavender: #eee9f2;
+  --palette-lavender-deep: #514064;
 
   /* ---- Primitive dekoratif (dipakai SVG, ilustrasi & visualisasi —
-         nilai ikut diperbarui v5) ---- */
-  --palette-matcha: #10b981;
-  --palette-matcha-action: #059669;
+         nilai ikut diperbarui v5) ----
+         v7.1: matcha (aksen pertumbuhan) turun dari emerald neon ke
+         sage muted #42765D — sejajar aksen "pertumbuhan" Beranda. */
+  --palette-matcha: #42765d;
+  --palette-matcha-action: #42765d;
   --palette-matcha-action-deep: #047857;
-  --palette-matcha-deep: #059669;
+  --palette-matcha-deep: #315b47;
   --palette-matcha-ink: #047857;
   --palette-pistachio: #6ee7b7;
   --palette-mist: #f5f0e4;
@@ -101,7 +121,8 @@
   --palette-espresso-soft: #44403c;
   --palette-cocoa: #57534e;
   --palette-cocoa-muted: #79716b;
-  --palette-terracotta: #dc2626;
+  /* v7.1: terracotta status = danger #B9433A (was #DC2626 neon). */
+  --palette-terracotta: #b9433a;
   --palette-clay: #fb923c;
   --palette-gold: #fbbf24;
   --palette-linen: #f6f2e7;
@@ -156,40 +177,42 @@
   --editorial-surface: var(--palette-beige);
   --editorial-surface-deep: #ebe3d2;
 
-  /* Warna domain modul — permen per domain dipertahankan (identitas
-     domain berubah, bukan bahasa desain). Kebiasaan emerald · Bugar
-     orange · Keuangan teal · Jurnal violet · Statistik fuchsia ·
-     Profil cocoa. Peran: base = ikon/aksen; strong = teks & aksen
-     dalam (kontras AA di atas soft); soft = latar tile/panel domain;
-     fg = teks di atas base. */
-  --module-kebiasaan: #059669; /* Emerald */
-  --module-kebiasaan-strong: #047857;
-  --module-kebiasaan-soft: #d7ecdf;
+  /* Warna domain modul — v7.1 MUTED EARTH-TONE: enam identitas dewasa,
+     hangat, dan tidak berebut perhatian (satu produk, bukan permen
+     per domain). Kebiasaan sage · Bugar terracotta · Keuangan teal ·
+     Jurnal plum · Statistik slate mineral · Profil cocoa.
+     Peran: base = ikon/aksen (fg putih AA ≥ 4,5:1); strong = teks &
+     ikon pada soft/tint (AA ≥ 6:1 di atas soft); soft = latar
+     tile/panel domain; fg = teks di atas base/strong. Warna domain
+     TIDAK menggantikan makna status. */
+  --module-kebiasaan: #42765d; /* Sage */
+  --module-kebiasaan-strong: #315b47;
+  --module-kebiasaan-soft: #e6efe8;
   --module-kebiasaan-fg: #ffffff;
 
-  --module-bugar: #ea580c; /* Orange */
-  --module-bugar-strong: #c2410c;
-  --module-bugar-soft: #f5e7d6;
+  --module-bugar: #a94f2d; /* Terracotta */
+  --module-bugar-strong: #873d26;
+  --module-bugar-soft: #f5e7de;
   --module-bugar-fg: #ffffff;
 
-  --module-finance: #0d9488; /* Teal */
-  --module-finance-strong: #0f766e;
-  --module-finance-soft: #d3e9e4;
+  --module-finance: #2e6f68; /* Teal */
+  --module-finance-strong: #245853;
+  --module-finance-soft: #e2eeec;
   --module-finance-fg: #ffffff;
 
-  --module-journal: #8b5cf6; /* Violet */
-  --module-journal-strong: #6d28d9;
-  --module-journal-soft: #e7e3f2;
+  --module-journal: #695681; /* Plum */
+  --module-journal-strong: #514064;
+  --module-journal-soft: #eee9f2;
   --module-journal-fg: #ffffff;
 
-  --module-stats: #c026d3; /* Fuchsia */
-  --module-stats-strong: #86198f;
-  --module-stats-soft: #efe2f2;
+  --module-stats: #4e687c; /* Slate mineral */
+  --module-stats-strong: #3b5264;
+  --module-stats-soft: #e7edf1;
   --module-stats-fg: #ffffff;
 
-  --module-profil: #a16207; /* Cocoa */
-  --module-profil-strong: #713f12;
-  --module-profil-soft: #f5efe0;
+  --module-profil: #785a36; /* Cocoa */
+  --module-profil-strong: #5d442a;
+  --module-profil-soft: #f1eae0;
   --module-profil-fg: #ffffff;
 
   /* Aksen modul kontekstual — default amber fajar (identitas
@@ -200,10 +223,15 @@
   --module-accent-soft: var(--palette-sage-pale);
   --module-accent-fg: #231f1a;
 
-  /* Status — nilai teks AMAN kontras (≥ 4,5:1) di atas permukaan terang. */
+  /* Status — semantic lintas domain (v7.1): nilai teks AMAN kontras
+     (≥ 4,5:1) di atas permukaan terang. Makna KONSISTEN seluruh
+     halaman: success = keberhasilan; warning = peringatan (anggaran,
+     streak berisiko); danger = keluar/pengeluaran/aksi risiko; info =
+     informasi & bantuan. Warna domain TIDAK menggantikan status. */
   --success: #047857;
-  --warning: #b45309;
-  --content-danger: #b91c1c;
+  --warning: #985814;
+  --content-danger: #b9433a;
+  --info: #3d6f8b;
 
   /* --- Pemetaan semantic shadcn/ui (satu sumber kebenaran) --- */
   --primary: var(--action-primary);
@@ -218,7 +246,7 @@
   --muted-foreground: var(--content-muted);
   --accent: var(--palette-mist);
   --accent-foreground: var(--palette-espresso);
-  --destructive: var(--palette-terracotta);
+  --destructive: var(--palette-terracotta); /* #B9433A v7.1 */
   --destructive-foreground: #ffffff;
   --border: var(--border-default);
   --input: var(--border-strong);
@@ -226,35 +254,41 @@
      mode gelap amber-400. */
   --ring: var(--palette-sage-deep);
 
-  /* Grafik — disiplin warna seri (warisan v4 + semantik chart kit):
-     · chart-N      = warna ISI/area (lembut, untuk fill & dekorasi);
-     · chart-stroke = varian GELAP untuk garis & indikator penting di
-       permukaan terang (WCAG 1.4.11 ≥ 3:1);
-     · chart-out    = SEMANTIK KELUAR/pengeluaran (merah clay);
-     · chart-neutral= seri netral (baseline, pembanding). */
-  --chart-1: #34d399; /* emerald */
-  --chart-2: #fbbf24; /* amber */
-  --chart-3: #2dd4bf; /* teal */
-  --chart-4: #a78bfa; /* violet */
-  --chart-5: #f472b6; /* pink */
-  --chart-stroke-1: #047857; /* ≥ 3:1 di atas kertas */
-  --chart-stroke-2: #b45309;
-  --chart-stroke-3: #0f766e;
-  --chart-stroke-4: #6d28d9;
-  --chart-stroke-5: #be185d;
-  --chart-out: #ef8a7a;
-  --chart-out-strong: #dc2626;
-  --chart-neutral: #d6d1c4;
+  /* Grafik — v7.1 CHART PALETTE terkoordinasi: muted, harmonis, mudah
+     dibedakan (tanpa neon emerald/violet/pink). Disiplin: warna SAMA
+     untuk variabel sama; pengeluaran tidak disamarkan warna netral;
+     angka tetap tampil; warna bukan satu-satunya penanda.
+     · chart-N        = warna seri (fill/area; nilai ≥ 3:1 non-teks di
+       permukaan terang — sage 4.9, amber 3.0, teal 5.5, plum 6.2,
+       rose 3.9);
+     · chart-stroke-N = varian garis (v7.1 identik chart-N — semua
+       sudah ≥ 3:1, satu warna per seri);
+     · chart-out(-strong) = SEMANTIK KELUAR/pengeluaran (danger);
+     · chart-neutral  = seri pembanding/baseline. */
+  --chart-1: #42765d; /* sage */
+  --chart-2: #b9852f; /* amber */
+  --chart-3: #2e6f68; /* teal */
+  --chart-4: #695681; /* plum */
+  --chart-5: #a56c7c; /* dusty rose */
+  --chart-stroke-1: #42765d; /* ≥ 3:1 di atas kertas */
+  --chart-stroke-2: #b9852f;
+  --chart-stroke-3: #2e6f68;
+  --chart-stroke-4: #695681;
+  --chart-stroke-5: #a56c7c;
+  --chart-out: #df9f95;
+  --chart-out-strong: #b9433a;
+  --chart-neutral: #d7d1c6;
   --chart-neutral-strong: #78716c;
 
-  /* Warna kategori kebiasaan — candy ceria (dipusatkan sebagai token agar
-     Kebiasaan & Statistik konsisten dan mode gelap mendapat varian
-     terang otomatis). */
-  --habit-cat-kebiasaan: #10b981;
-  --habit-cat-kerja: #84cc16;
-  --habit-cat-kesehatan: #f97316;
-  --habit-cat-pribadi: #ec4899;
-  --habit-cat-belajar: #8b5cf6;
+  /* Kategori kebiasaan — v7.1 earth-tone terkoordinasi (sejajar chart
+     & domain palette; tanpa candy neon; non-teks ≥ 3:1 di atas
+     permukaan terang). Dipusatkan sebagai token agar Kebiasaan &
+     Statistik konsisten dan mode gelap mendapat varian otomatis. */
+  --habit-cat-kebiasaan: #42765d; /* sage */
+  --habit-cat-kerja: #b9852f; /* amber */
+  --habit-cat-kesehatan: #a94f2d; /* terracotta */
+  --habit-cat-pribadi: #a56c7c; /* dusty rose */
+  --habit-cat-belajar: #695681; /* plum */
 
   /* Sidebar — v5.0: selalu espresso gelap hangat (mode terang & gelap) —
      jangkar identitas; teks cream, pil aktif amber muda. */
@@ -318,38 +352,40 @@
   --editorial-surface: #292217;
   --editorial-surface-deep: #342b1b;
 
-  /* Warna domain modul — versi gelap: base diterangkan agar kontras di
-     atas permukaan arang; strong menjadi aksen teks terang; soft menjadi
-     permukaan gelap bertint domain (terbedakan dari surface-secondary). */
-  --module-kebiasaan: #6ee7b7;
-  --module-kebiasaan-strong: #a7f3d0;
-  --module-kebiasaan-soft: #1d2b22;
-  --module-kebiasaan-fg: #14110c;
+  /* Warna domain modul — v7.1 varian gelap tonal: base diterangkan &
+     didesaturasi (muted earth-tone), strong aksen teks lebih terang,
+     soft jadi permukaan gelap bertint domain (terbedakan dari
+     surface-secondary), fg ink gelap (≥ 7:1 di atas base & strong).
+     Tidak ada warna modul terlalu terang untuk latar besar. */
+  --module-kebiasaan: #8ab99d;
+  --module-kebiasaan-strong: #b8d8c4;
+  --module-kebiasaan-soft: #203128;
+  --module-kebiasaan-fg: #17231b;
 
-  --module-bugar: #fdba74;
-  --module-bugar-strong: #fed7aa;
-  --module-bugar-soft: #2e221a;
-  --module-bugar-fg: #14110c;
+  --module-bugar: #d69a7c;
+  --module-bugar-strong: #f0bda3;
+  --module-bugar-soft: #35251e;
+  --module-bugar-fg: #241812;
 
-  --module-finance: #5eead4;
-  --module-finance-strong: #99f6e4;
-  --module-finance-soft: #1b2e29;
-  --module-finance-fg: #14110c;
+  --module-finance: #82b8b2;
+  --module-finance-strong: #b3d8d3;
+  --module-finance-soft: #1d3330;
+  --module-finance-fg: #14211f;
 
-  --module-journal: #c4b5fd;
-  --module-journal-strong: #ddd6fe;
-  --module-journal-soft: #262035;
-  --module-journal-fg: #14110c;
+  --module-journal: #b7a6ce;
+  --module-journal-strong: #d6c8e4;
+  --module-journal-soft: #2d2538;
+  --module-journal-fg: #211a29;
 
-  --module-stats: #f0abfc;
-  --module-stats-strong: #f5d0fe;
-  --module-stats-soft: #2b1c2e;
-  --module-stats-fg: #14110c;
+  --module-stats: #9db2c1;
+  --module-stats-strong: #cad7e0;
+  --module-stats-soft: #23303a;
+  --module-stats-fg: #18222a;
 
-  --module-profil: #ddc9a3;
-  --module-profil-strong: #edddb9;
-  --module-profil-soft: #2c2417;
-  --module-profil-fg: #14110c;
+  --module-profil: #c1a67d;
+  --module-profil-strong: #dfcba8;
+  --module-profil-soft: #34291e;
+  --module-profil-fg: #241b12;
 
   /* Default aksen kontekstual di kanvas gelap — amber terang. */
   --module-accent: #fbbf24;
@@ -357,10 +393,12 @@
   --module-accent-soft: #2e2517;
   --module-accent-fg: #14110c;
 
-  /* Status — versi terang untuk kanvas gelap */
+  /* Status — versi terang untuk kanvas gelap (tonal, bukan inversi);
+     danger & info sejajar chart negative/info v7.1. */
   --success: #6ee7b7;
   --warning: #fcd34d;
-  --content-danger: #fca5a5;
+  --content-danger: #f29a91;
+  --info: #a9c7d8;
 
   --primary: var(--action-primary);
   --primary-foreground: var(--action-primary-fg);
@@ -374,17 +412,19 @@
   --muted-foreground: var(--content-muted);
   --accent: #292418;
   --accent-foreground: #f5f1e6;
-  --destructive: #f87171;
+  --destructive: #f29a91;
   --destructive-foreground: #450a0a;
   --border: var(--border-default);
   --input: var(--border-strong);
   --ring: #fbbf24;
 
-  --chart-1: #6ee7b7;
-  --chart-2: #fcd34d;
-  --chart-3: #5eead4;
-  --chart-4: #c4b5fd;
-  --chart-5: #f9a8d4;
+  /* Grafik gelap — v7.1 chart palette varian terang-muted (fill &
+     garis sama — sudah kontras di atas permukaan arang). */
+  --chart-1: #8ab99d; /* sage */
+  --chart-2: #e1b86a; /* amber */
+  --chart-3: #82b8b2; /* teal */
+  --chart-4: #b7a6ce; /* plum */
+  --chart-5: #d1a0af; /* dusty rose */
   /* Stroke grafik mode gelap = warna chart terang (sudah kontras di atas
      permukaan arang); tidak perlu varian lebih gelap. */
   --chart-stroke-1: var(--chart-1);
@@ -392,17 +432,18 @@
   --chart-stroke-3: var(--chart-3);
   --chart-stroke-4: var(--chart-4);
   --chart-stroke-5: var(--chart-5);
-  --chart-out: #f8a58f;
-  --chart-out-strong: #fca5a5;
-  --chart-neutral: #3a3428;
+  --chart-out: #f29a91;
+  --chart-out-strong: #f8b3a5;
+  --chart-neutral: #514a40;
   --chart-neutral-strong: #a9a396;
 
-  /* Kategori kebiasaan — varian terang untuk kanvas gelap. */
-  --habit-cat-kebiasaan: #6ee7b7;
-  --habit-cat-kerja: #a3e635;
-  --habit-cat-kesehatan: #fdba74;
-  --habit-cat-pribadi: #f9a8d4;
-  --habit-cat-belajar: #c4b5fd;
+  /* Kategori kebiasaan — varian terang-muted untuk kanvas gelap
+     (sejajar chart gelap). */
+  --habit-cat-kebiasaan: #8ab99d;
+  --habit-cat-kerja: #e1b86a;
+  --habit-cat-kesehatan: #d69a7c;
+  --habit-cat-pribadi: #d1a0af;
+  --habit-cat-belajar: #b7a6ce;
 
   /* Sidebar tetap espresso di mode gelap — identitas merek. */
   --sidebar: var(--palette-forest-deep);
@@ -530,6 +571,7 @@
   --color-module-accent-fg: var(--module-accent-fg);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-info: var(--info);
 
   /* Pemetaan shadcn/ui */
   --color-background: var(--background);

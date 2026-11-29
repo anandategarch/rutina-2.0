@@ -12,17 +12,17 @@ import {
 import { cn } from '@/lib/utils'
 
 /**
- * RUTINA CHART KIT — v5.0 "Bento Sunrise"
+ * RUTINA CHART KIT — v7.1 "Calm Editorial Utility"
  * ---------------------------------------------------------------------
  * Visualisasi data ringan pure-SVG/CSS (adaptasi chart kit rutina-3.0
  * ke token tiga lapis Rutina 2.0). Tanpa dependensi chart — konsisten
  * dengan gaya ilustrasi SVG milik `visualizations/`, namun lebih
  * ringan untuk tile bento & KPI.
  *
- * Disiplin palet (satu sumber di globals.css):
- *   · --chart-1..5        warna ISI seri (emerald/amber/teal/violet/pink)
- *   · --chart-stroke-1..5 varian gelap ≥3:1 untuk garis di terang
- *   · --chart-out(-strong) SEMANTIK keluar/pengeluaran (merah clay)
+ * Disiplin palet (satu sumber di globals.css — v7.1 muted):
+ *   · --chart-1..5        warna seri (sage/amber/teal/plum/rose)
+ *   · --chart-stroke-1..5 varian garis (identik chart-N, ≥3:1 di terang)
+ *   · --chart-out(-strong) SEMANTIK keluar/pengeluaran (danger)
  *   · --chart-neutral(-strong) seri pembanding / baseline
  *   · --module-accent     warna domain layar aktif (data-module)
  *

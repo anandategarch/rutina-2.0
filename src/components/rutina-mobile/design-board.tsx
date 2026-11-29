@@ -180,7 +180,7 @@ function SpringDemo({
           initial={false}
           animate={reduced ? { scale: 1 } : { scale: [0.4, 1] }}
           transition={reduced ? { duration: 0 } : transition}
-          className="flex h-full w-full items-center justify-center rounded-full bg-action-primary text-[15px] font-bold text-white"
+          className="flex h-full w-full items-center justify-center rounded-full bg-action-primary text-[15px] font-bold text-action-primary-fg"
           aria-hidden="true"
         >
           ●
@@ -640,7 +640,7 @@ export function DesignBoard({
                   <div className="rounded-lg bg-surface-secondary px-3 py-5 text-center text-[10px] font-semibold text-content-muted">
                     Isi — form / daftar (gulir bila panjang)
                   </div>
-                  <div className="rounded-lg bg-action-primary px-3 py-2 text-center text-[10px] font-bold text-white">
+                  <div className="rounded-lg bg-action-primary px-3 py-2 text-center text-[10px] font-bold text-action-primary-fg">
                     Kaki — aksi utama (tinggi 44px)
                   </div>
                   <p className="text-center text-[10px] font-medium text-content-muted">

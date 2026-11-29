@@ -6,17 +6,18 @@
 /**
  * RutinaModuleShell — penanda domain warna sebuah layar/bagian.
  *
- * Color System 2.0 (Earth-Tone Editorial Bento): setiap modul punya warna
- * domain sendiri — Bugar Eucalyptus Teal, Keuangan Antique Bronze, Jurnal
- * Dusty Mauve, Statistik Mineral Slate, Kebiasaan Rose Clay, Profil Cocoa
- * Gold. Beranda memakai identitas matcha (default, tanpa module).
+ * Color System v7.1 (Muted Earth-Tone — Calm Editorial Utility): setiap
+ * modul punya warna domain sendiri yang dewasa & hangat — Kebiasaan
+ * Sage, Bugar Terracotta, Keuangan Teal, Jurnal Plum, Statistik Slate
+ * Mineral, Profil Cocoa. Beranda memakai aksen amber global (default,
+ * tanpa module). Nilai token: src/app/globals.css (blok --module-*).
  *
  * Shell ini hanya memasang atribut `data-module` pada akar wilayah; seluruh
  * utilitas kontekstual `*-module-accent` (bg-module-accent/15,
  * text-module-accent-strong, bg-module-accent-soft, dst.) di dalamnya
  * otomatis mewarisi warna domain — kelas sama, tampilan berbeda per modul,
- * terang & gelap. Warna status (success/warning/danger) dan interaksi utama
- * tetap memakai token semantic agar maknanya konsisten lintas layar.
+ * terang & gelap. Warna status (success/warning/danger/info) dan interaksi
+ * utama tetap memakai token semantic agar maknanya konsisten lintas layar.
  */
 export type RutinaModule =
   | 'bugar'

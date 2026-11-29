@@ -25,7 +25,7 @@ const rutinaButtonVariants = cva(
   {
     variants: {
       variant: {
-        /** Aksi utama — matcha penuh. */
+        /** Aksi utama — amber global (fg ink, bukan putih; AA 6.2:1). */
         primary:
           'bg-primary text-primary-foreground shadow-xs hover:bg-action-hover',
         /** Aksi sekunder — permukaan linen lembut. */

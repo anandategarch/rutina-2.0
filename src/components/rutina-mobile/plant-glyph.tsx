@@ -10,7 +10,7 @@ import type { PlantStage } from './habit-coach'
  * (Benih → Tunas → Pohon Muda → Pohon Dewasa → Berbunga).
  *
  * Gaya: line-art organik (stroke currentColor, fill none) — tanaman
- * mewarisi warna domain layar (matcha di Beranda, Rose Clay di Kebiasaan).
+ * mewarisi warna domain layar (amber di Beranda, sage di Kebiasaan).
  * Setiap bagian tanaman diberi `data-plant` agar koreografi pertumbuhan
  * anime.js dapat menargetkannya: soil · seed · stem · leaf · canopy · bloom.
  *

@@ -23,11 +23,12 @@ export const MOOD_TONE: Record<
   string,
   { text: string; dot: string }
 > = {
-  /* Label Ceria memakai text-success (matcha tua #4f7440 ≈ 4.6:1 di atas
-     parchment) — text-matcha (#749b58) hanya 3.2:1, di bawah ambang WCAG
-     AA untuk teks kecil; titik warna non-teks tetap matcha/gold. */
+  /* Label mood — kelas teks harus AA (≥ 4,5:1) di atas kartu terang:
+   label positif memakai text-success (#047857, 5.3:1); warna aksen
+   terang (pistachio/matcha muda) TIDAK layak sebagai teks kecil —
+   tetap dipakai hanya sebagai titik warna non-teks. */
   Ceria: { text: 'text-success', dot: 'bg-gold' },
-  Baik: { text: 'text-pistachio', dot: 'bg-primary' },
+  Baik: { text: 'text-success', dot: 'bg-primary' },
   Biasa: { text: 'text-content-secondary', dot: 'bg-cocoa/40' },
   Lelah: { text: 'text-content-muted', dot: 'bg-espresso/40' },
 }

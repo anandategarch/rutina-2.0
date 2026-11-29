@@ -7,15 +7,15 @@ import { cn } from '@/lib/utils'
 /**
  * RutinaBentoGrid — kisi bento yang sadar-kontainer (container-aware).
  *
- * Bento Sunrise v5.0 (styles.csv #39 "Bento Box Grid"): hierarki dibangun
+ * Pola bento (adaptasi styles.csv #39 "Bento Box Grid"): hierarki dibangun
  * lewat PERBEDAAN UKURAN tile (hero/feature/wide/medium/stat/compact/full),
  * bukan lewat warna — kartu biasa tetap putih melayang dengan hairline
- * ink + bayangan lembut. Proporsi komposisi (bukan standar teknis mutlak):
+ * netral + bayangan tenang. Proporsi komposisi (bukan standar teknis mutlak):
  * ~70% permukaan netral, 20% tint modul, 10% aksen status/brand.
  *
  * Spesifikasi bento yang diikuti:
  *   - gap inti 16px (--layout-grid-gap, token per ruang kerja)
- *   - radius kartu 24px (RutinaCard rounded-2xl)
+ *   - radius kartu 18px (RutinaCard rounded-2xl, skala v6.3/v7)
  *   - span 1×1 / 2×1 / 2×2 — kolom responsif 2 → 6 → 12 (4→2→1 skill,
  *     dibalik karena kolom kerja Rutina lebih sempit dari viewport)
  *   - hover-lift HANYA pada tile interaktif (kelas `bento-tile` opt-in)

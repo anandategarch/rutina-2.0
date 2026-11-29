@@ -20,7 +20,7 @@ import { todayISO, useRutina } from './store'
  *
  * v2.8 "Botanical Garden":
  * • emoji diganti PlantGlyph — line-art SVG yang mewarisi warna domain
- *   layar (matcha di Beranda, Rose Clay di Kebiasaan);
+ *   layar (amber di Beranda, sage di Kebiasaan);
  * • kartu TIDAK lagi bergoyang terus-menerus — gerak hanya terjadi pada
  *   milestone: saat naik tahap, tanaman BERTUMBUH (batang tumbuh, daun
  *   terbuka, kanopi mengembang, bunga mekar) lewat timeline anime.js

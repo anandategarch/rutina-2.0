@@ -556,7 +556,7 @@ const catMeta = useCatMeta()
   )
 }
 
-/* ===== Kartu Kebiasaan — konsistensi, agenda, taman (identitas Rose Clay) ===== */
+/* ===== Kartu Kebiasaan — konsistensi, agenda, taman (identitas sage) ===== */
 
 function ConsistencyCard() {
   const habits = useRutina((s) => s.habits)
@@ -764,7 +764,7 @@ function AchievementCard() {
   )
 }
 
-/* ===== Kartu Profil — penyimpanan & preferensi (identitas Cocoa Gold) ===== */
+/* ===== Kartu Profil — penyimpanan & preferensi (identitas cocoa) ===== */
 
 /* Penyimpanan — inventaris data nyata yang dikandung aplikasi. */
 function StorageRailCard() {

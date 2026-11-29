@@ -17,11 +17,11 @@ import { motionTokens } from '@/lib/motion/tokens'
  */
 /* Warna partikel — rujukan token (grafik & semantic), bukan hex lepas. */
 const PALETTE = [
-  'var(--chart-1)', // matcha
+  'var(--chart-1)', // sage
   'var(--content-secondary)', // cocoa
-  'var(--chart-4)', // pistachio
+  'var(--chart-4)', // plum
   'var(--secondary)', // mist
-  'color-mix(in oklab, var(--chart-4) 45%, var(--secondary))', // sage muda
+  'color-mix(in oklab, var(--chart-4) 45%, var(--secondary))', // plum muda
 ]
 
 const PIECES = Array.from({ length: 28 }, (_, i) => ({
